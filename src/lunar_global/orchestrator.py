@@ -47,12 +47,40 @@ COLLECTION_STATUSES = {
     "unsupported",
 }
 
-# Profils de collecte avec profondeur réellement distincte (section 4.2)
+# Profils de collecte avec profondeur réellement distincte (parties 2.3, 3.2)
+# max_datasets : nombre max de datasets à télécharger par source
+# max_pages : nombre max de pages à parcourir pendant la recherche
+# max_datasets <= 0 signifie "sans limite arbitraire" (full)
 COLLECTION_PROFILES = {
-    "catalog": {"max_datasets": 0, "download": False, "metadata_only": True},
-    "sample": {"max_datasets": 2, "download": True, "metadata_only": False},
-    "standard": {"max_datasets": 10, "download": True, "metadata_only": False},
-    "full": {"max_datasets": 100, "download": True, "metadata_only": False},
+    "catalog": {
+        "max_datasets": 0, "max_pages": 3, "download": False,
+        "metadata_only": True,
+        "description": "Inventory of ALL sources including catalog_only. "
+                       "Collects public metadata, no bulk downloads.",
+    },
+    "sample": {
+        "max_datasets": 2, "max_pages": 2, "download": True,
+        "metadata_only": False,
+        "description": "Small samples to test each connector and format.",
+    },
+    "standard": {
+        "max_datasets": 10, "max_pages": 5, "download": True,
+        "metadata_only": False,
+        "description": "Relevant datasets within configured limits, "
+                       "with real pagination.",
+    },
+    "full": {
+        "max_datasets": 0, "max_pages": 50, "download": True,
+        "metadata_only": False,
+        "description": "As complete as possible within quotas and limits. "
+                       "max_datasets=0 means no arbitrary limit.",
+    },
+}
+
+# Politique de statuts globaux (section 2.5)
+PIPELINE_STATUSES = {
+    "completed", "completed_with_warnings", "partial",
+    "failed", "blocked", "not_run",
 }
 
 
@@ -187,12 +215,15 @@ class Orchestrator:
 
     def _run_collector_cycle(self, collector: Any, source: Any, profile: str,
                              output_dir: Path) -> dict[str, Any]:
-        """Exécute le cycle complet de collecte pour une source (section 4.1).
+        """Exécute le cycle complet de collecte pour une source (parties 2, 4.1).
 
-        Cycle : check → search → fetch_metadata → download → verify → register.
-        Chaque étape a son propre statut. Un succès global n'est déclaré que
-        si au moins une étape de téléchargement a réellement abouti (sauf en
-        profil catalog où seules les métadonnées sont attendues).
+        Corrections phase 2 :
+        - Utilise les dataset_ids extraits par le collecteur (via
+          response_config.id_field), pas de champs codés en dur
+        - Réutilise les métadonnées pour download() (pas de double requête)
+        - Vérifie l'intégrité AVANT de compter un téléchargement comme réussi
+        - Sépare les statistiques par étape
+        - Profil catalog examine TOUTES les sources, y compris catalog_only
         """
         profile_cfg = COLLECTION_PROFILES.get(profile, COLLECTION_PROFILES["sample"])
         cycle = {
@@ -200,7 +231,10 @@ class Orchestrator:
             "profile": profile,
             "steps": [],
             "final_status": "failed",
+            "datasets_discovered": 0,
+            "metadata_fetched": 0,
             "datasets_downloaded": 0,
+            "files_integrity_verified": 0,
         }
 
         # Étape 1 : vérification de configuration
@@ -212,10 +246,10 @@ class Orchestrator:
         cycle["steps"].append({"step": "config_check", "status": "completed"})
         cycle["final_status"] = "source_checked"
 
-        # Étape 2 : recherche
+        # Étape 2 : recherche (avec pagination réelle gérée par le collecteur)
         try:
-            search_limit = profile_cfg["max_datasets"] if profile_cfg["max_datasets"] > 0 else 5
-            search_result = collector.search({"limit": search_limit})
+            max_pages = profile_cfg.get("max_pages", 5)
+            search_result = collector.search(max_pages=max_pages)
             if not search_result.success:
                 cycle["steps"].append({"step": "search", "status": "failed",
                                        "error": search_result.message})
@@ -229,82 +263,117 @@ class Orchestrator:
             cycle["final_status"] = "failed"
             return cycle
 
-        # Étape 3 : profil catalog s'arrête ici (métadonnées seulement)
+        # Extraire les IDs via le collecteur (utilise response_config.id_field)
+        search_data = search_result.data or {}
+        dataset_ids = search_data.get("dataset_ids", [])
+        results_count = len(search_data.get("results", []))
+        cycle["datasets_discovered"] = results_count
+        cycle["steps"].append({"step": "id_extraction", "status": "completed",
+                               "ids_extracted": len(dataset_ids),
+                               "results_count": results_count})
+
+        # Profil catalog : inventaire des métadonnées, pas de téléchargement
+        # MORE : examine même les sources catalog_only pour l'inventaire
         if profile_cfg["metadata_only"]:
             cycle["final_status"] = "datasets_discovered"
             return cycle
 
-        # Étape 4 : récupération des métadonnées + téléchargement
-        datasets = self._extract_dataset_ids(search_result.data)
-        if not datasets:
-            cycle["steps"].append({"step": "metadata", "status": "skipped",
-                                   "reason": "no dataset IDs found in search results"})
+        if not dataset_ids:
+            cycle["steps"].append({"step": "id_extraction", "status": "no_ids",
+                                   "reason": "No extractable dataset IDs found"})
             cycle["final_status"] = "datasets_discovered"
             return cycle
 
-        max_downloads = min(len(datasets), profile_cfg["max_datasets"])
-        for dataset_id in datasets[:max_downloads]:
+        # Étape 4 : métadonnées + téléchargement (sans double requête)
+        max_downloads = profile_cfg["max_datasets"]
+        if max_downloads <= 0:
+            max_downloads = len(dataset_ids)  # full : pas de limite arbitraire
+        datasets_to_process = dataset_ids[:max_downloads]
+
+        for dataset_id in datasets_to_process:
             try:
+                # Récupérer les métadונות UNE SEULE FOIS
                 meta_result = collector.fetch_metadata(dataset_id)
-                if meta_result.success:
+                if not meta_result.success:
                     cycle["steps"].append({"step": "metadata", "dataset_id": dataset_id,
-                                           "status": "completed"})
-                    cycle["final_status"] = "metadata_fetched"
-                else:
-                    cycle["steps"].append({"step": "metadata", "dataset_id": dataset_id,
-                                           "status": "failed", "error": meta_result.message})
+                                           "status": "failed",
+                                           "error": meta_result.message})
                     continue
+
+                metadata = meta_result.data.get("metadata", meta_result.data)
+                cycle["metadata_fetched"] += 1
+                cycle["steps"].append({"step": "metadata", "dataset_id": dataset_id,
+                                       "status": "completed"})
+                cycle["final_status"] = "metadata_fetched"
 
                 if not profile_cfg["download"]:
                     continue
 
-                dl_result = collector.download(dataset_id, output_dir)
-                if dl_result.success:
+                # Passer les métadonnées à download() (section 2.6)
+                dl_result = collector.download(dataset_id, output_dir,
+                                               metadata=metadata)
+                if not dl_result.success:
                     cycle["steps"].append({"step": "download", "dataset_id": dataset_id,
-                                           "status": "completed"})
-                    cycle["datasets_downloaded"] += 1
-                    cycle["final_status"] = "downloaded"
+                                           "status": "failed",
+                                           "error": dl_result.message})
+                    continue
 
-                    # Vérification intégrité du fichier téléchargé
-                    file_path = dl_result.data.get("file_path")
-                    if file_path and Path(file_path).exists():
-                        integrity = self.integrity_checker.check_file(file_path)
-                        cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
-                                               "status": "completed" if integrity["valid"] else "failed"})
-                else:
-                    cycle["steps"].append({"step": "download", "dataset_id": dataset_id,
-                                           "status": "failed", "error": dl_result.message})
+                # VÉRIFIER L'INTÉGRITÉ AVANT de compter comme downloaded (2.7)
+                file_path = dl_result.data.get("file_path")
+                if not file_path or not Path(file_path).exists():
+                    cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
+                                           "status": "failed",
+                                           "error": "File missing after download"})
+                    continue
+
+                integrity = self.integrity_checker.check_file(file_path)
+                if not integrity["valid"] or integrity.get("file_size", 0) == 0:
+                    cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
+                                           "status": "failed",
+                                           "error": "Empty or invalid file"})
+                    continue
+
+                # Download ET intégrité vérifiés
+                cycle["datasets_downloaded"] += 1
+                cycle["files_integrity_verified"] += 1
+                cycle["steps"].append({"step": "download", "dataset_id": dataset_id,
+                                       "status": "completed"})
+                cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
+                                       "status": "completed",
+                                       "sha256": integrity["actual_hash"]})
+                cycle["final_status"] = "integrity_verified"
+
             except Exception as e:
                 cycle["steps"].append({"step": "download", "dataset_id": dataset_id,
                                        "status": "failed", "error": str(e)})
 
-        if cycle["datasets_downloaded"] == 0 and profile_cfg["download"]:
-            cycle["final_status"] = "failed"
+        # Statut final basé sur les résultats RÉELS
+        if cycle["files_integrity_verified"] > 0:
+            cycle["final_status"] = "integrity_verified"
         elif cycle["datasets_downloaded"] > 0:
             cycle["final_status"] = "downloaded"
+        elif cycle["metadata_fetched"] > 0:
+            cycle["final_status"] = "metadata_fetched"
+        elif cycle["datasets_discovered"] > 0:
+            cycle["final_status"] = "datasets_discovered"
+        else:
+            cycle["final_status"] = "failed"
 
         return cycle
 
-    def _extract_dataset_ids(self, data: Any) -> list[str]:
-        """Extrait les identifiants de datasets d'une réponse de recherche."""
-        if isinstance(data, dict):
-            data = data.get("data", data.get("results", data.get("hits", [])))
-        if isinstance(data, list):
-            ids = []
-            for item in data[:20]:
-                if isinstance(item, dict):
-                    for key in ("id", "dataset_id", " accession", "Accession", "name"):
-                        if key in item and item[key]:
-                            ids.append(str(item[key]))
-                            break
-                elif isinstance(item, str):
-                    ids.append(item)
-            return ids
-        return []
-
     def collect(self, profile: str = "sample", domain_ids: list[str] | None = None) -> dict[str, Any]:
-        """Lance la collecte de données avec le cycle complet par source."""
-        self.logger.info("Starting data collection", profile=profile, domains=domain_ids)
+        """Lance la collecte avec statistiques séparées par étape (2.4, 2.5).
+
+        Corrections phase 2 :
+        - Profil catalog examine TOUTES les sources, y compris catalog_only
+        - Statistiques séparées : examinées, interrogées, recherches
+          réussies, datasets découverts, IDs extraits, métadonnées,
+          téléchargements, fichiers vérifiés
+        - Pas de compteur unique 'successful'
+        - Politique de statuts claire (completed/partial/failed/blocked)
+        """
+        self.logger.info("Starting data collection", profile=profile,
+                         domains=domain_ids)
 
         if profile not in COLLECTION_PROFILES:
             return {"status": "failed", "error": f"Unknown profile: {profile}. "
@@ -321,47 +390,61 @@ class Orchestrator:
             raw_dir = Path(self.config.settings.raw_dir)
             raw_dir.mkdir(parents=True, exist_ok=True)
 
+            # Statistiques séparées (section 2.4)
             results = {
                 "started_at": datetime.utcnow().isoformat(),
                 "profile": profile,
-                "total_sources": len(sources),
-                "processed": 0,
-                "successful": 0,
-                "failed": 0,
-                "skipped": 0,
+                "sources_examined": len(sources),
+                "sources_queried": 0,
+                "searches_succeeded": 0,
+                "searches_failed": 0,
+                "datasets_discovered": 0,
+                "ids_extracted": 0,
+                "metadata_fetched": 0,
                 "datasets_downloaded": 0,
+                "files_integrity_verified": 0,
+                "sources_skipped": 0,
                 "errors": [],
                 "cycles": [],
             }
 
             for source in sources:
-                # Ignorer les sources non automatisables
-                if source.status in ("catalog_only", "restricted"):
-                    results["skipped"] += 1
-                    results["cycles"].append({
-                        "source_id": source.source_id,
-                        "final_status": "skipped",
-                        "reason": source.status,
-                    })
-                    continue
-
-                if source.status == "authentication_required":
-                    api_key = self.config.get_env_key(source)
-                    if not api_key:
-                        results["skipped"] += 1
+                # Profil catalog : examiner TOUTES les sources, y compris
+                # catalog_only et restricted (section 2.3)
+                if profile != "catalog":
+                    if source.status in ("catalog_only", "restricted"):
+                        results["sources_skipped"] += 1
                         results["cycles"].append({
                             "source_id": source.source_id,
-                            "final_status": "authentication_required",
-                            "reason": f"Missing environment variable: {source.environment_key}",
+                            "final_status": "skipped",
+                            "reason": source.status,
                         })
                         continue
 
+                    if source.status == "authentication_required":
+                        api_key = self.config.get_env_key(source)
+                        if not api_key:
+                            results["sources_skipped"] += 1
+                            results["cycles"].append({
+                                "source_id": source.source_id,
+                                "final_status": "authentication_required",
+                                "reason": f"Missing env var: {source.environment_key}",
+                            })
+                            continue
+
                 collector = self.collector_registry.get_collector(source)
                 if not collector:
-                    results["failed"] += 1
+                    if profile == "catalog":
+                        results["cycles"].append({
+                            "source_id": source.source_id,
+                            "final_status": "manual_action_required",
+                            "reason": f"No collector for: {source.connector}",
+                        })
+                        results["sources_skipped"] += 1
+                        continue
                     results["errors"].append({
                         "source_id": source.source_id,
-                        "error": "No collector available for connector: " + str(source.connector),
+                        "error": f"No collector for connector: {source.connector}",
                     })
                     results["cycles"].append({
                         "source_id": source.source_id,
@@ -369,26 +452,53 @@ class Orchestrator:
                     })
                     continue
 
-                results["processed"] += 1
+                results["sources_queried"] += 1
                 cycle = self._run_collector_cycle(collector, source, profile, raw_dir)
                 results["cycles"].append(cycle)
-                results["datasets_downloaded"] += cycle["datasets_downloaded"]
 
-                if cycle["final_status"] in ("downloaded", "metadata_fetched", "datasets_discovered"):
-                    results["successful"] += 1
+                # Agrégation des statistiques séparées
+                if any(s["step"] == "search" and s["status"] == "completed"
+                       for s in cycle["steps"]):
+                    results["searches_succeeded"] += 1
                 else:
-                    results["failed"] += 1
+                    results["searches_failed"] += 1
+                results["datasets_discovered"] += cycle.get("datasets_discovered", 0)
+                ids_count = sum(
+                    s.get("ids_extracted", 0) for s in cycle["steps"]
+                    if s["step"] == "id_extraction"
+                )
+                results["ids_extracted"] += ids_count
+                results["metadata_fetched"] += cycle.get("metadata_fetched", 0)
+                results["datasets_downloaded"] += cycle.get("datasets_downloaded", 0)
+                results["files_integrity_verified"] += cycle.get(
+                    "files_integrity_verified", 0
+                )
+
+                if cycle["final_status"] == "failed":
                     results["errors"].append({
                         "source_id": source.source_id,
                         "error": f"Collection ended in status: {cycle['final_status']}",
                     })
 
             results["completed_at"] = datetime.utcnow().isoformat()
-            results["status"] = "completed" if results["successful"] > 0 else "partial"
+
+            # Politique de statuts claire (section 2.5)
+            if results["sources_queried"] == 0:
+                results["status"] = "blocked"
+            elif results["searches_succeeded"] == 0 and results["sources_queried"] > 0:
+                results["status"] = "failed"
+            elif results["files_integrity_verified"] > 0:
+                results["status"] = "completed"
+            elif results["metadata_fetched"] > 0 or results["datasets_discovered"] > 0:
+                results["status"] = "completed_with_warnings"
+            elif results["searches_succeeded"] > 0:
+                results["status"] = "partial"
+            else:
+                results["status"] = "failed"
+
             self.checkpoint.complete_checkpoint(checkpoint_id)
-            self.logger.info("Collection completed",
-                             successful=results["successful"],
-                             failed=results["failed"],
+            self.logger.info("Collection completed", status=results["status"],
+                             queried=results["sources_queried"],
                              downloaded=results["datasets_downloaded"])
             return results
 
@@ -636,6 +746,7 @@ class Orchestrator:
         ]
 
         failed_steps = []
+        warning_steps = []
         for step_name, step_func in steps:
             self.logger.info(f"Executing step: {step_name}")
             try:
@@ -646,8 +757,11 @@ class Orchestrator:
                     "status": step_status,
                     "result": step_result,
                 })
-                if step_status == "failed":
+                # Section 2.5 : distinguer les statuts réellement
+                if step_status in ("failed", "blocked"):
                     failed_steps.append(step_name)
+                elif step_status in ("partial", "completed_with_warnings"):
+                    warning_steps.append(step_name)
                 self.logger.info(f"Step finished: {step_name}", status=step_status)
             except Exception as e:
                 self.logger.error(f"Step failed: {step_name}", error=str(e))
@@ -659,9 +773,19 @@ class Orchestrator:
                 failed_steps.append(step_name)
 
         results["completed_at"] = datetime.utcnow().isoformat()
-        # Ne jamais annoncer completed si une étape obligatoire a échoué
-        results["status"] = "failed" if failed_steps else "completed"
+        # Politique de statuts (section 2.5) :
+        # - failed/blocked sur une étape obligatoire → failed global
+        # - partial/completed_with_warnings → completed_with_warnings global
+        # - completed partout → completed global
+        # Ne JAMAIS annoncer completed si une étape obligatoire a échoué
+        if failed_steps:
+            results["status"] = "failed"
+        elif warning_steps:
+            results["status"] = "completed_with_warnings"
+        else:
+            results["status"] = "completed"
         results["failed_steps"] = failed_steps
+        results["warning_steps"] = warning_steps
 
         self.logger.info("Full pipeline execution finished", status=results["status"])
         return results

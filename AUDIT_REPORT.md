@@ -95,3 +95,48 @@ lunar-engine plan
 - **Paquet** : créé et vérifiable, avec coverage_matrix et statuts explicites
 - **Transmission** : ne prétend JAMAIS confirmer une réception non constatée
 - **Rapports Grok** : compacts (`grok_brief.json`)
+
+---
+
+## Phase 2 — Corrections critiques (mission phase 2)
+
+| # | Problème | Fichier | Correction | Test |
+|---|----------|---------|------------|------|
+| 2.1 | `_extract_dataset_ids()` champs codés en dur + erreur `" accession"` + ignore `id_field` | orchestrator.py, generic_rest.py | Extraction via `response_config.id_field` avec chemins pointés ; suppression des champs codés en dur | `test_extract_dataset_ids_uses_config`, `test_extract_id_nested_path` |
+| 2.2 | Limite arbitraire de 20 IDs (`data[:20]`) | orchestrator.py | Supprimée ; la limite dépend du profil, pas du code | `test_extract_dataset_ids_no_arbitrary_limit` (50 IDs) |
+| 2.3 | Profil CATALOG ignorait les sources catalog_only | orchestrator.py | Catalog examine TOUTES les sources, enregistre les actions manuelles | `test_catalog_profile_examines_all_sources` |
+| 2.4 | Compteur unique `successful` mélangeait les étapes | orchestrator.py | Statistiques séparées : examinées, interrogées, recherches, datasets, IDs, métadonnées, téléchargements, vérifications | `test_collect_separate_statistics` |
+| 2.5 | `partial` traité comme réussite dans run_all() | orchestrator.py | Politique claire : completed/completed_with_warnings/partial/failed/blocked | `test_collect_status_policy` |
+| 2.6 | Double appel `fetch_metadata()` (orchestrator + download) | orchestrator.py, generic_rest.py | `download()` accepte `metadata=` pré-récupérées | `test_download_accepts_prefetched_metadata` |
+| 2.7 | Comptage `downloaded` avant vérification intégrité | orchestrator.py | Intégrité vérifiée AVANT comptage ; statuts downloaded/hashed/integrity_verified distincts | Cycle dans `_run_collector_cycle` |
+| 3.1 | Pagination seulement configurée, pas exécutée | generic_rest.py | Pagination RÉELLE : offset_limit, page_size, cursor, next_url ; déduplication, détection pages répétées, arrêt sur page vide | `test_pagination_offset_limit`, `test_pagination_deduplication`, `test_pagination_stops_on_empty_page` |
+| 4.2 | Endpoint metadata construit `api_url/{id}` | generic_rest.py | Endpoint explicitement configuré via `metadata_endpoint` ; sinon `manual_action_required` | `test_fetch_metadata_requires_configured_endpoint` |
+| 4.4 | Erreurs HTTP non gérées proprement | base.py, generic_rest.py | `HTTPError` avec code, source, endpoint, tentatives ; gestion 401/404/429/500/JSON invalide | `test_search_handles_http_401/404`, `test_search_handles_invalid_json` |
+| 5.1 | `validate_response()` retournait un booléen ignoré | base.py | Lève `HTTPError` avec contexte complet | `test_validate_response_raises_http_error` |
+| 5.2 | Auth déduite de l'URL (`api_key` dans URL → Bearer) | base.py | Auth explicite via `auth_type` : none/bearer/api_key_header/api_key_param/basic | `test_auth_explicit_not_deduced_from_url`, `test_auth_api_key_param` |
+| 5.3 | `_download_file()` écrivait directement le fichier final | base.py | Fichier temporaire + compteur streaming + suppression partiel + renommage atomique + SHA-256 | Intégré dans le cycle |
+| 6 | Collisions de fichiers (répertoire commun) | generic_rest.py | Répertoire organisé par `domain_id/source_id` | `test_download_creates_source_domain_dirs` |
+| 4.1 | `response_config` absent de sources.yaml | sources.yaml | Ajouté pour les 6 APIs réellement testées (NCBI×3, ClinicalTrials, Zenodo, WHO) | Vérification YAML |
+
+### Démonstration de collecte réelle (livrable G)
+
+Source : Zenodo API v2 (publique, documentée)
+
+```
+1. Recherche "fusion" → 279554 résultats, 5 récupérés
+2. IDs extraits : 23493321, 15065416, 24384572
+3. Métadonnées : titre, DOI 10.5281/zenodo.23493321, licence MIT
+4. Téléchargement : Model.zip (94 236 081 octets)
+5. SHA-256 calculé et vérifié : True
+6. Enregistrement SQLite : 1 dataset
+```
+
+### Résultats des tests
+
+```
+90 passed, 4 skipped
+```
+
+Commandes exécutées :
+- `python -m pytest tests/ --no-cov -q` → 90 passed, 4 skipped
+- Collecte réelle Zenodo → cycle complet successful

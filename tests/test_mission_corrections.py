@@ -51,7 +51,7 @@ def test_orchestrator_class_has_all_commands(config):
 # --- 16.1 : profils de collecte distincts ---
 
 def test_collection_profiles_are_distinct():
-    """Les 4 profils doivent avoir des comportements réellement distincts (4.2)."""
+    """Les 4 profils doivent avoir des comportements réellement distincts."""
     assert set(COLLECTION_PROFILES.keys()) == {"catalog", "sample", "standard", "full"}
 
     catalog = COLLECTION_PROFILES["catalog"]
@@ -59,15 +59,21 @@ def test_collection_profiles_are_distinct():
     standard = COLLECTION_PROFILES["standard"]
     full = COLLECTION_PROFILES["full"]
 
-    # Catalog : pas de téléchargement
+    # Catalog : pas de téléchargement, métadonnées seulement
     assert catalog["download"] is False
     assert catalog["metadata_only"] is True
 
-    # Les profils de téléchargement ont des limites croissantes
-    assert sample["max_datasets"] < standard["max_datasets"] < full["max_datasets"]
+    # Sample/standard/full : téléchargement activé
+    assert sample["download"] is True
+    assert standard["download"] is True
+    assert full["download"] is True
 
-    # Seuls catalog et sample diffèrent par metadata_only
-    assert sample["metadata_only"] is False
+    # Limites croissantes de datasets (full = 0 = pas de limite arbitraire)
+    assert sample["max_datasets"] < standard["max_datasets"]
+    assert full["max_datasets"] == 0  # 0 = sans limite
+
+    # max_pages : sample < standard < full (profondeur croissante)
+    assert sample["max_pages"] < standard["max_pages"] < full["max_pages"]
 
 
 def test_collection_statuses_cover_required_states():
@@ -105,15 +111,15 @@ def test_collect_rejects_unknown_profile(config, tmp_path):
 
 def test_generic_rest_response_config_extraction(config):
     """Le collecteur REST doit extraire les résultats via results_path configuré."""
-    from lunar_global.collectors.generic_rest import GenericRestCollector, _get_nested
+    from lunar_global.collectors.generic_rest import GenericRestCollector, get_nested
     from lunar_global.database import Database
     from lunar_global.provenance import ProvenanceManager
 
     # Test de _get_nested directement
     data = {"hits": {"hits": [{"id": "a"}, {"id": "b"}], "total": 2}}
-    assert _get_nested(data, "hits.hits") == [{"id": "a"}, {"id": "b"}]
-    assert _get_nested(data, "hits.total") == 2
-    assert _get_nested(data, "nonexistent") is None
+    assert get_nested(data, "hits.hits") == [{"id": "a"}, {"id": "b"}]
+    assert get_nested(data, "hits.total") == 2
+    assert get_nested(data, "nonexistent") is None
 
 
 def test_generic_rest_uses_response_config(config, tmp_path):
@@ -148,7 +154,7 @@ def test_generic_rest_uses_response_config(config, tmp_path):
     results = collector._extract_results(mock_data)
     assert results == [{"identifier": "X1"}]
 
-    total = collector._get_total_count(mock_data, results)
+    total = collector._get_total_count(mock_data)
     assert total == 1
 
 

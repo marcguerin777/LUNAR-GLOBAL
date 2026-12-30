@@ -418,6 +418,21 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Répositore de données scientifiques open access
+  response_config:
+    results_path: hits.hits
+    id_field: id
+    metadata_endpoint: https://zenodo.org/api/records/{id}
+    download_url_field: links.self
+    name_field: metadata.title
+    pagination:
+      strategy: page_size
+      page_param: page
+      size_param: size
+      total_path: hits.total
+      page_size: 25
+      max_pages: 10
+    auth_type: bearer
+    expected_format: json
 - source_id: iaea_pris
   domain_id: 09
   name: IAEA PRIS
@@ -573,6 +588,19 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Gene Expression Omnibus, nécessite email
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
+    expected_format: json
 - source_id: alphafold_db
   domain_id: '10'
   name: AlphaFold Database
@@ -730,6 +758,22 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Registre public des essais cliniques
+  response_config:
+    results_path: studies
+    id_field: protocolSection.identificationModule.nctId
+    metadata_endpoint: https://clinicaltrials.gov/api/v2/studies/{id}
+    metadata_path: null
+    download_url_field: protocolSection.identificationModule.nctId
+    name_field: protocolSection.identificationModule.briefTitle
+    pagination:
+      strategy: page_size
+      page_param: pageSize
+      size_param: pageSize
+      total_path: totalCount
+      page_size: 10
+      max_pages: 5
+    auth_type: none
+    expected_format: json
 - source_id: genbank
   domain_id: '13'
   name: GenBank
@@ -753,6 +797,18 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Base de séquences nucléotidiques
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
 - source_id: ncbi_sra
   domain_id: '13'
   name: NCBI SRA
@@ -775,6 +831,18 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Sequence Read Archive
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
 - source_id: ena
   domain_id: '13'
   name: ENA (European Nucleotide Archive)
@@ -910,6 +978,18 @@ sources:
   retrieval_method: api
   data_role: both
   notes: Données de l'Organisation Mondiale de la Santé
+  response_config:
+    results_path: value
+    id_field: Id
+    metadata_endpoint: https://ghoapi.azureedge.net/api/{id}
+    pagination:
+      strategy: offset_limit
+      offset_param: $skip
+      limit_param: $top
+      page_size: 100
+      max_pages: 10
+    auth_type: none
+    expected_format: json
 - source_id: world_bank
   domain_id: '16'
   name: World Bank Data
