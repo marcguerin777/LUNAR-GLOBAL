@@ -57,6 +57,15 @@ DOMAIN_QUERIES = {
     "20": {"format": "json", "per_page": "20"},
     "21": {"format": "json", "per_page": "20"},
     "30": {"format": "json", "per_page": "20"},
+    # Domaines bloqués → métadonnées scientifiques OpenAlex
+    "01": {"search": "nuclear fusion plasma", "per-page": "10"},
+    "02": {"search": "semiconductor band gap", "per-page": "10"},
+    "03": {"search": "lithium battery electrode", "per-page": "10"},
+    "04": {"search": "electric motor thermal", "per-page": "10"},
+    "06": {"search": "high temperature superconductor", "per-page": "10"},
+    "14": {"search": "neuroscience brain imaging", "per-page": "10"},
+    "19": {"search": "photovoltaic solar cell", "per-page": "10"},
+    "24": {"search": "advanced structural materials", "per-page": "10"},
 }
 
 # Configuration des validateurs génériques par domaine (normes réelles)

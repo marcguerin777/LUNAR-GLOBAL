@@ -727,3 +727,89 @@ def test_get_domain_validator_wb_indicator_sources():
                 "world_bank_energy_use"):
         v = get_domain_validator("09", sid)
         assert v.__class__.__name__ == "WorldBankIndicatorDataValidator", sid
+
+
+# === Tests du validateur OpenAlex ===
+
+from lunar_global.validation.domain_criteria import OpenAlexValidator
+
+
+def _openalex_work():
+    return {
+        "id": "https://openalex.org/W2036030858",
+        "doi": "https://doi.org/10.1103/revmodphys.65.255",
+        "title": "Nuclear fusion in dense plasmas",
+        "publication_year": 1993,
+        "cited_by_count": 325,
+        "type": "article",
+        "language": "en",
+        "authorships": [
+            {"author": {"id": "https://openalex.org/A5108748646",
+                        "display_name": "Setsuo Ichimaru"}},
+        ],
+    }
+
+
+def test_openalex_valid():
+    report = OpenAlexValidator().validate(
+        {"results": [_openalex_work()], "domain_id": "01"})
+    assert report["status"] == "passed"
+
+
+def test_openalex_bad_id_fails():
+    w = _openalex_work()
+    w["id"] = "not-an-openalex-id"
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "openalex_id_format" in report["failed_checks"]
+
+
+def test_openalex_bad_doi_fails():
+    w = _openalex_work()
+    w["doi"] = "not-a-doi"
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "doi_format" in report["failed_checks"]
+
+
+def test_openalex_null_doi_ok():
+    w = _openalex_work()
+    w["doi"] = None
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert report["status"] == "passed"
+
+
+def test_openalex_missing_title_fails():
+    w = _openalex_work()
+    del w["title"]
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "title_present" in report["failed_checks"]
+
+
+def test_openalex_bad_year_fails():
+    w = _openalex_work()
+    w["publication_year"] = 999
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "publication_year_valid" in report["failed_checks"]
+
+
+def test_openalex_negative_cites_fails():
+    w = _openalex_work()
+    w["cited_by_count"] = -5
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "cited_by_count_valid" in report["failed_checks"]
+
+
+def test_openalex_bad_author_id_fails():
+    w = _openalex_work()
+    w["authorships"][0]["author"]["id"] = "bad-author-id"
+    report = OpenAlexValidator().validate({"results": [w]})
+    assert "author_id_format" in report["failed_checks"]
+
+
+def test_openalex_empty_fails():
+    report = OpenAlexValidator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_get_domain_validator_openalex():
+    v = get_domain_validator("01", "openalex")
+    assert v.__class__.__name__ == "OpenAlexValidator"

@@ -1718,3 +1718,28 @@ sources:
     id_field: countryiso3code|date
   notes: Indicateur World Bank EG.USE.PCAP.KG.OE — consommation énergie
   terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: openalex
+  domain_id: '00'
+  name: OpenAlex — métadonnées scientifiques ouvertes
+  api_url: https://api.openalex.org/works
+  official_url: https://openalex.org
+  access_type: rest_api
+  authentication_required: false
+  license: CC0
+  terms_url: https://openalex.org/terms
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: metadata
+  response_config:
+    results_path: results
+    id_field: id
+    pagination:
+      strategy: page_size
+      page_param: page
+      size_param: per-page
+      page_size: 10
+      total_path: meta.count
+      max_pages: 3
+  notes: OpenAlex API — oeuvres scientifiques (articles, DOI, citations). Gratuit
+    sans clé.

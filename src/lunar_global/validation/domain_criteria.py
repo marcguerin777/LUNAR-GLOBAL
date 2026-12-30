@@ -1442,6 +1442,128 @@ class WorldBankIndicatorDataValidator:
         }
 
 
+OPENALEX_ID_PATTERN = re.compile(r"^https://openalex\.org/W\d+$")
+OPENALEX_AUTHOR_PATTERN = re.compile(r"^https://openalex\.org/A\d+$")
+
+
+class OpenAlexValidator:
+    """Validateur OpenAlex (métadonnées scientifiques ouvertes).
+
+    Utilisé pour les domaines sans source de données expérimentales
+    accessible : collecte de métadonnées réelles (articles, DOI,
+    citations) via l'API OpenAlex publique.
+
+    Normes officiel OpenAlex :
+    - id : https://openalex.org/W{numéro}
+    - doi : URL https://doi.org/10.xxxx/... ou null
+    - title : chaîne non-vide
+    - publication_year : entier valide
+    - cited_by_count : entier >= 0
+    - type : type de travail OpenAlex (chaîne non-vide)
+    - authorships : liste avec author.id au format OpenAlex
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} oeuvres OpenAlex",
+        }
+        if not records:
+            return {
+                "validator": "OpenAlexValidator",
+                "domain_id": catalog.get("domain_id", "?"),
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune oeuvre OpenAlex — validation impossible",
+            }
+        ids, bad_id, bad_doi, bad_title, bad_year, bad_cites, bad_type, bad_auth = (
+            [], [], [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            wid = str(r.get("id", ""))
+            ids.append(wid)
+            if not OPENALEX_ID_PATTERN.match(wid):
+                bad_id.append(wid or "?")
+            doi = r.get("doi")
+            if doi is not None:
+                doi_str = str(doi)
+                if not (DOI_PATTERN.match(doi_str)
+                        or re.match(r"^https://doi\.org/10\.\d{4,9}/\S+$", doi_str)):
+                    bad_doi.append(f"{wid}:{doi_str[:40]}")
+            if not r.get("title"):
+                bad_title.append(wid)
+            year = r.get("publication_year")
+            if year is not None:
+                try:
+                    if not (1000 <= int(year) <= 2100):
+                        bad_year.append(str(year))
+                except (ValueError, TypeError):
+                    bad_year.append(str(year))
+            cites = r.get("cited_by_count")
+            if cites is not None:
+                try:
+                    if int(cites) < 0:
+                        bad_cites.append(str(cites))
+                except (ValueError, TypeError):
+                    bad_cites.append(str(cites))
+            if not r.get("type"):
+                bad_type.append(wid)
+            for a in r.get("authorships", []):
+                aid = (a.get("author") or {}).get("id", "")
+                if aid and not OPENALEX_AUTHOR_PATTERN.match(str(aid)):
+                    bad_auth.append(f"{wid}:{aid}")
+        duplicates = len(ids) - len(set(ids))
+        checks["openalex_id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} IDs invalides (norme openalex.org/W)",
+            "examples": bad_id[:5],
+        }
+        checks["openalex_id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["doi_format"] = {
+            "passed": len(bad_doi) == 0,
+            "details": f"{len(bad_doi)} DOI invalides", "examples": bad_doi[:5],
+        }
+        checks["title_present"] = {
+            "passed": len(bad_title) == 0,
+            "details": f"{len(bad_title)} sans title", "examples": bad_title[:5],
+        }
+        checks["publication_year_valid"] = {
+            "passed": len(bad_year) == 0,
+            "details": f"{len(bad_year)} années invalides",
+            "examples": bad_year[:5],
+        }
+        checks["cited_by_count_valid"] = {
+            "passed": len(bad_cites) == 0,
+            "details": f"{len(bad_cites)} compteurs de citations invalides",
+            "examples": bad_cites[:5],
+        }
+        checks["type_present"] = {
+            "passed": len(bad_type) == 0,
+            "details": f"{len(bad_type)} sans type", "examples": bad_type[:5],
+        }
+        checks["author_id_format"] = {
+            "passed": len(bad_auth) == 0,
+            "details": f"{len(bad_auth)} IDs auteur invalides",
+            "examples": bad_auth[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "OpenAlexValidator",
+            "domain_id": catalog.get("domain_id", "?"),
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
 # Enregistrement des validateurs stricts par domaine
 DOMAIN_VALIDATORS["05"] = NasaNtrsValidator
 DOMAIN_VALIDATORS["10"] = RcsbPdbValidator
@@ -1485,5 +1607,7 @@ def get_domain_validator(domain_id: str, source_id: str | None = None):
             "world_bank_energy_use",
         ):
             return WorldBankIndicatorDataValidator()
+        if source_id == "openalex":
+            return OpenAlexValidator()
     cls = DOMAIN_VALIDATORS.get(domain_id)
     return cls() if cls else None
