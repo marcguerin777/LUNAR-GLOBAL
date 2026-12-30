@@ -1,0 +1,291 @@
+"""Gestion de la base de données SQLite locale."""
+
+from __future__ import annotations
+
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Generator
+
+from .configuration import Configuration
+
+
+class Database:
+    """Gestionnaire de base de données SQLite pour l'indexation locale."""
+
+    def __init__(self, config: Configuration):
+        self.config = config
+        self.db_path = Path(config.settings.database_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self._init_db()
+
+    def _init_db(self) -> None:
+        """Initialise les tables de la base de données."""
+        with self.get_connection() as conn:
+            conn.executescript("""
+                CREATE TABLE IF NOT EXISTS sources (
+                    source_id TEXT PRIMARY KEY,
+                    domain_id TEXT,
+                    name TEXT,
+                    status TEXT,
+                    last_checked TEXT,
+                    retrieval_method TEXT,
+                    data_role TEXT,
+                    notes TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS datasets (
+                    dataset_id TEXT PRIMARY KEY,
+                    source_id TEXT,
+                    domain_id TEXT,
+                    name TEXT,
+                    url TEXT,
+                    status TEXT,
+                    downloaded_at TEXT,
+                    file_path TEXT,
+                    file_size INTEGER,
+                    sha256 TEXT,
+                    license TEXT,
+                    FOREIGN KEY (source_id) REFERENCES sources(source_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS files (
+                    file_id TEXT PRIMARY KEY,
+                    dataset_id TEXT,
+                    original_name TEXT,
+                    stored_path TEXT,
+                    file_size INTEGER,
+                    mime_type TEXT,
+                    sha256 TEXT,
+                    integrity_status TEXT,
+                    retrieved_at TEXT,
+                    FOREIGN KEY (dataset_id) REFERENCES datasets(dataset_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS parameters (
+                    parameter_id TEXT PRIMARY KEY,
+                    domain_id TEXT,
+                    name TEXT,
+                    quantity TEXT,
+                    original_unit TEXT,
+                    normalized_unit TEXT,
+                    data_type TEXT,
+                    source_ids TEXT,
+                    extracted_at TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS checkpoints (
+                    checkpoint_id TEXT PRIMARY KEY,
+                    step_name TEXT,
+                    status TEXT,
+                    created_at TEXT,
+                    completed_at TEXT,
+                    error_message TEXT,
+                    metadata TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS collection_log (
+                    log_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    timestamp TEXT,
+                    level TEXT,
+                    source_id TEXT,
+                    message TEXT,
+                    details TEXT
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_datasets_source ON datasets(source_id);
+                CREATE INDEX IF NOT EXISTS idx_datasets_domain ON datasets(domain_id);
+                CREATE INDEX IF NOT EXISTS idx_files_dataset ON files(dataset_id);
+                CREATE INDEX IF NOT EXISTS idx_checkpoints_step ON checkpoints(step_name);
+                CREATE INDEX IF NOT EXISTS idx_log_timestamp ON collection_log(timestamp);
+            """)
+            conn.commit()
+
+    @contextmanager
+    def get_connection(self) -> Generator[sqlite3.Connection, None, None]:
+        """Contexte de gestion pour une connexion SQLite."""
+        conn = sqlite3.connect(str(self.db_path))
+        conn.row_factory = sqlite3.Row
+        try:
+            yield conn
+        finally:
+            conn.close()
+
+    def register_source(self, source_data: dict[str, Any]) -> None:
+        """Enregistre ou met à jour une source."""
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT OR REPLACE INTO sources
+                (source_id, domain_id, name, status, last_checked, retrieval_method, data_role, notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                source_data.get("source_id"),
+                source_data.get("domain_id"),
+                source_data.get("name"),
+                source_data.get("status"),
+                datetime.utcnow().isoformat(),
+                source_data.get("retrieval_method"),
+                source_data.get("data_role"),
+                source_data.get("notes"),
+            ))
+            conn.commit()
+
+    def register_dataset(self, dataset_data: dict[str, Any]) -> None:
+        """Enregistre ou met à jour un dataset."""
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT OR REPLACE INTO datasets
+                (dataset_id, source_id, domain_id, name, url, status, downloaded_at, file_path, file_size, sha256, license)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                dataset_data.get("dataset_id"),
+                dataset_data.get("source_id"),
+                dataset_data.get("domain_id"),
+                dataset_data.get("name"),
+                dataset_data.get("url"),
+                dataset_data.get("status", "identified"),
+                datetime.utcnow().isoformat(),
+                dataset_data.get("file_path"),
+                dataset_data.get("file_size"),
+                dataset_data.get("sha256"),
+                dataset_data.get("license"),
+            ))
+            conn.commit()
+
+    def register_file(self, file_data: dict[str, Any]) -> None:
+        """Enregistre ou met à jour un fichier."""
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT OR REPLACE INTO files
+                (file_id, dataset_id, original_name, stored_path, file_size, mime_type, sha256, integrity_status, retrieved_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                file_data.get("file_id"),
+                file_data.get("dataset_id"),
+                file_data.get("original_name"),
+                file_data.get("stored_path"),
+                file_data.get("file_size"),
+                file_data.get("mime_type"),
+                file_data.get("sha256"),
+                file_data.get("integrity_status", "pending"),
+                datetime.utcnow().isoformat(),
+            ))
+            conn.commit()
+
+    def register_parameter(self, param_data: dict[str, Any]) -> None:
+        """Enregistre un paramètre extrait."""
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT OR REPLACE INTO parameters
+                (parameter_id, domain_id, name, quantity, original_unit, normalized_unit, data_type, source_ids, extracted_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                param_data.get("parameter_id"),
+                param_data.get("domain_id"),
+                param_data.get("name"),
+                param_data.get("quantity"),
+                param_data.get("original_unit"),
+                param_data.get("normalized_unit"),
+                param_data.get("data_type"),
+                param_data.get("source_ids"),
+                datetime.utcnow().isoformat(),
+            ))
+            conn.commit()
+
+    def create_checkpoint(self, checkpoint_id: str, step_name: str, metadata: dict[str, Any] | None = None) -> None:
+        """Crée un checkpoint d'exécution."""
+        import json
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT OR REPLACE INTO checkpoints
+                (checkpoint_id, step_name, status, created_at, metadata)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                checkpoint_id,
+                step_name,
+                "in_progress",
+                datetime.utcnow().isoformat(),
+                json.dumps(metadata or {}),
+            ))
+            conn.commit()
+
+    def complete_checkpoint(self, checkpoint_id: str, error_message: str | None = None) -> None:
+        """Marque un checkpoint comme terminé."""
+        with self.get_connection() as conn:
+            if error_message:
+                conn.execute("""
+                    UPDATE checkpoints SET status = ?, completed_at = ?, error_message = ?
+                    WHERE checkpoint_id = ?
+                """, ("error", datetime.utcnow().isoformat(), error_message, checkpoint_id))
+            else:
+                conn.execute("""
+                    UPDATE checkpoints SET status = ?, completed_at = ?
+                    WHERE checkpoint_id = ?
+                """, ("completed", datetime.utcnow().isoformat(), checkpoint_id))
+            conn.commit()
+
+    def log(self, level: str, message: str, source_id: str | None = None, details: str | None = None) -> None:
+        """Ajoute une entrée au journal de collecte."""
+        with self.get_connection() as conn:
+            conn.execute("""
+                INSERT INTO collection_log (timestamp, level, source_id, message, details)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                datetime.utcnow().isoformat(),
+                level,
+                source_id,
+                message,
+                details,
+            ))
+            conn.commit()
+
+    def get_sources_by_status(self, status: str) -> list[dict[str, Any]]:
+        """Récupère les sources par statut."""
+        with self.get_connection() as conn:
+            cursor = conn.execute("SELECT * FROM sources WHERE status = ?", (status,))
+            return [dict(row) for row in cursor.fetchall()]
+
+    def get_datasets_by_domain(self, domain_id: str) -> list[dict[str, Any]]:
+        """Récupère les datasets d'un domaine."""
+        with self.get_connection() as conn:
+            cursor = conn.execute("SELECT * FROM datasets WHERE domain_id = ?", (domain_id,))
+            return [dict(row) for row in cursor.fetchall()]
+
+    def get_statistics(self) -> dict[str, Any]:
+        """Récupère les statistiques globales."""
+        with self.get_connection() as conn:
+            stats = {}
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM sources")
+            stats["total_sources"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM sources WHERE status = 'available'")
+            stats["available_sources"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM sources WHERE status = 'authentication_required'")
+            stats["auth_required_sources"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM sources WHERE status = 'catalog_only'")
+            stats["catalog_only_sources"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM datasets")
+            stats["total_datasets"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM datasets WHERE status = 'downloaded'")
+            stats["downloaded_datasets"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM files")
+            stats["total_files"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT SUM(file_size) as total FROM files")
+            result = cursor.fetchone()["total"]
+            stats["total_size_bytes"] = result if result else 0
+            
+            cursor = conn.execute("SELECT COUNT(DISTINCT domain_id) as count FROM datasets")
+            stats["domains_represented"] = cursor.fetchone()["count"]
+            
+            cursor = conn.execute("SELECT COUNT(*) as count FROM parameters")
+            stats["total_parameters"] = cursor.fetchone()["count"]
+            
+            return stats
