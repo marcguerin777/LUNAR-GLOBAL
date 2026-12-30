@@ -74,7 +74,14 @@ class Settings(BaseModel):
 
 
 class Domain(BaseModel):
-    """Représente un domaine scientifique."""
+    """Représente un domaine scientifique.
+
+    Les champs optionnels `research_goals`, `validation_method` et
+    `distinctions_required` reflètent la spécification complète des
+    domaines (SPEC_DOMAINS.md) : objectifs de recherche, méthode de
+    validation méthodologique et distinctions à établir strictement
+    (ex: calculé vs synthétisé vs mesuré).
+    """
 
     id: str
     slug: str
@@ -84,6 +91,9 @@ class Domain(BaseModel):
     sources: list[str] = Field(default=[])
     parameters: list[str] = Field(default=[])
     criteria: list[str] = Field(default=[])
+    research_goals: list[str] = Field(default=[])
+    validation_method: str | None = None
+    distinctions_required: list[str] = Field(default=[])
 
 
 class Source(BaseModel):
@@ -108,6 +118,9 @@ class Source(BaseModel):
     retrieval_method: str
     data_role: str
     notes: str | None = None
+    # Configuration spécifique à la réponse API (section 16.4) :
+    # permet de définir les chemins et paramètres réels de chaque source
+    response_config: dict[str, Any] | None = None
 
 
 class Parameter(BaseModel):

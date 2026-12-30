@@ -12,34 +12,143 @@ from ..hashing import calculate_sha256, verify_file_integrity
 logger = structlog.get_logger()
 
 
+def calculate_hash(file_path: str | Path, algorithm: str = "sha256") -> str:
+    """Calcule une empreinte avec l'algorithme demandé (md5 ou sha256)."""
+    import hashlib
+
+    file_path = Path(file_path)
+    h = hashlib.new(algorithm)
+    with open(file_path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 class IntegrityChecker:
     """Vérificateur d'intégrité des fichiers et données."""
     
     def __init__(self):
         self.logger = logger.bind(component="IntegrityChecker")
     
-    def check_file(self, file_path: str | Path, expected_hash: str | None = None) -> dict[str, Any]:
-        """Vérifie l'intégrité d'un fichier.
-        
-        Args:
-            file_path: Chemin du fichier
-            expected_hash: Empreinte SHA-256 attendue (optionnel)
-        
-        Returns:
-            Résultat de la vérification
+    def check_file_with_source_checksum(self, file_path: str | Path,
+                                        source_checksum: str) -> dict[str, Any]:
+        """Vérifie un fichier contre la checksum FOURNIE PAR LA SOURCE.
+
+        source_checksum est au format "algo:hash" (ex: Zenodo
+        "sha256:..." ou "md5:..."). L'algorithme EST respecté :
+        - sha256 → comparaison SHA-256
+        - md5 → comparaison MD5 RÉELLE
+        - algo inconnu → valid=False, vérification NON effectuée
+          (source_verified=False, jamais de faux positif)
+
+        Retourne un rapport avec source_verified qui ne vaut True
+        QUE si la comparaison a réellement été faite et a réussi.
         """
         file_path = Path(file_path)
-        
+
+        if not file_path.exists() or not file_path.is_file():
+            return {
+                "valid": False,
+                "source_verified": False,
+                "verified": False,
+                "error": "File not found or not a file",
+                "file_path": str(file_path),
+            }
+
+        if file_path.stat().st_size == 0:
+            return {
+                "valid": False,
+                "source_verified": False,
+                "verified": False,
+                "error": "File is empty (0 bytes)",
+                "file_path": str(file_path),
+            }
+
+        if ":" not in source_checksum:
+            return {
+                "valid": False,
+                "source_verified": False,
+                "verified": False,
+                "error": f"Invalid source checksum format: {source_checksum}",
+                "file_path": str(file_path),
+            }
+
+        algorithm, expected_hash = source_checksum.split(":", 1)
+        algorithm = algorithm.lower()
+
+        if algorithm not in ("md5", "sha256"):
+            # Algo non supporté : on NE FAIT PAS semblant de vérifier
+            return {
+                "valid": False,
+                "source_verified": False,
+                "verified": False,
+                "error": f"Unsupported checksum algorithm '{algorithm}'; "
+                         f"source verification NOT performed",
+                "file_path": str(file_path),
+                "algorithm": algorithm,
+            }
+
+        actual_hash = calculate_hash(file_path, algorithm)
+        matches = actual_hash.lower() == expected_hash.lower()
+
+        return {
+            "valid": matches,
+            "source_verified": matches,
+            "verified": True,  # La comparaison a bien été effectuée
+            "algorithm": algorithm,
+            "expected_hash": expected_hash,
+            "actual_hash": actual_hash,
+            "hash_matches": matches,
+            "file_path": str(file_path),
+            "file_size": file_path.stat().st_size,
+            "error": None if matches else
+                     f"{algorithm.upper()} mismatch with source checksum",
+        }
+
+    def check_file(self, file_path: str | Path, expected_hash: str | None = None) -> dict[str, Any]:
+        """Vérifie l'intégrité d'un fichier (corrigé phase 2, partie G).
+
+        Un fichier VIDE ou ILLISIBLE est déclaré invalide, même sans
+        empreinte attendue. Calculer un hash n'est PAS une validation
+        d'intégrité par rapport à la source.
+        """
+        file_path = Path(file_path)
+
         if not file_path.exists():
             return {
                 "valid": False,
                 "error": "File not found",
                 "file_path": str(file_path),
             }
-        
-        actual_hash = calculate_sha256(file_path)
+
+        if not file_path.is_file():
+            return {
+                "valid": False,
+                "error": "Path is not a file",
+                "file_path": str(file_path),
+            }
+
         file_size = file_path.stat().st_size
-        
+
+        # Fichier vide = invalide (partie G de la revue)
+        if file_size == 0:
+            return {
+                "valid": False,
+                "error": "File is empty (0 bytes)",
+                "file_path": str(file_path),
+                "file_size": 0,
+                "checks": {"exists": True, "readable": True, "not_empty": False},
+            }
+
+        try:
+            actual_hash = calculate_sha256(file_path)
+        except (PermissionError, OSError) as e:
+            return {
+                "valid": False,
+                "error": f"File not readable: {e}",
+                "file_path": str(file_path),
+            }
+
         result = {
             "valid": True,
             "file_path": str(file_path),
@@ -48,15 +157,19 @@ class IntegrityChecker:
             "checks": {
                 "exists": True,
                 "readable": True,
-                "not_empty": file_size > 0,
+                "not_empty": True,
             },
+            "note": "Hash calculated. External hash comparison only when "
+                    "expected_hash is provided.",
         }
-        
+
         if expected_hash:
             result["expected_hash"] = expected_hash
             result["hash_matches"] = actual_hash.lower() == expected_hash.lower()
             result["valid"] = result["valid"] and result["hash_matches"]
-        
+            if not result["hash_matches"]:
+                result["error"] = "SHA-256 mismatch with source-provided hash"
+
         return result
     
     def check_directory(self, dir_path: str | Path) -> dict[str, Any]:
@@ -80,12 +193,21 @@ class IntegrityChecker:
         files = list(dir_path.rglob("*"))
         file_checks = []
         total_size = 0
-        
-        for file_path in files:
-            if file_path.is_file():
-                check = self.check_file(file_path)
-                file_checks.append(check)
-                total_size += check.get("file_size", 0)
+
+        # Répertoire vide = invalide (partie G de la revue)
+        actual_files = [f for f in files if f.is_file()]
+        if not actual_files:
+            return {
+                "valid": False,
+                "error": "Directory contains no files",
+                "dir_path": str(dir_path),
+                "files_count": 0,
+            }
+
+        for file_path in actual_files:
+            check = self.check_file(file_path)
+            file_checks.append(check)
+            total_size += check.get("file_size", 0)
         
         return {
             "valid": all(c["valid"] for c in file_checks),

@@ -9,6 +9,7 @@ import structlog
 from ..configuration import Configuration, Source
 from ..database import Database
 from ..provenance import ProvenanceManager
+from ..validation.security import SharedVolumeTracker
 from .base import BaseCollector
 from .clinical_trials import ClinicalTrialsCollector
 from .eurostat import EurostatCollector
@@ -42,6 +43,18 @@ class CollectorRegistry:
         self.db = database
         self.provenance = provenance
         self.logger = logger.bind(component="CollectorRegistry")
+        # Tracker de volume UNIQUE partagé par TOUS les collecteurs du
+        # registry (point 5 de la revue) : la limite de volume est réellement
+        # globale à l'échelle de toute la collecte, pas par collecteur.
+        self.volume_tracker = SharedVolumeTracker(
+            max_total_volume_bytes=config.settings.max_total_volume_mb * 1024 * 1024,
+            max_domain_volume_bytes=config.settings.max_volume_per_domain_mb * 1024 * 1024,
+        )
+
+    def reset_volume_tracker(self) -> None:
+        """Réinitialise le volume partagé (appelé au début d'une collecte)."""
+        self.volume_tracker.total_downloaded = 0
+        self.volume_tracker.domain_downloaded.clear()
     
     def get_collector(self, source: Source) -> BaseCollector | None:
         """Instancie le collecteur approprié pour une source.
@@ -74,6 +87,7 @@ class CollectorRegistry:
                 database=self.db,
                 provenance=self.provenance,
                 source=source,
+                volume_tracker=self.volume_tracker,
             )
         except Exception as e:
             self.logger.error(

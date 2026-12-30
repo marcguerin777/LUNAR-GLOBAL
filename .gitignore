@@ -4,7 +4,7 @@
 .venv/
 venv/
 env/
-__.pycache__/
+__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -44,7 +44,16 @@ exports/
 *.tar.gz
 
 # Rapports et logs
-reports/
+# Les rapports Markdown (PILOT_REPORT_*.md, etc.) sont versionnés.
+# Seuls les JSON runtime générés par `run_all.py report` sont ignorés.
+reports/grok_brief.json
+reports/domain_coverage.json
+reports/mission_summary.json
+reports/lunar_package_status.json
+reports/collection_errors.json
+reports/global_report.json
+reports/global_report.md
+reports/domains/
 logs/
 *.log
 
