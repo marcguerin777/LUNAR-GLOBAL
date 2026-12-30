@@ -225,3 +225,168 @@ def test_new_database_declares_composite_fk(config, tmp_path):
         assert ("dataset_id", "dataset_id") in fks
     finally:
         conn.close()
+
+
+INTERMEDIATE_SCHEMA = """
+CREATE TABLE sources (
+    source_id TEXT PRIMARY KEY,
+    domain_id TEXT,
+    name TEXT,
+    status TEXT,
+    last_checked TEXT,
+    retrieval_method TEXT,
+    data_role TEXT,
+    notes TEXT
+);
+-- Base INTERMÉDIAIRE : datasets a DÉJÀ la PK composite
+CREATE TABLE datasets (
+    dataset_id TEXT,
+    source_id TEXT,
+    domain_id TEXT,
+    name TEXT,
+    url TEXT,
+    status TEXT,
+    downloaded_at TEXT,
+    file_path TEXT,
+    file_size INTEGER,
+    sha256 TEXT,
+    license TEXT,
+    PRIMARY KEY (source_id, dataset_id),
+    FOREIGN KEY (source_id) REFERENCES sources(source_id)
+);
+-- files a la colonne source_id PRÉSENTE mais les lignes sont NULL,
+-- et l'ANCIENNE FK simple (incohérente : dataset_id n'est plus unique)
+CREATE TABLE files (
+    file_id TEXT PRIMARY KEY,
+    dataset_id TEXT,
+    source_id TEXT,
+    original_name TEXT,
+    stored_path TEXT,
+    file_size INTEGER,
+    mime_type TEXT,
+    sha256 TEXT,
+    integrity_status TEXT,
+    retrieved_at TEXT,
+    FOREIGN KEY (dataset_id) REFERENCES datasets(dataset_id)
+);
+"""
+
+
+def _create_intermediate_database(db_path: Path) -> None:
+    """Crée la base intermédiaire : source_id présent mais NULL."""
+    conn = sqlite3.connect(str(db_path))
+    conn.executescript(INTERMEDIATE_SCHEMA)
+    conn.execute(
+        "INSERT INTO sources (source_id, domain_id, name, status) "
+        "VALUES ('src_a', '01', 'Source A', 'available')"
+    )
+    conn.execute(
+        "INSERT INTO sources (source_id, domain_id, name, status) "
+        "VALUES ('src_b', '02', 'Source B', 'available')"
+    )
+    conn.execute(
+        "INSERT INTO datasets (dataset_id, source_id, domain_id, name, status) "
+        "VALUES ('DS-1', 'src_a', '01', 'Dataset A', 'downloaded')"
+    )
+    conn.execute(
+        "INSERT INTO datasets (dataset_id, source_id, domain_id, name, status) "
+        "VALUES ('DS-2', 'src_b', '02', 'Dataset B', 'downloaded')"
+    )
+    # Fichiers avec source_id NULL (laissés par l'ancienne migration)
+    conn.execute(
+        "INSERT INTO files (file_id, dataset_id, source_id, original_name, "
+        "stored_path) VALUES ('F-1', 'DS-1', NULL, 'a.bin', '/tmp/a.bin')"
+    )
+    conn.execute(
+        "INSERT INTO files (file_id, dataset_id, source_id, original_name, "
+        "stored_path) VALUES ('F-2', 'DS-2', NULL, 'b.bin', '/tmp/b.bin')"
+    )
+    conn.commit()
+    conn.close()
+
+
+def test_migration_intermediate_backfills_null_source_id(config, tmp_path):
+    """Scénario intermédiaire (revue) : datasets PK composite DÉJÀ en
+    place, files.source_id PRÉSENT mais NULL, ancienne FK simple.
+    La migration doit BACKFILLER source_id, pas seulement quand la
+    colonne est absente."""
+    db_path = tmp_path / "test.db"
+    _create_intermediate_database(db_path)
+
+    Database(config)  # déclenche la migration
+
+    conn = sqlite3.connect(str(db_path))
+    try:
+        # 1. source_id backfillé depuis datasets
+        files = conn.execute(
+            "SELECT file_id, dataset_id, source_id FROM files ORDER BY file_id"
+        ).fetchall()
+        assert files == [("F-1", "DS-1", "src_a"), ("F-2", "DS-2", "src_b")]
+
+        # 2. FK composite en place
+        fks = _files_fk_to_datasets(conn)
+        assert ("source_id", "source_id") in fks
+        assert ("dataset_id", "dataset_id") in fks
+
+        # 3. PRAGMA foreign_key_check : AUCUNE anomalie
+        violations = conn.execute("PRAGMA foreign_key_check").fetchall()
+        assert violations == []
+    finally:
+        conn.close()
+
+    # 4. FK composite FONCTIONNELLE avec foreign_keys=ON
+    conn = sqlite3.connect(str(db_path))
+    conn.execute("PRAGMA foreign_keys=ON")
+    try:
+        conn.execute(
+            "INSERT INTO files (file_id, dataset_id, source_id, original_name, "
+            "stored_path) VALUES ('F-3', 'DS-1', 'src_a', 'c.bin', '/tmp/c.bin')"
+        )
+        conn.commit()
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO files (file_id, dataset_id, source_id, original_name, "
+                "stored_path) VALUES ('F-4', 'DS-1', 'src_b', 'd.bin', '/tmp/d.bin')"
+            )
+        conn.rollback()
+    finally:
+        conn.close()
+
+
+def test_backfill_ne_devine_pas_en_cas_d_ambiguite(config, tmp_path):
+    """Si deux sources partagent le MÊME dataset_id, un fichier avec
+    source_id NULL ne doit PAS être backfillé arbitrairement : la
+    jointure serait ambiguë. La ligne reste NULL (honnêteté)."""
+    db_path = tmp_path / "test.db"
+    _create_intermediate_database(db_path)
+
+    # Ajouter un SECOND dataset avec le MÊME dataset_id DS-1 mais une
+    # autre source → la jointure sur DS-1 devient ambiguë
+    conn = sqlite3.connect(str(db_path))
+    conn.execute(
+        "INSERT INTO datasets (dataset_id, source_id, domain_id, name, status) "
+        "VALUES ('DS-1', 'src_b', '02', 'Dataset A bis', 'downloaded')"
+    )
+    conn.execute(
+        "INSERT INTO files (file_id, dataset_id, source_id, original_name, "
+        "stored_path) VALUES ('F-AMB', 'DS-1', NULL, 'amb.bin', '/tmp/amb.bin')"
+    )
+    conn.commit()
+    conn.close()
+
+    Database(config)  # migration
+
+    conn = sqlite3.connect(str(db_path))
+    try:
+        # F-AMB ne doit PAS avoir été backfillé arbitrairement
+        row = conn.execute(
+            "SELECT source_id FROM files WHERE file_id = 'F-AMB'"
+        ).fetchone()
+        assert row[0] is None
+        # Les fichiers non ambigus sont backfillés normalement
+        row2 = conn.execute(
+            "SELECT source_id FROM files WHERE file_id = 'F-2'"
+        ).fetchone()
+        assert row2[0] == "src_b"
+    finally:
+        conn.close()

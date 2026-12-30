@@ -151,23 +151,38 @@ class Database:
         if needs_dataset_migration:
             needs_file_migration = True
 
+        # --- Étape 0 : backfill files.source_id (TOUJOURS exécuté,
+        # idempotent) ---
+        # Une base passée par une migration antérieure peut avoir la
+        # colonne source_id DÉJÀ PRÉSENTE mais remplie de NULL. Le
+        # backfill cible donc les lignes NULL/vide, PAS seulement les
+        # bases sans colonne. Il ne met à jour que les fichiers dont le
+        # dataset_id correspond à EXACTEMENT UN dataset : en cas de
+        # doublon (PK composite avec mêmes dataset_id entre sources),
+        # on NE DEVINE PAS — la ligne reste NULL et sera signalée.
+        # Exécuté AVANT toute reconstruction, tant que les associations
+        # dataset_id → source_id sont encore lisibles dans datasets.
+        file_cols_now = [
+            row["name"] for row in conn.execute("PRAGMA table_info(files)")
+        ]
+        if "source_id" not in file_cols_now:
+            conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
+        conn.execute("""
+            UPDATE files SET source_id = (
+                SELECT d.source_id FROM datasets d
+                WHERE d.dataset_id = files.dataset_id
+            )
+            WHERE (files.source_id IS NULL OR files.source_id = '')
+              AND (SELECT COUNT(*) FROM datasets d
+                   WHERE d.dataset_id = files.dataset_id) = 1
+        """)
+        conn.commit()
+
         if not needs_dataset_migration and not needs_file_migration:
             return
 
         conn.commit()
         conn.execute("PRAGMA foreign_keys=off")
-
-        # --- Étape 1 : remplir files.source_id par jointure AVANT que
-        # dataset_id ne cesse d'être unique dans datasets ---
-        if needs_file_migration and "source_id" not in file_cols:
-            conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
-            if needs_dataset_migration:
-                conn.execute("""
-                    UPDATE files SET source_id = (
-                        SELECT d.source_id FROM datasets d
-                        WHERE d.dataset_id = files.dataset_id
-                    )
-                """)
 
         # --- Étape 2 : recréer datasets avec la PK composite ---
         if needs_dataset_migration:
@@ -198,11 +213,8 @@ class Database:
             """)
 
         # --- Étape 3 : recréer files avec la FK composite ---
+        # (la colonne source_id a déjà été garantie et backfillée à l'étape 0)
         if needs_file_migration:
-            if "source_id" not in [
-                row["name"] for row in conn.execute("PRAGMA table_info(files)")
-            ]:
-                conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
             conn.executescript("""
                 ALTER TABLE files RENAME TO files_old;
                 CREATE TABLE files (
