@@ -172,9 +172,17 @@ class LunarPackageBuilder:
         with open(params_dir / "units.json", "w", encoding="utf-8") as f:
             json.dump(units, f, indent=2, ensure_ascii=False)
         
-        # relationships.json (placeholder)
+        # relationships.json — statut explicite si non généré (section 13)
+        relationships_data = {
+            "status": "not_generated",
+            "reason": "No relationships extracted from real data yet. "
+                      "Run collection first to populate this file.",
+            "published": [],
+            "data": [],
+            "constraints": [],
+        }
         with open(params_dir / "relationships.json", "w", encoding="utf-8") as f:
-            json.dump({"published": [], "data": [], "constraints": []}, f, indent=2)
+            json.dump(relationships_data, f, indent=2, ensure_ascii=False)
         
         self.logger.info("Parameters exported")
     
@@ -187,8 +195,11 @@ class LunarPackageBuilder:
         with open(criteria_dir / "performance_metrics.json", "w", encoding="utf-8") as f:
             json.dump(criteria_data, f, indent=2, ensure_ascii=False)
         
-        # validation_protocols.json (placeholder)
+        # validation_protocols.json — statut explicite si non généré (section 13)
         protocols = {
+            "status": "not_generated",
+            "reason": "Validation protocols require domain-specific experimental data. "
+                      "Not yet available.",
             "generated_at": datetime.utcnow().isoformat(),
             "protocols": [],
         }
@@ -255,11 +266,14 @@ class LunarPackageBuilder:
         with open(metadata_dir / "collection_summary.json", "w", encoding="utf-8") as f:
             json.dump(collection_summary, f, indent=2, ensure_ascii=False)
         
-        # import_summary.json (placeholder pour LUNAR)
+        # import_summary.json — statut explicite en attendant LUNAR OS (section 14)
         import_summary = {
-            "generated_at": datetime.utcnow().isoformat(),
             "status": "pending_lunar_import",
-            "note": "This file will be updated by LUNAR OS after import",
+            "generated_at": datetime.utcnow().isoformat(),
+            "note": "This file will be updated by LUNAR OS after import. "
+                    "No import has been confirmed yet.",
+            "import_confirmed": False,
+            "mission_executed": False,
         }
         with open(metadata_dir / "import_summary.json", "w", encoding="utf-8") as f:
             json.dump(import_summary, f, indent=2, ensure_ascii=False)

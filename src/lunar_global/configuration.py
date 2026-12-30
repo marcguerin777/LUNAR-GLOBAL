@@ -108,6 +108,9 @@ class Source(BaseModel):
     retrieval_method: str
     data_role: str
     notes: str | None = None
+    # Configuration spécifique à la réponse API (section 16.4) :
+    # permet de définir les chemins et paramètres réels de chaque source
+    response_config: dict[str, Any] | None = None
 
 
 class Parameter(BaseModel):
