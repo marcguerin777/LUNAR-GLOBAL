@@ -16,8 +16,7 @@ données + paramètres + critères de validation sont EFFECTIVEMENT présents
 et vérifiés. Sinon il est « incomplet » avec la liste de ses manques.
 
 Usage : python audit_reality.py
-Sorties : REALITY_AUDIT.md et REALITY_MATRIX.csv (à la racine du dépôt,
-car reports/ est git-ignoré).
+Sorties : reports/REALITY_AUDIT.md et reports/REALITY_MATRIX.csv.
 """
 
 from __future__ import annotations
@@ -29,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 DB_PATH = ROOT / "state" / "lunar_engine.db"
 RAW_DIR = ROOT / "data" / "raw"
 
@@ -135,8 +134,8 @@ def main() -> None:
     counts = db_counts()
     rows = [audit_domain(d, sources, counts) for d in domains]
 
-    # CSV (à la racine : reports/ est git-ignoré)
-    csv_path = ROOT / "REALITY_MATRIX.csv"
+    # CSV dans reports/ (versionné)
+    csv_path = ROOT / "reports" / "REALITY_MATRIX.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
@@ -208,7 +207,7 @@ def main() -> None:
         f"Régénérer avec : `python audit_reality.py`.",
         "",
     ]
-    (ROOT / "REALITY_AUDIT.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "reports" / "REALITY_AUDIT.md").write_text("\n".join(lines), encoding="utf-8")
 
     print(f"Audit écrit : REALITY_AUDIT.md et {csv_path}")
     print(f"Domaines complets : {len(complete)}/{len(rows)}")
