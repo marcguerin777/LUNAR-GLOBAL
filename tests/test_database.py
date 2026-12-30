@@ -121,3 +121,21 @@ def test_checkpoint_completion(database):
         row = cursor.fetchone()
         assert row["status"] == "completed"
         assert row["completed_at"] is not None
+
+
+def test_get_dataset_record_is_scoped_by_source(database):
+    """Deux sources peuvent partager un identifiant sans collision."""
+    for source_id in ("source_a", "source_b"):
+        database.register_source({
+            "source_id": source_id, "domain_id": "01", "name": source_id,
+            "status": "available", "retrieval_method": "api", "data_role": "both",
+        })
+        database.register_dataset({
+            "dataset_id": "shared-id", "source_id": source_id, "domain_id": "01",
+            "name": source_id, "url": "https://example.test", "status": "downloaded",
+            "file_path": f"/tmp/{source_id}.json", "file_size": 10, "sha256": source_id,
+        })
+
+    assert database.get_dataset_record("source_a", "shared-id")["name"] == "source_a"
+    assert database.get_dataset_record("source_b", "shared-id")["name"] == "source_b"
+    assert database.get_dataset_record("missing", "shared-id") is None

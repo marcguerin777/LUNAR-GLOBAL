@@ -2,6 +2,28 @@
 
 Infrastructure Python complète pour collecter, structurer et transmettre les données scientifiques de **30 domaines** à **LUNAR OS**.
 
+## Architecture de mission (moteur Python → Grok)
+
+LUNAR GLOBAL est le moteur local de collecte et de préparation. Il récupère les
+sources publiques autorisées, conserve les fichiers bruts, calcule les empreintes,
+extrait les paramètres et prépare un paquet structuré. **Grok intervient ensuite**
+pour analyser ce corpus préparé : il ne doit pas refaire la collecte ni télécharger
+à nouveau les mêmes fichiers lorsque les données sont déjà disponibles localement.
+
+Chaîne recommandée :
+
+1. `collect` — découverte et récupération depuis les connecteurs configurés.
+2. `prepare` — extraction des champs, valeurs, unités explicites et statistiques.
+3. `validate` — intégrité, qualité, provenance et limites de couverture.
+4. `package` — inclusion des données brutes admissibles, index, paramètres et manifestes.
+5. Application Python — sélectionne et fournit à Grok uniquement les éléments utiles.
+6. Grok — analyse, compare, formule des hypothèses et produit des résultats traçables.
+
+La présence d'une source dans le catalogue ne signifie pas que ses données sont
+collectées. Les métadonnées bibliographiques, indicateurs statistiques,
+observations, simulations et mesures expérimentales doivent rester identifiés
+comme des types de données distincts.
+
 ## Vue d'ensemble
 
 Le LUNAR GLOBAL DATA ENGINE est une infrastructure modulaire, automatisée et traçable qui :
@@ -145,6 +167,10 @@ python run_all.py collect --profile sample
 python run_all.py collect --profile standard
 python run_all.py collect --profile full
 
+# Réutiliser les datasets déjà téléchargés et vérifiés par SHA-256 (comportement par défaut)
+# Forcer le retéléchargement des datasets connus
+python run_all.py collect --profile full --force-refresh
+
 # Collecter uniquement certains domaines
 python run_all.py collect --profile sample --domains 01 02 03
 
@@ -170,6 +196,10 @@ python run_all.py report
 # Exécuter toute la chaîne
 python run_all.py all
 ```
+
+### Reprise incrémentale et rafraîchissement
+
+Par défaut, une collecte réutilise un dataset déjà téléchargé uniquement si son fichier local existe et si son empreinte SHA-256 correspond à celle enregistrée dans la base SQLite. Dans ce cas, le téléchargement réseau est évité. Utiliser `--force-refresh` pour demander explicitement un nouveau téléchargement. Les résultats réutilisés sont signalés dans le résumé de collecte (`datasets_reused` et `cache_reuse`).
 
 ### Profils de collecte
 

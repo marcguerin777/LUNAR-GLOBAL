@@ -428,6 +428,37 @@ class Database:
             cursor = conn.execute("SELECT * FROM datasets WHERE domain_id = ?", (domain_id,))
             return [dict(row) for row in cursor.fetchall()]
 
+    def get_dataset_record(self, source_id: str, dataset_id: str) -> dict[str, Any] | None:
+        """Récupère un dataset avec sa source pour la reprise incrémentale."""
+        with self.get_connection() as conn:
+            cursor = conn.execute(
+                "SELECT * FROM datasets WHERE source_id = ? AND dataset_id = ?",
+                (source_id, dataset_id),
+            )
+            row = cursor.fetchone()
+            return dict(row) if row else None
+
+    def get_files_by_dataset(self, source_id: str, dataset_id: str) -> list[dict[str, Any]]:
+        """Liste les fichiers d'un dataset précis, sans collision d'identifiant."""
+        with self.get_connection() as conn:
+            cursor = conn.execute(
+                "SELECT * FROM files WHERE source_id = ? AND dataset_id = ?",
+                (source_id, dataset_id),
+            )
+            return [dict(row) for row in cursor.fetchall()]
+
+    def get_files_by_domain(self, domain_id: str) -> list[dict[str, Any]]:
+        """Liste tous les fichiers des datasets d'un domaine, y compris les multi-fichiers."""
+        with self.get_connection() as conn:
+            cursor = conn.execute(
+                """SELECT f.* FROM files f
+                   JOIN datasets d
+                     ON d.source_id = f.source_id AND d.dataset_id = f.dataset_id
+                   WHERE d.domain_id = ?""",
+                (domain_id,),
+            )
+            return [dict(row) for row in cursor.fetchall()]
+
     def get_all_file_paths(self) -> list[str]:
         """Liste tous les stored_path des fichiers enregistrés (point 8).
 
