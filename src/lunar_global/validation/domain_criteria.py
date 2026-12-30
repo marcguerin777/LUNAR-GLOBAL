@@ -315,6 +315,109 @@ class ClinicalTrialsValidator:
 DOMAIN_VALIDATORS["12"] = ClinicalTrialsValidator
 
 
+# --- Validateur générique pour enregistrements JSON (extensible) ---
+
+
+class GenericRecordsValidator:
+    """Validateur générique pour des enregistrements JSON d'un domaine.
+
+    Configurable par domaine via des normes réelles :
+    - id_field : champ identifiant à extraire
+    - id_pattern : expression régulière de norme d'identifiant (optionnel)
+    - required_fields : champs obligatoires par enregistrement
+    - reference_values : {champ: ensemble de valeurs de référence} (optionnel)
+
+    Garde anti-faux-positif : liste vide = échec. Les critères métiers
+    déclarés dans domains.yaml ne sont PAS évalués par ce validateur —
+    ils restent listés comme manques dans les rapports de pilote.
+    """
+
+    def __init__(
+        self,
+        domain_id: str,
+        records_key: str,
+        id_field: str,
+        id_pattern: str | None = None,
+        required_fields: tuple[str, ...] = (),
+        reference_values: dict[str, set[str]] | None = None,
+    ):
+        self.domain_id = domain_id
+        self.records_key = records_key
+        self.id_field = id_field
+        self.id_pattern = re.compile(id_pattern) if id_pattern else None
+        self.required_fields = required_fields
+        self.reference_values = reference_values or {}
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get(self.records_key, [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} enregistrements",
+        }
+        if not records:
+            return {
+                "validator": "GenericRecordsValidator",
+                "domain_id": self.domain_id, "records_count": 0,
+                "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun enregistrement — validation impossible",
+            }
+
+        ids = []
+        for r in records:
+            if isinstance(r, dict):
+                ids.append(r.get(self.id_field))
+            elif isinstance(r, (str, int)):
+                # Enregistrement scalaire : l'ID EST la valeur elle-même
+                ids.append(str(r))
+            else:
+                ids.append(None)
+        if self.id_pattern:
+            bad_ids = [i for i in ids if not i or not self.id_pattern.match(str(i))]
+            checks["id_format"] = {
+                "passed": len(bad_ids) == 0,
+                "details": f"{len(bad_ids)} IDs au format invalide",
+                "examples": bad_ids[:5],
+            }
+        present_ids = [i for i in ids if i is not None]
+        duplicates = len(present_ids) - len(set(present_ids))
+        checks["id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        if self.required_fields:
+            missing = [
+                (r.get(self.id_field, "?"), f)
+                for r in records if isinstance(r, dict)
+                for f in self.required_fields if not r.get(f)
+            ]
+            checks["required_fields"] = {
+                "passed": len(missing) == 0,
+                "details": f"{len(missing)} champs manquants",
+                "examples": missing[:5],
+            }
+        for field, allowed in self.reference_values.items():
+            bad = [
+                r.get(self.id_field, "?") for r in records
+                if isinstance(r, dict) and r.get(field) not in allowed
+            ]
+            checks[f"reference_{field}"] = {
+                "passed": len(bad) == 0,
+                "details": f"{len(bad)} valeurs hors référence {field}",
+                "examples": bad[:5],
+            }
+
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "GenericRecordsValidator",
+            "domain_id": self.domain_id, "records_count": len(records),
+            "checks": checks, "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
 def get_domain_validator(domain_id: str):
     """Retourne le validateur de données pour un domaine, ou None."""
     cls = DOMAIN_VALIDATORS.get(domain_id)

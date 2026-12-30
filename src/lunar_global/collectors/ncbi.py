@@ -150,7 +150,7 @@ class NCBICollector(BaseCollector):
         max_pages = max_pages or 3
         db = query.get("db", self.ncbi_db)
         term = query.get("term", "")
-        retmax = query.get("retmax", 20)
+        retmax = int(query.get("retmax", 20))  # Cast défensif (revue pilote)
 
         try:
             all_ids = []

@@ -964,7 +964,7 @@ sources:
   domain_id: '16'
   name: WHO Data
   official_url: https://www.who.int/data
-  api_url: https://ghoapi.azureedge.net/api
+  api_url: https://ghoapi.azureedge.net/api/Indicator
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -980,19 +980,12 @@ sources:
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: Données de l'Organisation Mondiale de la Santé
+  notes: 'Données de l''Organisation Mondiale de la Santé | Lot C: response_config
+    OData (value/IndicatorCode) | Lot C: api_url corrigée vers /api/Indicator (EntitySet
+    OData)'
   response_config:
     results_path: value
-    id_field: Id
-    metadata_endpoint: https://ghoapi.azureedge.net/api/{id}
-    pagination:
-      strategy: offset_limit
-      offset_param: $skip
-      limit_param: $top
-      page_size: 100
-      max_pages: 10
-    auth_type: none
-    expected_format: json
+    id_field: IndicatorCode
 - source_id: world_bank
   domain_id: '16'
   name: World Bank Data

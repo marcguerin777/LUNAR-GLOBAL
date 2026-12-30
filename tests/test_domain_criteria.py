@@ -193,3 +193,45 @@ def test_ct_bad_enrollment_fails(ct_validator):
     report = ct_validator.validate([make_study(enrollment=-5)])
     assert report["status"] == "failed"
     assert "enrollment_valid" in report["failed_checks"]
+
+
+# === GenericRecordsValidator (enregistrements scalaires et dicts) ===
+
+
+def test_generic_scalar_ids_valid():
+    from lunar_global.validation.domain_criteria import GenericRecordsValidator
+    v = GenericRecordsValidator(
+        domain_id="13", records_key="value", id_field="id",
+        id_pattern=r"^\d+$",
+    )
+    report = v.validate({"value": ["12345", "67890"]})
+    assert report["status"] == "passed"
+
+
+def test_generic_scalar_ids_invalid_format():
+    from lunar_global.validation.domain_criteria import GenericRecordsValidator
+    v = GenericRecordsValidator(
+        domain_id="13", records_key="value", id_field="id",
+        id_pattern=r"^\d+$",
+    )
+    report = v.validate({"value": ["12345", "ABC"]})
+    assert report["status"] == "failed"
+    assert "id_format" in report["failed_checks"]
+
+
+def test_generic_scalar_duplicates_fail():
+    from lunar_global.validation.domain_criteria import GenericRecordsValidator
+    v = GenericRecordsValidator(
+        domain_id="13", records_key="value", id_field="id",
+    )
+    report = v.validate({"value": ["12345", "12345"]})
+    assert report["status"] == "failed"
+    assert "id_uniqueness" in report["failed_checks"]
+
+
+def test_generic_empty_fails():
+    from lunar_global.validation.domain_criteria import GenericRecordsValidator
+    v = GenericRecordsValidator(domain_id="99", records_key="value", id_field="id")
+    report = v.validate({"value": []})
+    assert report["status"] == "failed"
+    assert "non_empty" in report["failed_checks"]
