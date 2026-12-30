@@ -1,0 +1,61 @@
+# LUNAR GLOBAL DATA ENGINE - Configuration de l'adaptateur LUNAR OS
+# Cette configuration permet de raccorder le système à l'interface
+# d'importation réelle de LUNAR OS
+
+version: "1.0"
+
+# Activation de la transmission
+enabled: false
+
+# Type d'adaptateur : file_drop, ssh, api, custom
+adapter_type: file_drop
+
+# Configuration pour le transfert par fichier (file_drop)
+file_drop:
+  # Répertoire de réception sur la machine locale ou distante
+  receive_directory: /tmp/lunar_receive
+  
+  # Si configuré, copie vers une machine distante via SSH
+  ssh:
+    enabled: false
+    host: null
+    port: 22
+    username: null
+    key_path: null
+    remote_directory: null
+
+# Configuration pour l'API LUNAR OS (lorsqu'elle sera disponible)
+api:
+  enabled: false
+  endpoint: null
+  api_key_env: LUNAR_API_KEY
+  timeout_seconds: 60
+  verify_ssl: true
+
+# Configuration personnalisée
+custom:
+  enabled: false
+  command_template: null
+  # Exemple : "rsync -av {source}/ {destination}/"
+
+# Vérification post-transfert
+verification:
+  verify_checksums: true
+  generate_receipt: true
+  receipt_path: reports/transmission_receipt.json
+
+# Journalisation
+logging:
+  enabled: true
+  log_file: logs/handoff.log
+  log_level: INFO
+
+# Statut de la transmission (mis à jour automatiquement)
+status:
+  package_created: false
+  package_integrity_verified: false
+  handoff_configured: false
+  handoff_completed: false
+  lunar_receipt_received: false
+  last_attempt: null
+  last_error: null
