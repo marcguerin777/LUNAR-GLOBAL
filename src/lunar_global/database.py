@@ -65,7 +65,10 @@ class Database:
                     sha256 TEXT,
                     integrity_status TEXT,
                     retrieved_at TEXT,
-                    FOREIGN KEY (dataset_id) REFERENCES datasets(dataset_id)
+                    -- Point 8 (revue migration) : la FK doit être COMPOSITE,
+                    -- datasets(dataset_id) seul n'est plus une clé unique.
+                    FOREIGN KEY (source_id, dataset_id)
+                        REFERENCES datasets(source_id, dataset_id)
                 );
 
                 CREATE TABLE IF NOT EXISTS parameters (
@@ -109,20 +112,66 @@ class Database:
             self._migrate_schema(conn)
 
     def _migrate_schema(self, conn: sqlite3.Connection) -> None:
-        """Migre les schémas existants vers la clé composite (point 8).
+        """Migre les schémas existants de manière COHÉRENTE (point 8).
 
         - datasets : si l'ancienne PK était dataset_id seul, recrée la
           table avec PRIMARY KEY (source_id, dataset_id)
-        - files : ajoute la colonne source_id si absente
+        - files : recrée la table avec la FK COMPOSITE
+          FOREIGN KEY (source_id, dataset_id) REFERENCES datasets(...)
+          et la colonne source_id si absente
+
+        Les DEUX tables sont migrées ensemble : recréer datasets invalide
+        les FK de files (SQLite met à jour les références lors d'un
+        RENAME), donc files est toujours recréée dans la même migration.
         """
-        # Détecter l'ancienne PK de datasets (dataset_id seul)
-        pk_cols = [
+        # --- Détection de l'état actuel ---
+        dataset_pk = [
             row["name"] for row in conn.execute("PRAGMA table_info(datasets)")
             if row["pk"]
         ]
-        if pk_cols == ["dataset_id"]:
+        needs_dataset_migration = dataset_pk == ["dataset_id"]
+
+        file_cols = [
+            row["name"] for row in conn.execute("PRAGMA table_info(files)")
+        ]
+        # Colonnes locales de files qui forment la FK vers datasets
+        fk_local_cols = {
+            fk["from"]
+            for fk in conn.execute("PRAGMA foreign_key_list(files)")
+            if fk["table"] == "datasets"
+        }
+        needs_file_migration = (
+            "source_id" not in file_cols
+            or fk_local_cols != {"source_id", "dataset_id"}
+        )
+
+        # Recréer datasets invalide les FK de files (RENAME met à jour
+        # les références vers datasets_old) : files doit alors être
+        # recréée dans la même migration.
+        if needs_dataset_migration:
+            needs_file_migration = True
+
+        if not needs_dataset_migration and not needs_file_migration:
+            return
+
+        conn.commit()
+        conn.execute("PRAGMA foreign_keys=off")
+
+        # --- Étape 1 : remplir files.source_id par jointure AVANT que
+        # dataset_id ne cesse d'être unique dans datasets ---
+        if needs_file_migration and "source_id" not in file_cols:
+            conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
+            if needs_dataset_migration:
+                conn.execute("""
+                    UPDATE files SET source_id = (
+                        SELECT d.source_id FROM datasets d
+                        WHERE d.dataset_id = files.dataset_id
+                    )
+                """)
+
+        # --- Étape 2 : recréer datasets avec la PK composite ---
+        if needs_dataset_migration:
             conn.executescript("""
-                PRAGMA foreign_keys=off;
                 ALTER TABLE datasets RENAME TO datasets_old;
                 CREATE TABLE datasets (
                     dataset_id TEXT,
@@ -146,15 +195,50 @@ class Database:
                        downloaded_at, file_path, file_size, sha256, license
                 FROM datasets_old;
                 DROP TABLE datasets_old;
-                PRAGMA foreign_keys=on;
             """)
-            conn.commit()
 
-        # Ajouter source_id à files si absent
-        file_cols = [row["name"] for row in conn.execute("PRAGMA table_info(files)")]
-        if "source_id" not in file_cols:
-            conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
-            conn.commit()
+        # --- Étape 3 : recréer files avec la FK composite ---
+        if needs_file_migration:
+            if "source_id" not in [
+                row["name"] for row in conn.execute("PRAGMA table_info(files)")
+            ]:
+                conn.execute("ALTER TABLE files ADD COLUMN source_id TEXT")
+            conn.executescript("""
+                ALTER TABLE files RENAME TO files_old;
+                CREATE TABLE files (
+                    file_id TEXT PRIMARY KEY,
+                    dataset_id TEXT,
+                    source_id TEXT,
+                    original_name TEXT,
+                    stored_path TEXT,
+                    file_size INTEGER,
+                    mime_type TEXT,
+                    sha256 TEXT,
+                    integrity_status TEXT,
+                    retrieved_at TEXT,
+                    FOREIGN KEY (source_id, dataset_id)
+                        REFERENCES datasets(source_id, dataset_id)
+                );
+                INSERT INTO files
+                    (file_id, dataset_id, source_id, original_name,
+                     stored_path, file_size, mime_type, sha256,
+                     integrity_status, retrieved_at)
+                SELECT file_id, dataset_id, source_id, original_name,
+                       stored_path, file_size, mime_type, sha256,
+                       integrity_status, retrieved_at
+                FROM files_old;
+                DROP TABLE files_old;
+            """)
+
+        # --- Étape 4 : recréer les index perdus lors des RENAME/DROP ---
+        conn.executescript("""
+            CREATE INDEX IF NOT EXISTS idx_datasets_source ON datasets(source_id);
+            CREATE INDEX IF NOT EXISTS idx_datasets_domain ON datasets(domain_id);
+            CREATE INDEX IF NOT EXISTS idx_files_dataset ON files(dataset_id);
+        """)
+
+        conn.execute("PRAGMA foreign_keys=on")
+        conn.commit()
 
     @contextmanager
     def get_connection(self) -> Generator[sqlite3.Connection, None, None]:
