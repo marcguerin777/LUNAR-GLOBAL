@@ -1,16 +1,0 @@
-08_decoherence_arxiv	200	http://export.arxiv.org/api/query?search_query=all:decoherence&max_results=1	<?xml version='1.0' encoding='UTF-8'?> <feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
-08_decoherence_zenodo	200	https://zenodo.org/api/records?q=decoherence&size=1	{"hits": {"hits": [{"created": "2026-04-07T15:33:04.165769+00:00", "modified": "2026-04-07T15:33:04.
-18_food_faostat	None	https://fenixservices.fao.org/faostat/api/v1/en/data/QCL?item=1&element=1&year=2020&area=1&show_codes=true&show_unit=true&show_flags=true&null_values=true&output_type=objects	ReadTimeout: The read operation timed out
-18_food_worldbank	None	https://api.worldbank.org/v2/country/FRA/indicator/AG.PRD.FOOD.XD?format=json&per_page=1	ReadTimeout: The read operation timed out
-23_recycling_comtrade	200	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=36&period=2022&cmdCode=390740&flowCode=M&partnerCode=0&partner2Code=0&cusCode=0&motCode=0&maxRecords=1	{"elapsedTime":"0.3 secs","count":1,"data":[{"typeCode":"C","freqCode":"A","refPeriodId":20220101,"r
-23_recycling_eurostat	200	https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun?format=JSON&lang=EN&geo=FR&time=2020	{"version":"2.0","class":"dataset","label":"Municipal waste by waste management operations","source"
-24_materials_nomad	502	https://api.nomad-lab.eu/v1/api	bad gateway 
-24_materials_oqmd	200	http://oqmd.org	<!DOCTYPE html>   <html lang="en-us" > <head>  <title> OQMD </title>  <link rel="stylesheet" type="t
-28_supply_worldbank	200	https://api.worldbank.org/v2/country/FRA/indicator/LP.LNT.TOTL.IN?format=json&per_page=1	[{"message":[{"id":"120","key":"Invalid value","value":"The provided parameter value is not valid"}]
-depmap_fix	404	https://depmap.org/api/download/file?file_name=depmap_public_23Q4_sample.tsv	<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> 
-ena_fix	404	https://www.ebi.ac.uk/ena/browser/api/search?result=study&query=cancer&limit=1	{   "timestamp" : 1798650105880,   "status" : 404,   "error" : "Not Found",   "message" : "No endpoi
-gtex_fix	404	https://gtexportal.org/api/v2/reference/tissueSiteDetail	{"detail":"Not Found"}
-jolpica_f1_fix	400	https://api.jolpi.ca/ergast/f1/1.json	{"detail":"Bad Request: Endpoint does not support final filter."}
-uci_ml_fix	200	https://archive.ics.uci.edu/api/dataset?id=1	{"status":200,"statusText":"OK","data":{"uci_id":1,"name":"Abalone","repository_url":"https://archiv
-un_comtrade_fix	429	https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=36&period=2022&cmdCode=TOTAL&flowCode=M&partnerCode=0&maxRecords=1	{ "statusCode": 429, "message": "Rate limit is exceeded. Try again in 2 seconds." }
-usgs_water_fix	502	https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01482500&parameterCd=00060	bad gateway 
