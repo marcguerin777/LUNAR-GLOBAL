@@ -148,6 +148,10 @@ python run_all.py collect --profile full
 # Collecter uniquement certains domaines
 python run_all.py collect --profile sample --domains 01 02 03
 
+# Actualisation incrémentale : uniquement les sources nouvelles ou non
+# vérifiées depuis max-age-hours (architecture validée, pas de daemon)
+python run_all.py update --profile standard --max-age-hours 24
+
 # Préparer les données
 python run_all.py prepare
 
@@ -175,6 +179,16 @@ python run_all.py all
 | `sample` | Récupération d'un échantillon raisonnable pour tester |
 | `standard` | Récupération des jeux de données pertinents dans les limites configurées |
 | `full` | Récupération aussi complète que possible (dans les quotas autorisés) |
+
+### Architecture de collecte (validée 2026-12-30)
+
+Collecte initiale contrôlée par profils, puis **actualisation
+incrémentale** via `python run_all.py update` : seules les sources
+`nouvelles` (aucun dataset en base) ou `périmées` (`last_checked` >
+`--max-age-hours`) sont collectées. Pas de daemon continu en
+arrière-plan (rate limits fournisseurs). Voir
+[`CAHIER_CORRECTIONS.md`](CAHIER_CORRECTIONS.md) pour le détail des
+corrections scientifiques en cours.
 
 ## Structure du projet
 
