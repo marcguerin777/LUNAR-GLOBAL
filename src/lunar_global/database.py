@@ -409,6 +409,19 @@ class Database:
             cursor = conn.execute("SELECT * FROM sources WHERE status = ?", (status,))
             return [dict(row) for row in cursor.fetchall()]
 
+    def get_sources_with_collection_state(self) -> list[dict[str, Any]]:
+        """Récupère les sources avec leur last_checked et leur nombre de
+        datasets, pour l'actualisation incrémentale (commande `update`)."""
+        with self.get_connection() as conn:
+            cursor = conn.execute("""
+                SELECT s.source_id, s.domain_id, s.status, s.last_checked,
+                       COUNT(d.dataset_id) as dataset_count
+                FROM sources s
+                LEFT JOIN datasets d ON d.source_id = s.source_id
+                GROUP BY s.source_id
+            """)
+            return [dict(row) for row in cursor.fetchall()]
+
     def get_datasets_by_domain(self, domain_id: str) -> list[dict[str, Any]]:
         """Récupère les datasets d'un domaine."""
         with self.get_connection() as conn:

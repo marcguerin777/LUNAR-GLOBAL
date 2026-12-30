@@ -477,7 +477,8 @@ class Orchestrator:
 
         return cycle
 
-    def collect(self, profile: str = "sample", domain_ids: list[str] | None = None) -> dict[str, Any]:
+    def collect(self, profile: str = "sample", domain_ids: list[str] | None = None,
+                source_ids: list[str] | None = None) -> dict[str, Any]:
         """Lance la collecte avec statistiques séparées par étape (2.4, 2.5).
 
         Corrections phase 2 :
@@ -506,6 +507,8 @@ class Orchestrator:
             sources = self.config.sources
             if domain_ids:
                 sources = [s for s in sources if s.domain_id in domain_ids]
+            if source_ids:
+                sources = [s for s in sources if s.source_id in source_ids]
 
             raw_dir = Path(self.config.settings.raw_dir)
             raw_dir.mkdir(parents=True, exist_ok=True)
@@ -625,6 +628,77 @@ class Orchestrator:
         except Exception as e:
             self.checkpoint.complete_checkpoint(checkpoint_id, str(e))
             self.logger.error("Collection failed", error=str(e))
+            raise
+
+    def update(self, profile: str = "standard",
+               max_age_hours: int = 24) -> dict[str, Any]:
+        """Actualisation incrémentale (architecture validée) :
+        ne collecte que les sources `available` qui n'ont PAS encore de
+        datasets en base, ou dont last_checked dépasse `max_age_hours`.
+
+        Ne remplace PAS une collecte initiale complète : à utiliser après
+        `collect`, pour récupérer les nouvelles données et modifications
+        sans rejouer toute la collecte. Pas de daemon continu — les rate
+        limits des fournisseurs sont respectés.
+        """
+        self.logger.info("Incremental update", profile=profile,
+                         max_age_hours=max_age_hours)
+
+        if profile not in COLLECTION_PROFILES:
+            return {"status": "failed", "error": f"Unknown profile: {profile}"}
+
+        checkpoint_id = f"update-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
+        self.checkpoint.create_checkpoint(checkpoint_id, "update",
+                                          {"profile": profile})
+
+        try:
+            # Itérer sur la CONFIG (toutes les sources déclarées), en
+            # joignant l'état de collecte en base. Une source de config
+            # absente de la base est traitée comme « nouvelle ».
+            states = {st["source_id"]: st for st in
+                      self.db.get_sources_with_collection_state()}
+            now = datetime.utcnow()
+            due: list[str] = []
+            skipped_up_to_date = 0
+            for source in self.config.sources:
+                if source.status != "available":
+                    continue
+                st = states.get(source.source_id)
+                last = st.get("last_checked") if st else None
+                dataset_count = st["dataset_count"] if st else 0
+                is_new = not last or dataset_count == 0
+                if is_new:
+                    due.append(source.source_id)
+                    continue
+                try:
+                    last_dt = datetime.fromisoformat(last)
+                    age_hours = (now - last_dt).total_seconds() / 3600
+                except (ValueError, TypeError):
+                    age_hours = float("inf")
+                if age_hours >= max_age_hours:
+                    due.append(source.source_id)
+                else:
+                    skipped_up_to_date += 1
+
+            if not due:
+                self.checkpoint.complete_checkpoint(checkpoint_id)
+                return {
+                    "status": "completed",
+                    "updated_sources": 0,
+                    "skipped_up_to_date": skipped_up_to_date,
+                    "message": "Aucune source à actualiser",
+                }
+
+            self.logger.info("Update: sources due", count=len(due))
+            result = self.collect(profile=profile, source_ids=due)
+            result["updated_sources"] = len(due)
+            result["skipped_up_to_date"] = skipped_up_to_date
+            self.checkpoint.complete_checkpoint(checkpoint_id)
+            return result
+
+        except Exception as e:
+            self.checkpoint.complete_checkpoint(checkpoint_id, str(e))
+            self.logger.error("Update failed", error=str(e))
             raise
 
     def prepare(self) -> dict[str, Any]:
@@ -1053,6 +1127,13 @@ def main() -> None:
                                 default="sample", help="Collection profile (default: sample)")
     collect_parser.add_argument("--domains", nargs="+", help="Domain IDs to collect")
 
+    update_parser = subparsers.add_parser(
+        "update", help="Incremental update: collect only new or stale sources")
+    update_parser.add_argument("--profile", choices=list(COLLECTION_PROFILES.keys()),
+                               default="standard", help="Collection profile (default: standard)")
+    update_parser.add_argument("--max-age-hours", type=int, default=24,
+                               help="Refresh sources not checked for this many hours (default: 24)")
+
     subparsers.add_parser("prepare", help="Prepare collected data")
     subparsers.add_parser("validate", help="Validate data")
     subparsers.add_parser("package", help="Create LUNAR OS package")
@@ -1082,6 +1163,9 @@ def main() -> None:
             result = orchestrator.check_sources()
         elif args.command == "collect":
             result = orchestrator.collect(profile=args.profile, domain_ids=args.domains)
+        elif args.command == "update":
+            result = orchestrator.update(profile=args.profile,
+                                         max_age_hours=args.max_age_hours)
         elif args.command == "prepare":
             result = orchestrator.prepare()
         elif args.command == "validate":
