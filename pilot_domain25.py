@@ -183,6 +183,52 @@ def main() -> None:
     print(f"    Paramètres déclarés couverts: {declared_covered}")
     print(f"    Paramètres déclarés NON couverts par KEV: {declared_missing}")
 
+    # --- 3b. Enrichissement NVD : scores CVSS pour les CVE du KEV ---
+    # Lot C : la source nist_nvd est activée et validée en réel.
+    # On interroge NVD pour un échantillon de CVE du KEV pour couvrir
+    # le paramètre déclaré CVSS (absent du KEV).
+    NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    sample_cves = [v["cveID"] for v in vulnerabilities if v.get("cveID")][:5]
+    cvss_results = {}
+    if sample_cves:
+        db.register_source({
+            "source_id": "nist_nvd", "domain_id": "25", "name": "NIST NVD",
+            "status": "available", "retrieval_method": "api",
+            "data_role": "both",
+        })
+        with httpx.Client(timeout=30) as client:
+            for cve_id in sample_cves:
+                try:
+                    r = client.get(NVD_URL, params={"cveId": cve_id})
+                    if r.status_code != 200:
+                        continue
+                    data = r.json()
+                    vulns = data.get("vulnerabilities", [])
+                    if not vulns:
+                        continue
+                    cve = vulns[0].get("cve", {})
+                    metrics = cve.get("metrics", {})
+                    score = None
+                    for key in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
+                        if metrics.get(key):
+                            score = metrics[key][0].get("cvssData", {}).get("baseScore")
+                            if score is not None:
+                                break
+                    if score is not None:
+                        cvss_results[cve_id] = score
+                except Exception as e:
+                    print(f"    NVD {cve_id}: {type(e).__name__}")
+        if cvss_results:
+            db.register_parameter({
+                "parameter_id": "25-CVSS", "domain_id": "25", "name": "CVSS",
+                "quantity": "", "original_unit": "score_0_10",
+                "normalized_unit": "", "data_type": "float",
+                "source_ids": "nist_nvd",
+            })
+            print(f"    [3b] CVSS récupérés via NVD: {cvss_results}")
+            declared_covered.append("CVSS")
+            declared_missing = [p for p in declared_missing if p != "CVSS"]
+
     # --- 4. Validation des données collectées ---
     report = CisaKevValidator().validate(catalog)
     print(f"[4] Validation données: status={report['status']}, "
@@ -218,13 +264,14 @@ Licence: US Government Work
 - [x] Téléchargement réel sécurisé ({total} octets)
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {json.dumps(extracted, ensure_ascii=False)}
+- [x] Enrichissement NVD (CVSS): {json.dumps(cvss_results, ensure_ascii=False) if cvss_results else 'aucun'}
 - [x] Validation des données: {report['status']} (checks: {len(report['checks'])})
 - [ ] Paquet LUNAR: {'réalisé' if package else 'en échec'}
 
 ## Manques documentés (domaine NON déclaré complet)
-- Paramètres déclarés non couverts par KEV: {', '.join(declared_missing)}
-- Critères métiers déclarés NON évalués avec cette source: {', '.join(missing_criteria)}
-  (nécessitent d'autres données : scores CVSS via NVD, datasets de détection)
+- Paramètres déclarés non couverts: {', '.join(declared_missing)}
+- Critères métiers déclarés NON évalués avec ces sources: {', '.join(missing_criteria)}
+  (nécessitent des datasets de détection/réponse indépendants)
 
 ## Verdict
 Domaine 25 : **{'COMPLET' if is_complete else 'INCOMPLET (manques documentés)'}**

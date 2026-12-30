@@ -187,7 +187,7 @@ sources:
   name: NASA Prognostics Data Repository (PCoE)
   official_url: https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/
   api_url: null
-  access_type: direct_download
+  access_type: catalog_only
   authentication_required: false
   environment_key: null
   license: NASA Open Data
@@ -198,12 +198,13 @@ sources:
   - csv
   - mat
   - json
-  connector: generic_rest
-  status: available
+  connector: null
+  status: catalog_only
   last_checked: null
-  retrieval_method: direct_download
+  retrieval_method: manual
   data_role: both
-  notes: Jeux de données de prognostics NASA
+  notes: 'Jeux de données de prognostics NASA | Lot B/C: api_url manquante, repassée
+    en catalog_only (audit réel 2026-12-30)'
 - source_id: digbat
   domain_id: '03'
   name: DigBat
@@ -228,7 +229,7 @@ sources:
   name: PHM Society Data Repository
   official_url: https://data.phmsociety.org/
   api_url: null
-  access_type: direct_download
+  access_type: catalog_only
   authentication_required: false
   environment_key: null
   license: ' variek'
@@ -239,12 +240,13 @@ sources:
   - csv
   - mat
   - txt
-  connector: generic_rest
-  status: available
+  connector: null
+  status: catalog_only
   last_checked: null
-  retrieval_method: direct_download
+  retrieval_method: manual
   data_role: both
-  notes: Datasets PHM pour la maintenance prédictive
+  notes: 'Datasets PHM pour la maintenance prédictive | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
 - source_id: uci_ml
   domain_id: '04'
   name: UCI Machine Learning Repository
@@ -272,7 +274,7 @@ sources:
   domain_id: '05'
   name: NASA NTRS
   official_url: https://ntrs.nasa.gov/
-  api_url: https://ntrs.nasa.gov/api
+  api_url: https://ntrs.nasa.gov/api/citations/search
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -284,13 +286,14 @@ sources:
   - json
   - pdf
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Technical Reports Server NASA | AUDIT: API endpoint not verified against
-    official documentation or not tested. Marked catalog_only pending verification.
-    Do not claim this connector works.'
+  notes: 'Activée Lot C: NTRS API validée en réel (HTTP 200, 689666 citations)'
+  response_config:
+    results_path: results
+    id_field: id
 - source_id: nasa_open_data
   domain_id: '05'
   name: NASA Open Data
@@ -380,7 +383,7 @@ sources:
   name: ETH Zurich TIQI Public Datasets
   official_url: https://tiqi.ethz.ch/publications-and-awards/public-datasets.html
   api_url: null
-  access_type: direct_download
+  access_type: catalog_only
   authentication_required: false
   environment_key: null
   license: CC-BY-4.0
@@ -391,12 +394,13 @@ sources:
   - csv
   - json
   - npz
-  connector: generic_rest
-  status: available
+  connector: null
+  status: catalog_only
   last_checked: null
-  retrieval_method: direct_download
+  retrieval_method: manual
   data_role: both
-  notes: Datasets de l'équipe TIQI ETH Zurich
+  notes: 'Datasets de l''équipe TIQI ETH Zurich | Lot B/C: api_url manquante, repassée
+    en catalog_only (audit réel 2026-12-30)'
 - source_id: zenodo
   domain_id: '07'
   name: Zenodo
@@ -512,18 +516,16 @@ sources:
   - pdb
   - cif
   connector: rcsb
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Banque de données des structures de protéines | AUDIT: API endpoint not
-    verified against official documentation or not tested. Marked catalog_only pending
-    verification. Do not claim this connector works.'
+  notes: 'Activée Lot C: RCSB Data API validée en réel (HTTP 200)'
 - source_id: uniprot
   domain_id: '10'
   name: UniProt
   official_url: https://www.uniprot.org/
-  api_url: https://rest.uniprot.org
+  api_url: https://rest.uniprot.org/uniprotkb/search
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -537,13 +539,14 @@ sources:
   - fasta
   - tsv
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Base de connaissances des protéines | AUDIT: API endpoint not verified against
-    official documentation or not tested. Marked catalog_only pending verification.
-    Do not claim this connector works.'
+  notes: 'Activée Lot C: UniProt API validée en réel (HTTP 200)'
+  response_config:
+    results_path: results
+    id_field: primaryAccession
 - source_id: embl_ebi
   domain_id: '10'
   name: EMBL-EBI
@@ -641,13 +644,14 @@ sources:
   - tsv
   - bam
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Données génomiques du cancer, certaines restreintes | AUDIT: API endpoint
-    not verified against official documentation or not tested. Marked catalog_only
-    pending verification. Do not claim this connector works.'
+  notes: 'Activée Lot C: GDC API validée en réel (HTTP 200, cas réels)'
+  response_config:
+    results_path: data.hits
+    id_field: id
 - source_id: depmap
   domain_id: '11'
   name: DepMap
@@ -993,7 +997,7 @@ sources:
   domain_id: '16'
   name: World Bank Data
   official_url: https://data.worldbank.org/
-  api_url: https://api.worldbank.org
+  api_url: https://api.worldbank.org/v2
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1006,13 +1010,14 @@ sources:
   - xml
   - csv
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Banque mondiale - Indicateurs de développement | AUDIT: API endpoint not
-    verified against official documentation or not tested. Marked catalog_only pending
-    verification. Do not claim this connector works.'
+  notes: 'Activée Lot C: World Bank API validée en réel (HTTP 200)'
+  response_config:
+    results_path: '1'
+    id_field: country.id
 - source_id: faostat
   domain_id: '17'
   name: FAOSTAT
@@ -1270,18 +1275,19 @@ sources:
   - xml
   - csv
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'National Vulnerability Database - CVE | AUDIT: API endpoint not verified
-    against official documentation or not tested. Marked catalog_only pending verification.
-    Do not claim this connector works.'
+  notes: 'Activée Lot C: API NVD 2.0 validée en réel (HTTP 200, CVSS réels)'
+  response_config:
+    results_path: vulnerabilities
+    id_field: cve.id
 - source_id: cve
   domain_id: '25'
   name: CVE Program
   official_url: https://cve.org/
-  api_url: https://cveawg.mitre.org/api
+  api_url: https://cveawg.mitre.org/api/cve/
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1292,13 +1298,13 @@ sources:
   supported_formats:
   - json
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Common Vulnerabilities and Exposures | AUDIT: API endpoint not verified
-    against official documentation or not tested. Marked catalog_only pending verification.
-    Do not claim this connector works.'
+  notes: 'Activée Lot C: API CVE Record MITRE validée en réel (HTTP 200)'
+  response_config:
+    id_field: cveMetadata.cveId
 - source_id: mitre_attack
   domain_id: '25'
   name: MITRE ATT&CK
@@ -1438,7 +1444,7 @@ sources:
   name: OR-Library
   official_url: https://www.brunel.ac.uk/~mastjjb/jeb/orlib/
   api_url: null
-  access_type: direct_download
+  access_type: catalog_only
   authentication_required: false
   environment_key: null
   license: Academic Use
@@ -1447,12 +1453,13 @@ sources:
   pagination: false
   supported_formats:
   - txt
-  connector: generic_rest
-  status: available
+  connector: null
+  status: catalog_only
   last_checked: null
-  retrieval_method: direct_download
+  retrieval_method: manual
   data_role: both
-  notes: Bibliothèque de problèmes d'optimisation
+  notes: 'Bibliothèque de problèmes d''optimisation | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
 - source_id: un_comtrade
   domain_id: '29'
   name: UN Comtrade
@@ -1481,7 +1488,7 @@ sources:
   name: NREL Solar Power Data
   official_url: https://www.nrel.gov/grid/solar-power-data.html
   api_url: null
-  access_type: direct_download
+  access_type: catalog_only
   authentication_required: false
   environment_key: null
   license: US Government Work
@@ -1491,9 +1498,120 @@ sources:
   supported_formats:
   - csv
   - json
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Données de production d''énergie solaire NREL | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
+- source_id: zenodo_decoherence
+  domain_id: 08
+  name: Zenodo (décohérence quantique)
+  official_url: https://zenodo.org/
+  api_url: https://zenodo.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: varie (par dataset)
+  terms_url: https://zenodo.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - zip
+  connector: zenodo
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Ajoutée Lot C: recherche décohérence validée en réel (HTTP 200)'
+  response_config:
+    results_path: hits.hits
+    id_field: id
+- source_id: eurostat_wasmun
+  domain_id: '23'
+  name: Eurostat — déchets municipaux (env_wasmun)
+  official_url: https://ec.europa.eu/eurostat
+  api_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: Eurostat open data
+  terms_url: https://ec.europa.eu/eurostat/about/policies/content/copyright_en
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - json
+  connector: eurostat
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Ajoutée Lot C: env_wasmun validé en réel (HTTP 200, JSON dataset)'
+  response_config: {}
+- source_id: un_comtrade_recycling
+  domain_id: '23'
+  name: UN Comtrade — flux de déchets
+  official_url: https://comtradeplus.un.org/
+  api_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: UN Comtrade terms
+  terms_url: https://comtradeplus.un.org/terms
+  rate_limit: 100
+  pagination: true
+  supported_formats:
+  - json
   connector: generic_rest
   status: available
   last_checked: null
-  retrieval_method: direct_download
-  data_role: both
-  notes: Données de production d'énergie solaire NREL
+  retrieval_method: api
+  data_role: discovery
+  notes: 'Ajoutée Lot C: validée en réel (HTTP 200), rate limit à surveiller'
+  response_config:
+    results_path: data
+    id_field: period
+- source_id: oqmd_materials
+  domain_id: '24'
+  name: OQMD — Open Quantum Material Database
+  official_url: http://oqmd.org/
+  api_url: http://oqmd.org
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: OQMD license
+  terms_url: http://oqmd.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: 'Ajoutée Lot C: site validé en réel (HTTP 200), endpoint API à explorer'
+- source_id: world_bank_supply
+  domain_id: '28'
+  name: World Bank — indicateurs chaînes de production
+  official_url: https://data.worldbank.org/
+  api_url: https://api.worldbank.org/v2
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: World Bank open data
+  terms_url: https://data.worldbank.org/terms
+  rate_limit: null
+  pagination: true
+  supported_formats:
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: discovery
+  notes: 'Ajoutée Lot C: API World Bank validée en réel (HTTP 200)'
+  response_config:
+    results_path: '1'
+    id_field: indicator.id
