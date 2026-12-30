@@ -142,7 +142,14 @@ class LunarPackageBuilder:
         }
         with open(registry_dir / "domain_status.json", "w", encoding="utf-8") as f:
             json.dump(domain_status, f, indent=2, ensure_ascii=False)
-        
+
+        # coverage_matrix.json — matrice de couverture réelle (section 5.1, 13)
+        from ..reporting.coverage import CoverageMatrix
+        coverage = CoverageMatrix(self.config, self.db)
+        coverage_data = coverage.build()
+        with open(registry_dir / "coverage_matrix.json", "w", encoding="utf-8") as f:
+            json.dump(coverage_data, f, indent=2, ensure_ascii=False, default=str)
+
         self.logger.info("Domain registry exported")
     
     def _export_parameters(self) -> None:
@@ -172,18 +179,33 @@ class LunarPackageBuilder:
         with open(params_dir / "units.json", "w", encoding="utf-8") as f:
             json.dump(units, f, indent=2, ensure_ascii=False)
         
-        # relationships.json — statut explicite si non généré (section 13)
-        relationships_data = {
-            "status": "not_generated",
-            "reason": "No relationships extracted from real data yet. "
-                      "Run collection first to populate this file.",
-            "published": [],
-            "data": [],
-            "constraints": [],
+        # relationships.json — exporté depuis le vrai module (section 9, 13)
+        from ..parameters.relationships import RelationshipExtractor
+        rel_extractor = RelationshipExtractor(config_dir=str(self.config.config_dir))
+        rel_data = {
+            "status": "generated" if rel_extractor.get_statistics()["total_relations"] > 0
+                      else "not_generated",
+            "reason": "" if rel_extractor.get_statistics()["total_relations"] > 0
+                      else "No relationships extracted from real data yet. "
+                           "Run collection first to populate this file.",
+            "conceptual_grid": {
+                "AIR": "Flux, transport, circulation, propagation",
+                "FEU": "Réaction, transformation, activation, conversion",
+                "TERRE": "Structure, géométrie, composition, organisation",
+                "EAU": "Échanges, interfaces, interactions, transferts",
+                "ETHER": "Infrastructure de calcul LUNAR OS",
+            },
+            "grid_note": "The conceptual grid is a research organisation tool, "
+                         "not a universal physical law.",
+            "statistics": rel_extractor.get_statistics(),
+            "published": rel_extractor.relationships["published_relations"],
+            "data": rel_extractor.relationships["data_relationships"],
+            "cross_domain": rel_extractor.relationships.get("cross_domain_relations", []),
+            "constraints": rel_extractor.relationships["constraints"],
         }
         with open(params_dir / "relationships.json", "w", encoding="utf-8") as f:
-            json.dump(relationships_data, f, indent=2, ensure_ascii=False)
-        
+            json.dump(rel_data, f, indent=2, ensure_ascii=False, default=str)
+
         self.logger.info("Parameters exported")
     
     def _export_criteria(self) -> None:
@@ -277,7 +299,26 @@ class LunarPackageBuilder:
         }
         with open(metadata_dir / "import_summary.json", "w", encoding="utf-8") as f:
             json.dump(import_summary, f, indent=2, ensure_ascii=False)
-        
+
+        # holdout_splits.json — métadonnées de séparation (section 10, 13)
+        # Seules les MÉTADONNÉES sont exportées, JAMAIS les données holdout
+        from ..validation.holdout import HoldoutSplitter
+        splitter = HoldoutSplitter(config_dir=str(self.config.config_dir))
+        splits_data = {
+            "note": "Only split METADATA is exported here. VALIDATION_HOLDOUT "
+                    "data is NEVER included in the discovery package.",
+            "strategies": {
+                "group": "Séparation par groupe (laboratoire, expérience)",
+                "temporal": "Séparation temporelle",
+                "subject": "Séparation par organisme/sujet",
+                "structure": "Séparation par structure/famille de molécules",
+                "cohort": "Séparation par cohorte",
+            },
+            "splits": splitter.get_all_splits(),
+        }
+        with open(metadata_dir / "holdout_splits.json", "w", encoding="utf-8") as f:
+            json.dump(splits_data, f, indent=2, ensure_ascii=False, default=str)
+
         self.logger.info("Execution metadata exported")
     
     def _generate_manifest(self) -> None:
