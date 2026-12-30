@@ -1,30 +1,0 @@
-allen_brain_atlas	200	https://api.brain-map.org/api/v2/data/Query	{"success": false, "id": -1, "msg": "Request Failed.\n\nuninitialized constant Q
-alphafold_db	404	https://alphafold.ebi.ac.uk/api	<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</tit
-battery_archive	502	https://api.batteryarchive.org	bad gateway 
-cod	200	http://www.crystallography.net/cod/result	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"                       "
-cve	200	https://cveawg.mitre.org/api/cve/CVE-2024-1000	{"dataType":"CVE_RECORD","dataVersion":"5.1","cveMetadata":{"cveId":"CVE-2024-10
-depmap	404	https://depmap.org/api	<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
-ecb_data	200	https://data-api.ecb.europa.eu	<!DOCTYPE html> <html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1
-eea_datahub	200	https://www.eea.europa.eu/data-and-maps	<!doctype html>               <html lang="en"><head><meta charSet="utf-8"/><base
-embl_ebi	404	https://www.ebi.ac.uk/ebisearch/ws/rest/EBI/search	<?xml version="1.0" encoding="UTF-8" standalone="yes"?><result><diagnostics><mes
-ena	404	https://www.ebi.ac.uk/ena/browser/api/search	{   "timestamp" : 1798650065521,   "status" : 404,   "error" : "Not Found",   "m
-faostat	None	https://fenixservices.fao.org/faostat/api	ReadTimeout: The read operation timed out
-genesys_pgr	200	https://api.genesys-pgr.org	<!DOCTYPE html> <html lang="en"       dir="ltr"       class="genesys-page"> <hea
-gtex	404	https://gtexportal.org/api	<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not F
-iedb	404	https://www.iedb.org/api	 <!DOCTYPE html> <!-- doc type needed by ie8 for position absolute --> <html lan
-immport	200	https://www.immport.org/api	<!doctype html> <html lang="en" data-critters-container> <head><link rel="precon
-jolpica_f1	404	https://api.jolpi.ca/ergast/f1/1/results/1.json	 <!doctype html> <html lang="en"> <head>   <title>Not Found</title> </head> <bod
-mitre_attack	404	https://attack.mitre.org/api	 <!DOCTYPE html> <html lang='en'>  <head>     <script src=https://cmp.osano.com/
-nasa_ntrs	200	https://ntrs.nasa.gov/api/citations/search	{"stats":{"took":409,"total":689666,"estimate":false,"maxScore":0},"results":[{"
-nasa_open_data	404	https://api.us.socrata.com	<!DOCTYPE html> <html lang="en">  <head>   <title>Page Not Found – Data & Insigh
-nci_gdc	200	https://api.gdc.cancer.gov/cases?size=1	{"data": {"hits": [{"id": "6e3b6b72-142d-4b8d-a462-28a205796e41", "lost_to_follo
-nist_nvd	200	https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-1000	{"resultsPerPage":1,"startIndex":0,"totalResults":1,"format":"NVD_CVE","version"
-nndc	404	https://www.nndc.bnl.gov/api	<!DOCTYPE html> <html> <head> 	<title>NNDC - 404</title> 	<meta name="viewport" 
-nomad	502	https://api.nomad-lab.eu	bad gateway 
-openneuro	400	https://openneuro.org/crn/graphql	{"errors":[{"message":"This operation has been blocked as a potential Cross-Site
-rcsb_pdb	200	https://data.rcsb.org/rest/v1/core/entry/4HHB	{"audit_author":[{"name":"Fermi, G.","pdbx_ordinal":1},{"name":"Perutz, M.F.","p
-uci_ml	404	https://archive.ics.uci.edu/api	<!DOCTYPE html> <html lang="en" data-theme="light">   <head>     <meta charset="
-un_comtrade	404	https://comtradeapi.un.org	{ "statusCode": 404, "message": "Resource not found" }
-uniprot	200	https://rest.uniprot.org/uniprotkb/P00533?format=json	{"entryType":"UniProtKB reviewed (Swiss-Prot)","primaryAccession":"P00533","seco
-usgs_water	400	https://waterservices.usgs.gov/nwis/site/?format=json&sites=01482500&siteOutput=expanded	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/x
-world_bank	200	https://api.worldbank.org/v2/country?format=json&per_page=1	[{"page":1,"pages":296,"per_page":"1","total":296},[{"id":"ABW","iso2Code":"AW",

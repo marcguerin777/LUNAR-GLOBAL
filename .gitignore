@@ -44,7 +44,7 @@ exports/
 *.tar.gz
 
 # Rapports et logs
-# Les rapports Markdown (PILOT_REPORT_*.md, etc.) sont versionnés.
+# Les rapports Markdown courants sont versionnés.
 # Seuls les JSON runtime générés par `run_all.py report` sont ignorés.
 reports/grok_brief.json
 reports/domain_coverage.json

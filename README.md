@@ -219,23 +219,14 @@ LUNAR-GLOBAL/
 │   ├── packaging/            # Paquet LUNAR OS
 │   ├── handoff/              # Transmission à LUNAR OS
 │   └── reporting/            # Rapports + brief Grok
-├── scripts/                  # Scripts de pilotes et collecte massive
-│   ├── pilot_domain.py       # Pilote générique (collecte→validation→paquet)
-│   ├── pilot_domain12.py     # Pilote ClinicalTrials (domaine 12)
-│   ├── pilot_domain25.py     # Pilote CISA KEV (domaine 25)
-│   ├── pilot_uci.py          # Pilote UCI ML (métadonnées + CSV brut)
-│   ├── reference_data.py     # Données de référence PubChem
-│   ├── mass_collection.py    # Collecte massive parallèle (volume brut)
-│   ├── apply_lot_c.py        # Application de la configuration sources
-│   └── audit_sources*.py     # Audits d'accessibilité des sources
-├── reports/                  # Rapports versionnés (Markdown)
-│   ├── PILOT_REPORT_01..30.md# Rapports de pilotes par domaine
-│   ├── PILOT_UCI_9.md        # Pilote UCI (données brutes CSV)
-│   ├── REFERENCE_DATA.md     # Données de référence PubChem
-│   ├── MASS_COLLECTION.md    # Volume de collecte massive
-│   ├── CORPUS_PROGRESS.md    # Progression honnête du corpus
-│   └── …                     # (JSON runtime ignorés par git)
-├── tests/                    # Suite de tests (265 tests)
+├── scripts/                  # Utilitaires d’audit et de contrats d’API
+│   └── check_source_contracts.py
+├── reports/                  # Rapports courants de collecte et de validation
+│   ├── REAL_COLLECTION_SUMMARY.md
+│   ├── source_capability_matrix.csv
+│   ├── domain_collection_status.json
+│   └── domain_status/        # Statuts des 30 domaines
+├── tests/                    # Suite de tests
 ├── data/                     # Données collectées (runtime, ignoré)
 ├── exports/                  # Paquets exportés (runtime, ignoré)
 ├── logs/                     # Journaux (runtime, ignoré)
