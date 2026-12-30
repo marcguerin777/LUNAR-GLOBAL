@@ -38,6 +38,8 @@ COLLECTION_STATUSES = {
     "validated",
     "packaged",
     "transferred",
+    "transferred_awaiting_os_confirmation",
+    "import_confirmed",
     "awaiting_lunar_confirmation",
     "failed",
     "skipped",
@@ -45,6 +47,8 @@ COLLECTION_STATUSES = {
     "manual_action_required",
     "restricted",
     "unsupported",
+    "blocked",
+    "not_configured",
 }
 
 # Profils de collecte avec profondeur réellement distincte (parties 2.3, 3.2)
@@ -213,8 +217,30 @@ class Orchestrator:
             self.logger.error("Source check failed", error=str(e))
             raise
 
+    def _existing_verified_file(self, source_id: str, dataset_id: str) -> dict[str, Any] | None:
+        from .hashing import calculate_sha256
+
+        with self.db.get_connection() as connection:
+            rows = connection.execute(
+                "SELECT stored_path, sha256, file_size FROM files WHERE source_id = ? AND dataset_id = ?",
+                (source_id, dataset_id),
+            ).fetchall()
+        for row in rows:
+            path = Path(row["stored_path"]) if row["stored_path"] else None
+            if path and not path.is_absolute():
+                path = self.config.config_dir.parent / path
+            if not path or not path.is_file():
+                continue
+            recorded_hash = row["sha256"]
+            if not recorded_hash or path.stat().st_size != row["file_size"]:
+                continue
+            if calculate_sha256(path).lower() != recorded_hash.lower():
+                continue
+            return dict(row)
+        return None
+
     def _run_collector_cycle(self, collector: Any, source: Any, profile: str,
-                             output_dir: Path) -> dict[str, Any]:
+                             output_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
         """Exécute le cycle complet de collecte pour une source (parties 2, 4.1).
 
         Corrections phase 2 :
@@ -234,6 +260,7 @@ class Orchestrator:
             "datasets_discovered": 0,
             "metadata_fetched": 0,
             "datasets_downloaded": 0,
+            "datasets_reused": 0,
             "files_integrity_verified": 0,
         }
 
@@ -371,6 +398,19 @@ class Orchestrator:
                 if not profile_cfg["download"]:
                     continue
 
+                existing = None if force_refresh else self._existing_verified_file(
+                    source.source_id, dataset_id
+                )
+                if existing:
+                    cycle["datasets_reused"] += 1
+                    cycle["files_integrity_verified"] += 1
+                    cycle["steps"].append({
+                        "step": "download", "dataset_id": dataset_id,
+                        "status": "reused", "file": existing["stored_path"],
+                    })
+                    cycle["final_status"] = "integrity_verified"
+                    continue
+
                 # Passer les métadonnées à download() (section 2.6)
                 dl_result = collector.download(dataset_id, output_dir,
                                                metadata=metadata)
@@ -478,7 +518,8 @@ class Orchestrator:
         return cycle
 
     def collect(self, profile: str = "sample", domain_ids: list[str] | None = None,
-                source_ids: list[str] | None = None) -> dict[str, Any]:
+                source_ids: list[str] | None = None,
+                force_refresh: bool = False) -> dict[str, Any]:
         """Lance la collecte avec statistiques séparées par étape (2.4, 2.5).
 
         Corrections phase 2 :
@@ -490,14 +531,14 @@ class Orchestrator:
         - Politique de statuts claire (completed/partial/failed/blocked)
         """
         self.logger.info("Starting data collection", profile=profile,
-                         domains=domain_ids)
+                         domains=domain_ids, force_refresh=force_refresh)
 
         if profile not in COLLECTION_PROFILES:
             return {"status": "failed", "error": f"Unknown profile: {profile}. "
                                                  f"Available: {list(COLLECTION_PROFILES.keys())}"}
 
         checkpoint_id = f"collect-{profile}-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
-        self.checkpoint.create_checkpoint(checkpoint_id, "collect", {"profile": profile})
+        self.checkpoint.create_checkpoint(checkpoint_id, "collect", {"profile": profile, "force_refresh": force_refresh})
 
         # Point 5 de la revue : réinitialiser le volume GLOBAL partagé
         # au début de chaque collecte
@@ -525,6 +566,7 @@ class Orchestrator:
                 "ids_extracted": 0,
                 "metadata_fetched": 0,
                 "datasets_downloaded": 0,
+                "datasets_reused": 0,
                 "files_integrity_verified": 0,
                 "sources_skipped": 0,
                 "errors": [],
@@ -555,6 +597,18 @@ class Orchestrator:
                             })
                             continue
 
+                if source.connector == "generic_rest" and not source.response_config:
+                    results["sources_skipped"] += 1
+                    results["errors"].append({
+                        "source_id": source.source_id,
+                        "error": "Generic REST endpoint has no verified response_config",
+                    })
+                    results["cycles"].append({
+                        "source_id": source.source_id,
+                        "final_status": "unsupported",
+                    })
+                    continue
+
                 collector = self.collector_registry.get_collector(source)
                 if not collector:
                     if profile == "catalog":
@@ -576,7 +630,9 @@ class Orchestrator:
                     continue
 
                 results["sources_queried"] += 1
-                cycle = self._run_collector_cycle(collector, source, profile, raw_dir)
+                cycle = self._run_collector_cycle(
+                    collector, source, profile, raw_dir, force_refresh=force_refresh
+                )
                 results["cycles"].append(cycle)
 
                 # Agrégation des statistiques séparées
@@ -593,6 +649,7 @@ class Orchestrator:
                 results["ids_extracted"] += ids_count
                 results["metadata_fetched"] += cycle.get("metadata_fetched", 0)
                 results["datasets_downloaded"] += cycle.get("datasets_downloaded", 0)
+                results["datasets_reused"] += cycle.get("datasets_reused", 0)
                 results["files_integrity_verified"] += cycle.get(
                     "files_integrity_verified", 0
                 )
@@ -690,7 +747,7 @@ class Orchestrator:
                 }
 
             self.logger.info("Update: sources due", count=len(due))
-            result = self.collect(profile=profile, source_ids=due)
+            result = self.collect(profile=profile, source_ids=due, force_refresh=True)
             result["updated_sources"] = len(due)
             result["skipped_up_to_date"] = skipped_up_to_date
             self.checkpoint.complete_checkpoint(checkpoint_id)
@@ -716,7 +773,9 @@ class Orchestrator:
             if raw_dir.exists():
                 for file_path in raw_dir.rglob("*"):
                     if file_path.is_file() and file_path.suffix.lower() in (
-                        ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".parquet"
+                        ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".xls", ".parquet",
+                        ".pdb", ".ent", ".cif", ".gz", ".fasta", ".fa", ".fas",
+                        ".gb", ".gbk", ".genbank", ".h5", ".hdf5", ".nc", ".mat",
                     ):
                         # Extraire domain_id et source_id depuis le chemin relatif
                         # Structure : raw_dir/domain_id/source_id/fichier
@@ -724,14 +783,26 @@ class Orchestrator:
                         path_parts = rel_path.parts
                         domain_id = path_parts[0] if len(path_parts) > 0 else "unknown"
                         source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
-                        params = self.parameter_extractor.extract_from_file(
+                        extraction = self.parameter_extractor.extract_from_file_with_report(
                             file_path,
                             domain_id=domain_id,
                             source_id=source_id,
                         )
+                        params = extraction["parameters"]
                         for param in params:
                             self.parameter_dictionary.add_parameter(param)
+                            self.db.register_parameter({
+                                **param,
+                                "source_ids": param.get("source_id"),
+                            })
                             extracted_parameters += 1
+                        extraction_path = Path(self.config.settings.reports_dir) / "extractions" / Path(*path_parts)
+                        extraction_path = extraction_path.with_name(extraction_path.name + ".json")
+                        extraction_path.parent.mkdir(parents=True, exist_ok=True)
+                        extraction_path.write_text(
+                            json.dumps(extraction, indent=2, ensure_ascii=False, default=str),
+                            encoding="utf-8",
+                        )
                         extracted_files += 1
 
             stats = self.db.get_statistics()
@@ -769,9 +840,11 @@ class Orchestrator:
             # pas un comptage. On compare les stored_path enregistrés
             # en SQLite avec les fichiers RÉELS sur disque (fichiers
             # uniquement, pas les répertoires).
-            db_file_paths = set(self.db.get_all_file_paths())
+            db_file_paths = {
+                str(Path(path).resolve()) for path in self.db.get_all_file_paths()
+            }
             disk_files = {
-                str(p) for p in raw_dir.rglob("*") if p.is_file()
+                str(path.resolve()) for path in raw_dir.rglob("*") if path.is_file()
             } if raw_dir.exists() else set()
 
             # Fichiers sur disque mais pas en SQLite
@@ -829,6 +902,10 @@ class Orchestrator:
         self.checkpoint.create_checkpoint(checkpoint_id, "package")
 
         try:
+            repo_root = self.config.config_dir.parent
+            if (repo_root / "LUNAR_REAL_DATA_ACQUISITION_CATALOG.json").is_file():
+                from .reporting.domain_status import generate_domain_statuses
+                generate_domain_statuses(self.config, self.db, repo_root)
             result = self.package_builder.build(include_holdout=False)
             self.checkpoint.complete_checkpoint(checkpoint_id)
             return result
@@ -839,45 +916,44 @@ class Orchestrator:
             raise
 
     def handoff(self) -> dict[str, Any]:
-        """Effectue la transmission à LUNAR OS (désactivée par défaut)."""
         self.logger.info("Preparing handoff to LUNAR OS")
-
         from .handoff.lunar_adapter import LunarHandoffAdapter
 
-        adapter_config_path = self.config.config_dir / "lunar_adapter.yaml"
-        adapter = LunarHandoffAdapter(adapter_config_path)
+        adapter = LunarHandoffAdapter(self.config.config_dir / "lunar_adapter.yaml")
         status = adapter.get_status()
-
         if not adapter.is_configured():
             return {
+                **status,
                 "status": "not_configured",
-                "message": "LUNAR adapter not configured. Please configure config/lunar_adapter.yaml",
+                "message": "LUNAR adapter not configured; no endpoint or transfer tool was invented.",
                 "handoff_configured": False,
                 "handoff_completed": False,
+                "import_confirmed": False,
                 "lunar_receipt_received": False,
-                **status,
             }
 
         package_dir = Path(self.config.settings.lunar_package_dir)
         if not package_dir.exists():
             return {
+                **status,
                 "status": "no_package",
-                "message": "No package found. Please run 'package' command first.",
+                "message": "No package found. Run 'package' first.",
                 "handoff_configured": True,
                 "handoff_completed": False,
-                **status,
+                "import_confirmed": False,
+                "lunar_receipt_received": False,
             }
 
         result = adapter.transmit(package_dir)
-
         return {
-            "status": "completed" if result.success else "failed",
+            **status,
+            "status": "transferred_awaiting_os_confirmation" if result.success else "failed",
             "message": result.message,
             "handoff_configured": True,
             "handoff_completed": result.success,
+            "import_confirmed": False,
             "lunar_receipt_received": False,
             "receipt": result.receipt,
-            **status,
         }
 
     def report(self) -> dict[str, Any]:
@@ -1126,6 +1202,10 @@ def main() -> None:
     collect_parser.add_argument("--profile", choices=list(COLLECTION_PROFILES.keys()),
                                 default="sample", help="Collection profile (default: sample)")
     collect_parser.add_argument("--domains", nargs="+", help="Domain IDs to collect")
+    collect_parser.add_argument(
+        "--force-refresh", action="store_true",
+        help="Download again even when a verified local file exists",
+    )
 
     update_parser = subparsers.add_parser(
         "update", help="Incremental update: collect only new or stale sources")
@@ -1162,7 +1242,10 @@ def main() -> None:
         elif args.command == "check-sources":
             result = orchestrator.check_sources()
         elif args.command == "collect":
-            result = orchestrator.collect(profile=args.profile, domain_ids=args.domains)
+            result = orchestrator.collect(
+                profile=args.profile, domain_ids=args.domains,
+                force_refresh=args.force_refresh,
+            )
         elif args.command == "update":
             result = orchestrator.update(profile=args.profile,
                                          max_age_hours=args.max_age_hours)

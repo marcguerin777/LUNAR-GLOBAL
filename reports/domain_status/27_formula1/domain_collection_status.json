@@ -1,0 +1,698 @@
+{
+  "domain_id": "27",
+  "slug": "formula1",
+  "generated_at": "2026-12-30T19:51:56.642457+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "27",
+    "slug": "formula1",
+    "name": "Formule 1 et stratégie de course",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur la F1, vitesse, pneus, stratégie",
+    "sources": [
+      "fastf1",
+      "jolpica_f1",
+      "fia",
+      "kaggle"
+    ],
+    "parameters": [
+      "speed",
+      "acceleration",
+      "lap_times",
+      "sectors",
+      "tires",
+      "pit_stops",
+      "positions",
+      "weather",
+      "gaps",
+      "degradation",
+      "pit_windows"
+    ],
+    "criteria": [
+      "lap_time",
+      "tire_degradation",
+      "pit_strategy_efficiency"
+    ],
+    "research_goals": [
+      "Temps total de course",
+      "Dégradation des pneus",
+      "Fenêtre optimale d'arrêt",
+      "Perte de temps dans les stands",
+      "Consommation de carburant lorsqu'elle est disponible",
+      "Robustesse de la stratégie aux changements météorologiques",
+      "Incertitude des prédictions"
+    ],
+    "validation_method": "Reconstruire des courses passées en n'utilisant que les informations disponibles au moment de chaque décision. Les données publiques ne donnent pas accès à tous les paramètres internes des équipes.",
+    "distinctions_required": [
+      "infos_disponibles_au_moment_de_la_decision"
+    ]
+  },
+  "research_goals": [
+    "Temps total de course",
+    "Dégradation des pneus",
+    "Fenêtre optimale d'arrêt",
+    "Perte de temps dans les stands",
+    "Consommation de carburant lorsqu'elle est disponible",
+    "Robustesse de la stratégie aux changements météorologiques",
+    "Incertitude des prédictions"
+  ],
+  "expected_parameters": [
+    "speed",
+    "acceleration",
+    "lap_times",
+    "sectors",
+    "tires",
+    "pit_stops",
+    "positions",
+    "weather",
+    "gaps",
+    "degradation",
+    "pit_windows"
+  ],
+  "expected_criteria": [
+    "lap_time",
+    "tire_degradation",
+    "pit_strategy_efficiency"
+  ],
+  "validation_method": "Reconstruire des courses passées en n'utilisant que les informations disponibles au moment de chaque décision. Les données publiques ne donnent pas accès à tous les paramètres internes des équipes.",
+  "distinctions_required": [
+    "infos_disponibles_au_moment_de_la_decision"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "jolpica_f1",
+      "name": "Jolpica F1 API",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "fastf1",
+      "name": "FastF1",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "fia",
+      "name": "FIA",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "kaggle",
+      "name": "Kaggle Datasets",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "jolpica_f1"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "27",
+      "source_id": "jolpica_f1",
+      "dataset": "Jolpica F1 API — 2024 race results",
+      "requested_url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+      "landing_url": "https://api.jolpi.ca/docs/",
+      "access": "public_api",
+      "evidence": "observational",
+      "evidence_type": "observational",
+      "fit": "official API-compatible historical results; not team-internal telemetry",
+      "attempted_at": "2026-12-30T19:39:47.460486+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/json",
+      "final_url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+      "retrieved_at": "2026-12-30T19:39:47.752099+00:00",
+      "path": "data/raw/27/jolpica_f1/jolpica_f1_api_2024_race_results/results.json",
+      "sha256": "f79ae09d2064b56e2bf51e8475537bbb7ca42947b62909762ab47d31c36700ee",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 63386,
+      "files": [
+        {
+          "path": "data/raw/27/jolpica_f1/jolpica_f1_api_2024_race_results/results.json",
+          "sha256": "f79ae09d2064b56e2bf51e8475537bbb7ca42947b62909762ab47d31c36700ee",
+          "size_bytes": 63386,
+          "role": "original_download"
+        }
+      ],
+      "extracted_files": 0
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "jolpica_f1_api_2024_race_results",
+      "source_id": "jolpica_f1",
+      "domain_id": "27",
+      "name": "Jolpica F1 API — 2024 race results",
+      "url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:39:47.758746",
+      "file_size": 63386,
+      "sha256": "f79ae09d2064b56e2bf51e8475537bbb7ca42947b62909762ab47d31c36700ee",
+      "license": " variek",
+      "files": [
+        {
+          "file_id": "jolpica_f1_api_2024_race_results_0_results.json__jolpica_f1_api_2024_race_results__jolpica_f1",
+          "original_name": "results.json",
+          "stored_path": "27/jolpica_f1/jolpica_f1_api_2024_race_results/results.json",
+          "size_bytes": 63386,
+          "recorded_sha256": "f79ae09d2064b56e2bf51e8475537bbb7ca42947b62909762ab47d31c36700ee",
+          "actual_sha256": "f79ae09d2064b56e2bf51e8475537bbb7ca42947b62909762ab47d31c36700ee",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [
+    {
+      "parameter_id": "27:circuitid",
+      "domain_id": "27",
+      "name": "circuitid",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.493004"
+    },
+    {
+      "parameter_id": "27:circuitname",
+      "domain_id": "27",
+      "name": "circuitname",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.519812"
+    },
+    {
+      "parameter_id": "27:code",
+      "domain_id": "27",
+      "name": "code",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.690302"
+    },
+    {
+      "parameter_id": "27:constructorid",
+      "domain_id": "27",
+      "name": "constructorid",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.768591"
+    },
+    {
+      "parameter_id": "27:country",
+      "domain_id": "27",
+      "name": "country",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.571678"
+    },
+    {
+      "parameter_id": "27:date",
+      "domain_id": "27",
+      "name": "date",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.584446"
+    },
+    {
+      "parameter_id": "27:dateofbirth",
+      "domain_id": "27",
+      "name": "dateofbirth",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.742894"
+    },
+    {
+      "parameter_id": "27:driverid",
+      "domain_id": "27",
+      "name": "driverid",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.664309"
+    },
+    {
+      "parameter_id": "27:familyname",
+      "domain_id": "27",
+      "name": "familyname",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.730042"
+    },
+    {
+      "parameter_id": "27:givenname",
+      "domain_id": "27",
+      "name": "givenname",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.716279"
+    },
+    {
+      "parameter_id": "27:grid",
+      "domain_id": "27",
+      "name": "grid",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.821897"
+    },
+    {
+      "parameter_id": "27:lap",
+      "domain_id": "27",
+      "name": "lap",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.899748"
+    },
+    {
+      "parameter_id": "27:laps",
+      "domain_id": "27",
+      "name": "laps",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.835613"
+    },
+    {
+      "parameter_id": "27:lat",
+      "domain_id": "27",
+      "name": "lat",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.533055"
+    },
+    {
+      "parameter_id": "27:limit",
+      "domain_id": "27",
+      "name": "limit",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.386737"
+    },
+    {
+      "parameter_id": "27:locality",
+      "domain_id": "27",
+      "name": "locality",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.558920"
+    },
+    {
+      "parameter_id": "27:long",
+      "domain_id": "27",
+      "name": "long",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.546092"
+    },
+    {
+      "parameter_id": "27:millis",
+      "domain_id": "27",
+      "name": "millis",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.862006"
+    },
+    {
+      "parameter_id": "27:name",
+      "domain_id": "27",
+      "name": "name",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.794738"
+    },
+    {
+      "parameter_id": "27:nationality",
+      "domain_id": "27",
+      "name": "nationality",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.808627"
+    },
+    {
+      "parameter_id": "27:number",
+      "domain_id": "27",
+      "name": "number",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.612042"
+    },
+    {
+      "parameter_id": "27:offset",
+      "domain_id": "27",
+      "name": "offset",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.400120"
+    },
+    {
+      "parameter_id": "27:permanentnumber",
+      "domain_id": "27",
+      "name": "permanentnumber",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.677241"
+    },
+    {
+      "parameter_id": "27:points",
+      "domain_id": "27",
+      "name": "points",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.651182"
+    },
+    {
+      "parameter_id": "27:position",
+      "domain_id": "27",
+      "name": "position",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.624841"
+    },
+    {
+      "parameter_id": "27:positiontext",
+      "domain_id": "27",
+      "name": "positiontext",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.637899"
+    },
+    {
+      "parameter_id": "27:racename",
+      "domain_id": "27",
+      "name": "racename",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.479067"
+    },
+    {
+      "parameter_id": "27:rank",
+      "domain_id": "27",
+      "name": "rank",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.887022"
+    },
+    {
+      "parameter_id": "27:round",
+      "domain_id": "27",
+      "name": "round",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.452131"
+    },
+    {
+      "parameter_id": "27:season",
+      "domain_id": "27",
+      "name": "season",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.438891"
+    },
+    {
+      "parameter_id": "27:series",
+      "domain_id": "27",
+      "name": "series",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.359129"
+    },
+    {
+      "parameter_id": "27:speed",
+      "domain_id": "27",
+      "name": "speed",
+      "quantity": "speed",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.937219"
+    },
+    {
+      "parameter_id": "27:status",
+      "domain_id": "27",
+      "name": "status",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.849084"
+    },
+    {
+      "parameter_id": "27:time",
+      "domain_id": "27",
+      "name": "time",
+      "quantity": "time",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.912318"
+    },
+    {
+      "parameter_id": "27:total",
+      "domain_id": "27",
+      "name": "total",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.413078"
+    },
+    {
+      "parameter_id": "27:units",
+      "domain_id": "27",
+      "name": "units",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.925036"
+    },
+    {
+      "parameter_id": "27:url",
+      "domain_id": "27",
+      "name": "url",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.781664"
+    },
+    {
+      "parameter_id": "27:xmlns",
+      "domain_id": "27",
+      "name": "xmlns",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.345575"
+    }
+  ],
+  "scientific_metadata": [
+    {
+      "file": "reports/extractions/27/jolpica_f1/jolpica_f1_api_2024_race_results/results.json.json",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 38,
+    "with_missing_values": 0,
+    "units": [
+      "unknown"
+    ],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "lap_time",
+      "status": "not_evaluable",
+      "missing": [
+        "speed",
+        "acceleration",
+        "lap_times",
+        "sectors",
+        "tires",
+        "pit_stops",
+        "positions",
+        "weather",
+        "gaps",
+        "degradation",
+        "pit_windows",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "tire_degradation",
+      "status": "not_evaluable",
+      "missing": [
+        "speed",
+        "acceleration",
+        "lap_times",
+        "sectors",
+        "tires",
+        "pit_stops",
+        "positions",
+        "weather",
+        "gaps",
+        "degradation",
+        "pit_windows",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "pit_strategy_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "speed",
+        "acceleration",
+        "lap_times",
+        "sectors",
+        "tires",
+        "pit_stops",
+        "positions",
+        "weather",
+        "gaps",
+        "degradation",
+        "pit_windows",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Reconstruire des courses passées en n'utilisant que les informations disponibles au moment de chaque décision. Les données publiques ne donnent pas accès à tous les paramètres internes des équipes.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 1,
+    "datasets_discovered": 1,
+    "datasets_downloaded": 1,
+    "files_indexed": 1,
+    "files_with_matching_recorded_hash": 1,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

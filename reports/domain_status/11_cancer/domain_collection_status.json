@@ -1,0 +1,220 @@
+{
+  "domain_id": "11",
+  "slug": "cancer",
+  "generated_at": "2026-12-30T19:51:56.512338+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "11",
+    "slug": "cancer",
+    "name": "Cancer et apparition des tumeurs",
+    "category": "Biologie, Santé et Sciences du Vivant",
+    "description": "Données sur le cancer, mutations, expression ARN",
+    "sources": [
+      "nci_gdc",
+      "proteomic_datacommons",
+      "imaging_datacommons",
+      "depmap",
+      "cbioportal",
+      "tcga"
+    ],
+    "parameters": [
+      "mutations",
+      "rna_expression",
+      "methylation",
+      "proteins",
+      "tumor_microenvironment",
+      "histology",
+      "progression",
+      "cell_dependencies",
+      "treatment_response"
+    ],
+    "criteria": [
+      "mutation_frequency",
+      "survival_rate",
+      "treatment_efficacy"
+    ],
+    "research_goals": [
+      "Identifier les transitions vers un état tumoral",
+      "Distinguer facteurs causaux et corrélations",
+      "Identifier les mécanismes de prolifération",
+      "Prédire les dépendances cellulaires",
+      "Détecter les différences entre tissus sains et tumoraux",
+      "Reproduire les résultats sur des cohortes indépendantes"
+    ],
+    "validation_method": "Confronter les hypothèses à des cohortes indépendantes et distinguer les observations statistiques des mécanismes causaux démontrés.",
+    "distinctions_required": [
+      "observations_statistiques",
+      "mecanismes_causaux_demonstrés"
+    ]
+  },
+  "research_goals": [
+    "Identifier les transitions vers un état tumoral",
+    "Distinguer facteurs causaux et corrélations",
+    "Identifier les mécanismes de prolifération",
+    "Prédire les dépendances cellulaires",
+    "Détecter les différences entre tissus sains et tumoraux",
+    "Reproduire les résultats sur des cohortes indépendantes"
+  ],
+  "expected_parameters": [
+    "mutations",
+    "rna_expression",
+    "methylation",
+    "proteins",
+    "tumor_microenvironment",
+    "histology",
+    "progression",
+    "cell_dependencies",
+    "treatment_response"
+  ],
+  "expected_criteria": [
+    "mutation_frequency",
+    "survival_rate",
+    "treatment_efficacy"
+  ],
+  "validation_method": "Confronter les hypothèses à des cohortes indépendantes et distinguer les observations statistiques des mécanismes causaux démontrés.",
+  "distinctions_required": [
+    "observations_statistiques",
+    "mecanismes_causaux_demonstrés"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "nci_gdc",
+      "name": "NCI Genomic Data Commons",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "depmap",
+      "name": "DepMap",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "tcga",
+      "name": "The Cancer Genome Atlas",
+      "configured_status": "restricted",
+      "capability_status": "restricted",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "proteomic_datacommons",
+      "name": "Proteomic Data Commons",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "imaging_datacommons",
+      "name": "Imaging Data Commons",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "cbioportal",
+      "name": "cBioPortal",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "nci_gdc"
+  ],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "mutation_frequency",
+      "status": "not_evaluable",
+      "missing": [
+        "mutations",
+        "rna_expression",
+        "methylation",
+        "proteins",
+        "tumor_microenvironment",
+        "histology",
+        "progression",
+        "cell_dependencies",
+        "treatment_response",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "survival_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "mutations",
+        "rna_expression",
+        "methylation",
+        "proteins",
+        "tumor_microenvironment",
+        "histology",
+        "progression",
+        "cell_dependencies",
+        "treatment_response",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "treatment_efficacy",
+      "status": "not_evaluable",
+      "missing": [
+        "mutations",
+        "rna_expression",
+        "methylation",
+        "proteins",
+        "tumor_microenvironment",
+        "histology",
+        "progression",
+        "cell_dependencies",
+        "treatment_response",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Confronter les hypothèses à des cohortes indépendantes et distinguer les observations statistiques des mécanismes causaux démontrés.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 6,
+    "tested_sources": 1,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

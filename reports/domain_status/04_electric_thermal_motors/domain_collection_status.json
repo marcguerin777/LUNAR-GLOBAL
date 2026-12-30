@@ -1,0 +1,203 @@
+{
+  "domain_id": "04",
+  "slug": "electric_thermal_motors",
+  "generated_at": "2026-12-30T19:51:56.497610+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "04",
+    "slug": "electric_thermal_motors",
+    "name": "Moteurs électriques et thermiques",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur les moteurs, couple, vitesse, vibrations, usure",
+    "sources": [
+      "nasa_pcoe",
+      "phm_society",
+      "nist_data",
+      "uci_ml"
+    ],
+    "parameters": [
+      "torque",
+      "speed",
+      "power",
+      "efficiency",
+      "vibration",
+      "temperature",
+      "pressure",
+      "current",
+      "consumption",
+      "wear",
+      "thermal_losses",
+      "lifetime"
+    ],
+    "criteria": [
+      "efficiency",
+      "power_density",
+      "reliability"
+    ],
+    "research_goals": [
+      "Rendement énergétique",
+      "Puissance massique",
+      "Pertes thermiques",
+      "Résistance à l'usure",
+      "Durée de vie",
+      "Stabilité sous charge variable"
+    ],
+    "validation_method": "Prédiction sur des essais moteur indépendants et comparaison aux mesures réelles.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Rendement énergétique",
+    "Puissance massique",
+    "Pertes thermiques",
+    "Résistance à l'usure",
+    "Durée de vie",
+    "Stabilité sous charge variable"
+  ],
+  "expected_parameters": [
+    "torque",
+    "speed",
+    "power",
+    "efficiency",
+    "vibration",
+    "temperature",
+    "pressure",
+    "current",
+    "consumption",
+    "wear",
+    "thermal_losses",
+    "lifetime"
+  ],
+  "expected_criteria": [
+    "efficiency",
+    "power_density",
+    "reliability"
+  ],
+  "validation_method": "Prédiction sur des essais moteur indépendants et comparaison aux mesures réelles.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "phm_society",
+      "name": "PHM Society Data Repository",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "uci_ml",
+      "name": "UCI Machine Learning Repository",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nist_data",
+      "name": "NIST Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "uci_ml"
+  ],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "torque",
+        "speed",
+        "power",
+        "efficiency",
+        "vibration",
+        "temperature",
+        "pressure",
+        "current",
+        "consumption",
+        "wear",
+        "thermal_losses",
+        "lifetime",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "power_density",
+      "status": "not_evaluable",
+      "missing": [
+        "torque",
+        "speed",
+        "power",
+        "efficiency",
+        "vibration",
+        "temperature",
+        "pressure",
+        "current",
+        "consumption",
+        "wear",
+        "thermal_losses",
+        "lifetime",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "reliability",
+      "status": "not_evaluable",
+      "missing": [
+        "torque",
+        "speed",
+        "power",
+        "efficiency",
+        "vibration",
+        "temperature",
+        "pressure",
+        "current",
+        "consumption",
+        "wear",
+        "thermal_losses",
+        "lifetime",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Prédiction sur des essais moteur indépendants et comparaison aux mesures réelles.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 1,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

@@ -1,0 +1,1714 @@
+{
+  "domain_id": "01",
+  "slug": "fusion",
+  "generated_at": "2026-12-30T19:51:56.492038+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "01",
+    "slug": "fusion",
+    "name": "Fusion nucléaire",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur la fusion nucléaire, plasma, confinement,-instabilités",
+    "sources": [
+      "iaea_fusion_data_lake",
+      "iaea_ciclop",
+      "ukea_open_step",
+      "iaea_ffdb"
+    ],
+    "parameters": [
+      "plasma_temperature",
+      "density",
+      "pressure",
+      "confinement",
+      "instabilities",
+      "energy",
+      "transport",
+      "magnetic_field",
+      "geometry",
+      "discharge_duration",
+      "experimental_conditions"
+    ],
+    "criteria": [
+      "plasma_stability",
+      "energy_gain",
+      "confinement_time"
+    ],
+    "research_goals": [
+      "Améliorer le confinement",
+      "Réduire les instabilités",
+      "Améliorer la stabilité sur longue durée",
+      "Optimiser le transport énergétique",
+      "Identifier les configurations présentant de meilleures performances"
+    ],
+    "validation_method": "Prédictions sur des impulsions non utilisées pour la découverte, puis comparaison entre plusieurs machines.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Améliorer le confinement",
+    "Réduire les instabilités",
+    "Améliorer la stabilité sur longue durée",
+    "Optimiser le transport énergétique",
+    "Identifier les configurations présentant de meilleures performances"
+  ],
+  "expected_parameters": [
+    "plasma_temperature",
+    "density",
+    "pressure",
+    "confinement",
+    "instabilities",
+    "energy",
+    "transport",
+    "magnetic_field",
+    "geometry",
+    "discharge_duration",
+    "experimental_conditions"
+  ],
+  "expected_criteria": [
+    "plasma_stability",
+    "energy_gain",
+    "confinement_time"
+  ],
+  "validation_method": "Prédictions sur des impulsions non utilisées pour la découverte, puis comparaison entre plusieurs machines.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "iaea_fusion_data_lake",
+      "name": "IAEA Fusion Data Lake",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "iaea_ciclop",
+      "name": "IAEA CICLOP",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ukea_open_step",
+      "name": "UKAEA OpenSTEP",
+      "configured_status": "available",
+      "capability_status": "verified_download",
+      "access_type": "git_repository",
+      "authentication_required": false
+    },
+    {
+      "source_id": "iaea_ffdb",
+      "name": "IAEA Fusion Facility Database",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "ukea_open_step"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "01",
+      "source_id": "ukea_open_step",
+      "dataset": "UKAEA OpenSTEP — STEP SPP-001 simulation outputs",
+      "requested_url": "https://github.com/ukaea/OpenSTEP/archive/refs/heads/main.zip",
+      "landing_url": "https://github.com/ukaea/OpenSTEP",
+      "access": "public_download",
+      "evidence": "computational_simulation",
+      "evidence_type": "simulated",
+      "fit": "directly useful for geometry, equilibrium and transport simulation; not experimental pulses",
+      "attempted_at": "2026-12-30T19:48:24.700670+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "final_url": "https://codeload.github.com/ukaea/OpenSTEP/zip/refs/heads/main",
+      "retrieved_at": "2026-12-30T19:48:26.083116+00:00",
+      "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/main.zip",
+      "sha256": "9e15fe6b193757808b15ca7693f20409958f8aee0e45e2fb970b6891487ffd8e",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 9772111,
+      "files": [
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/main.zip",
+          "sha256": "9e15fe6b193757808b15ca7693f20409958f8aee0e45e2fb970b6891487ffd8e",
+          "size_bytes": 9772111,
+          "role": "original_download"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/CITATION.cff",
+          "sha256": "d543dab5ea2e6c6f9a076e495f8b3eae1cbfaf77ff6af8f65995bcbb7eadd788",
+          "size_bytes": 2727,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/LICENSE.txt",
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "size_bytes": 18657,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/README.md",
+          "sha256": "d9e2cdefc66de4b6b47e23f21ed0ae63771eca2dfc8a21904dee31aa8ac20e55",
+          "size_bytes": 8842,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/datacite_entry.xml",
+          "sha256": "16eb88efe3e95030aa276f2e12b6fb6f18a3dc0c7f134a2cbd09d188e3047e59",
+          "size_bytes": 11382,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/STEP_SPP_001_EBCC_freeboundary.nc",
+          "sha256": "b2391ae94b6a9c696d8bbb27b91999f6c93c8664afc06471cb889024146751a4",
+          "size_bytes": 1273723,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/coilset.mat",
+          "sha256": "7587fc76b5f7e14d7ac966d9cfd2504cbc212bea80aa5931cebad984c4e4066f",
+          "size_bytes": 9164,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/equilibrium.mat",
+          "sha256": "c06780bd75cde1dce793d6b4ec778869c8a6ef0e79ccd976e87522cbcef756e9",
+          "size_bytes": 1740703,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/jetto.eqdsk_out",
+          "sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "size_bytes": 384341,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/equilibrium.h5",
+          "sha256": "d01f2bc12a55605e9374901ceb3fc4320e40aadea361d18a810da73dc27b6ec8",
+          "size_bytes": 1230708,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/master.h5",
+          "sha256": "3186eb2ce22867a15f590e68e15c6d5567bc6f3fdbe8574b534df546b8ee24f5",
+          "size_bytes": 2216,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/pf_active.h5",
+          "sha256": "09b19133780ba5e80939ea3c0354fffc88687a2e34898f6e2c17e246cbcbb4c0",
+          "size_bytes": 111701,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/wall.h5",
+          "sha256": "bc2f9c83b4593f9c1cd63805a359c6c27a0a62c62eb1ca4b7cdc132293e74292",
+          "size_bytes": 94128,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/STEP_SPP_001_EBCC_ftop.nc",
+          "sha256": "1090d924534e0e5f764ca2de8b7463caf64ae13f3a654360ff64dd40fcd4ab8b",
+          "size_bytes": 1262321,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.eqdsk_out",
+          "sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "size_bytes": 384341,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.jsp",
+          "sha256": "50530f385c95c44fdd2d81fd498c3f39e77664a42169bcdab63c2e1ace3c1089",
+          "size_bytes": 176330,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.jst",
+          "sha256": "b6c8c275356359ca53a7cff3956d9704d2ef78ab52c3ff27b880374f07b97a98",
+          "size_bytes": 17781,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp",
+          "sha256": "4603838a68a7995215172aaaf08c2f8e8e19d3f84c408cd2bb1ce8bf8d2f5a36",
+          "size_bytes": 5190,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp1",
+          "sha256": "9138084a1efedda9cbad5fc1201fefe8353321a8d96dd4dc5e0adb2a99e55984",
+          "size_bytes": 21724,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp2",
+          "sha256": "2434926de67d9f2dca5fd0660611a5aa592765eee044c8fe7609b6d8f32f474e",
+          "size_bytes": 10296,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp3",
+          "sha256": "169904a0f80071455c3fb2f941989e028d520d361d38c5e030ce88bc5c0feb14",
+          "size_bytes": 30295,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst",
+          "sha256": "9aeafb108577aba10400dc62dd47f3cb59442501be463a51206894aa46aa0aa1",
+          "size_bytes": 380,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst1",
+          "sha256": "976c61a7a4994291eedfcbe6d9ea631df945f0ca8da3176be80ff0c153a481db",
+          "size_bytes": 1776,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst2",
+          "sha256": "478dc2a941e808884d60a639f03e11f14606e88382b3082cdf5d137d4e0959af",
+          "size_bytes": 1484,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst3",
+          "sha256": "9dbabfb32d04c2896de8d169b6dd11e0ccfaba1241a41b914059aa4d7ea69b56",
+          "size_bytes": 1995,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_profiles.h5",
+          "sha256": "79e632666834e73de460bd5a5503ffba34e68559d4291104dd8986f0b3d407a4",
+          "size_bytes": 453056,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_sources.h5",
+          "sha256": "37ee14586224aabb19e2d109e5645b68788f0bb15fbdc6982147f65fd01d2457",
+          "size_bytes": 177016,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_transport.h5",
+          "sha256": "aa1a6340d57d47407e19472a2036362ce53249a941f0d26111f06e572ca8403b",
+          "size_bytes": 336864,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/equilibrium.h5",
+          "sha256": "e20e4aed43bc62559e1e31753a8fd509c74db17d3739031e1e5b0a4ea7ce5bdf",
+          "size_bytes": 778660,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/master.h5",
+          "sha256": "eb7e139e05aab60d6cae38832a64d295df1e65817df083c8eddb8f0792922b9c",
+          "size_bytes": 2400,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/ntms.h5",
+          "sha256": "dfdde46cd2486793e8550e5993974ce993fdfbe9f3dd53f53f85ce955b7a5389",
+          "size_bytes": 13096,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/summary.h5",
+          "sha256": "cbe38ed6730cec912e15f1759506574ac01a73b83d219bde0ec596e662b34d4d",
+          "size_bytes": 224090,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/STEP_SPP_001_ECHD_ftop.nc",
+          "sha256": "64fe9e0d7f634be8ce4b748c08090ecdca2a4a5212473fb5a2c33cb2b6fd4bad",
+          "size_bytes": 1260824,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.eqdsk_out",
+          "sha256": "4181914e0c20a6941e976ea80f0d7b79ff2732418a16dd3a1e793864cf06f3dd",
+          "size_bytes": 384341,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.jsp",
+          "sha256": "da029f27d74561e34e072412bbccabf58873e92fa499d691607dddbca8e0e643",
+          "size_bytes": 176330,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.jst",
+          "sha256": "63e2e24e32b7fc142457b624c181df98471630b95f2065467f2919595fcd1bb4",
+          "size_bytes": 17781,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp",
+          "sha256": "5050936a43eba7fadaa20a029fe94c66a9e7ac75870a7b39924889f2071c4a9c",
+          "size_bytes": 5190,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp1",
+          "sha256": "23fb2720422d8009c52b1d7df8944702d8b7ab3bfd4e19ca5455d7697c61fbe8",
+          "size_bytes": 21724,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp2",
+          "sha256": "d0039fa3e6df6696b02f11e44a7e8922c4e70249890ba421dec5fa038261daf7",
+          "size_bytes": 10296,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp3",
+          "sha256": "19ca241c0374b4fbe763579814dac90109a5582faf1b3235c71179357318369a",
+          "size_bytes": 30295,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst",
+          "sha256": "fb87006795d495c145b86d5c3f26a355b75983f7880fea0b033852f04ef5d6bf",
+          "size_bytes": 380,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst1",
+          "sha256": "7d210a1fab99b57600a18508a7327dfd08e367de16d3e8d634d3f90efefd3302",
+          "size_bytes": 1776,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst2",
+          "sha256": "44766ef8573a1e625006dedde7811c121f759a7f1b54906afa15177432b4fc67",
+          "size_bytes": 1484,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst3",
+          "sha256": "ed3e2765907b132d376889c0731b9f4216c3bfc4418e838718ad9e213c1c8cdc",
+          "size_bytes": 1995,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_profiles.h5",
+          "sha256": "1a0ead14df43bd34b7da898e48b1093bfba0a045fc331bd4504b63b4e140070a",
+          "size_bytes": 452820,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_sources.h5",
+          "sha256": "93d0c2f4f555934205850b92bea8a2fc9794ff1af946468d4d2a74540a375a1e",
+          "size_bytes": 176192,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_transport.h5",
+          "sha256": "5cc6048fb208721c047fe8b35aaf456c5f980bc9475b46272a1fd4d5a7b5a570",
+          "size_bytes": 336896,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/equilibrium.h5",
+          "sha256": "6ed2671ebb2021b75f2bb0b780f756f5ba6f923732ed7a53deb371b331bc6299",
+          "size_bytes": 780947,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/master.h5",
+          "sha256": "10ba88a0d08801acc7ca7a9057e6f129b547064230f91994d1442562cbd8ee0a",
+          "size_bytes": 2400,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/ntms.h5",
+          "sha256": "7ffc99b818a8c3f3009c305c0eebce01afcc314a5f508d837eafd840118893d3",
+          "size_bytes": 13096,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/summary.h5",
+          "sha256": "d1f26649ad8cb1d4723512a8535f7ec9bc0d81128c4d853de7deae7a463a909f",
+          "size_bytes": 224079,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/fiesta_to_imas.m",
+          "sha256": "f03ba6d77d19a8ec31c948348dbbd8e1ff8eafa48aaa4554a8533a002ed371f0",
+          "size_bytes": 840,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/free_boundary.png",
+          "sha256": "cdaa76ac2b3a857580d684aa516e5b6a50b2b20203cb9bf06d5893f28032ab5d",
+          "size_bytes": 2068807,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/ftop.png",
+          "sha256": "e6dfff91a414a89c0790a4e02d36bf8255072d4baeaddc3c5005d7151bf8e7dd",
+          "size_bytes": 995896,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/imas_to_nc.py",
+          "sha256": "6289e7f60bcd4d03834c83e6f6683df1a7bc58ea20e9ceeefa78aeec28268dba",
+          "size_bytes": 706,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/plot_equilibrium.ipynb",
+          "sha256": "89229bfcba6f22b23b1ba6ef516cf9ef1b5d45a2c124e5577e8074c690473aed",
+          "size_bytes": 182209,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/plot_ftop.ipynb",
+          "sha256": "a0cd4a6e35726277638d81ebf7e127b256c4068ff37feb76c3ecb0a7e54adb66",
+          "size_bytes": 95962,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/wall.ipynb",
+          "sha256": "8817e7beaa6b69c763b3f17aa3c0ea9cc4fa13f13a47cd2d901b733798c15024",
+          "size_bytes": 30345,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/wall.png",
+          "sha256": "92ca22a3ec29bd194ceea4053d854132faebd806ccdb8392281428b3f13a3832",
+          "size_bytes": 379437,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/STEP_SPP_001_wall.nc",
+          "sha256": "2ee7736a829d727dd5c08d1f450b1121dc0297a2162744eb1074a9949c5af460",
+          "size_bytes": 37967,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/_src/SPR45_2D_Wall.csv",
+          "sha256": "fcdd5375dbecfbedc8ab7fb3b18c5d624dee05344793509f1fc0647c76889c1a",
+          "size_bytes": 11288,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/master.h5",
+          "sha256": "ab89802a0b6345e8b1982b356652de0c5157805de05f6a1070b09772fdff8ef9",
+          "size_bytes": 1992,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/wall.h5",
+          "sha256": "541bac28d8113862fc3c420cb5b2c949daf45d126eac4b05c80a46fa4f8637b9",
+          "size_bytes": 45679,
+          "role": "unpacked_archive_member"
+        }
+      ],
+      "extracted_files": 62
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "ukaea_openstep_step_spp_001_simulation_outputs",
+      "source_id": "ukea_open_step",
+      "domain_id": "01",
+      "name": "UKAEA OpenSTEP — STEP SPP-001 simulation outputs",
+      "url": "https://codeload.github.com/ukaea/OpenSTEP/zip/refs/heads/main",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:48:26.181711",
+      "file_size": 9772111,
+      "sha256": "9e15fe6b193757808b15ca7693f20409958f8aee0e45e2fb970b6891487ffd8e",
+      "license": "BSD-3-Clause",
+      "files": [
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_0_main.zip__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "main.zip",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/main.zip",
+          "size_bytes": 9772111,
+          "recorded_sha256": "9e15fe6b193757808b15ca7693f20409958f8aee0e45e2fb970b6891487ffd8e",
+          "actual_sha256": "9e15fe6b193757808b15ca7693f20409958f8aee0e45e2fb970b6891487ffd8e",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_1_CITATION.cff__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "CITATION.cff",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/CITATION.cff",
+          "size_bytes": 2727,
+          "recorded_sha256": "d543dab5ea2e6c6f9a076e495f8b3eae1cbfaf77ff6af8f65995bcbb7eadd788",
+          "actual_sha256": "d543dab5ea2e6c6f9a076e495f8b3eae1cbfaf77ff6af8f65995bcbb7eadd788",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_2_LICENSE.txt__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "LICENSE.txt",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/LICENSE.txt",
+          "size_bytes": 18657,
+          "recorded_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "actual_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_3_README.md__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "README.md",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/README.md",
+          "size_bytes": 8842,
+          "recorded_sha256": "d9e2cdefc66de4b6b47e23f21ed0ae63771eca2dfc8a21904dee31aa8ac20e55",
+          "actual_sha256": "d9e2cdefc66de4b6b47e23f21ed0ae63771eca2dfc8a21904dee31aa8ac20e55",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_4_datacite_entry.xml__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "datacite_entry.xml",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/datacite_entry.xml",
+          "size_bytes": 11382,
+          "recorded_sha256": "16eb88efe3e95030aa276f2e12b6fb6f18a3dc0c7f134a2cbd09d188e3047e59",
+          "actual_sha256": "16eb88efe3e95030aa276f2e12b6fb6f18a3dc0c7f134a2cbd09d188e3047e59",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_5_STEP_SPP_001_EBCC_freeboundary.nc__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "STEP_SPP_001_EBCC_freeboundary.nc",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/STEP_SPP_001_EBCC_freeboundary.nc",
+          "size_bytes": 1273723,
+          "recorded_sha256": "b2391ae94b6a9c696d8bbb27b91999f6c93c8664afc06471cb889024146751a4",
+          "actual_sha256": "b2391ae94b6a9c696d8bbb27b91999f6c93c8664afc06471cb889024146751a4",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_6_coilset.mat__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "coilset.mat",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/coilset.mat",
+          "size_bytes": 9164,
+          "recorded_sha256": "7587fc76b5f7e14d7ac966d9cfd2504cbc212bea80aa5931cebad984c4e4066f",
+          "actual_sha256": "7587fc76b5f7e14d7ac966d9cfd2504cbc212bea80aa5931cebad984c4e4066f",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_7_equilibrium.mat__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "equilibrium.mat",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/equilibrium.mat",
+          "size_bytes": 1740703,
+          "recorded_sha256": "c06780bd75cde1dce793d6b4ec778869c8a6ef0e79ccd976e87522cbcef756e9",
+          "actual_sha256": "c06780bd75cde1dce793d6b4ec778869c8a6ef0e79ccd976e87522cbcef756e9",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_8_jetto.eqdsk_out__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.eqdsk_out",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/jetto.eqdsk_out",
+          "size_bytes": 384341,
+          "recorded_sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "actual_sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_9_equilibrium.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "equilibrium.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/equilibrium.h5",
+          "size_bytes": 1230708,
+          "recorded_sha256": "d01f2bc12a55605e9374901ceb3fc4320e40aadea361d18a810da73dc27b6ec8",
+          "actual_sha256": "d01f2bc12a55605e9374901ceb3fc4320e40aadea361d18a810da73dc27b6ec8",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_10_master.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "master.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/master.h5",
+          "size_bytes": 2216,
+          "recorded_sha256": "3186eb2ce22867a15f590e68e15c6d5567bc6f3fdbe8574b534df546b8ee24f5",
+          "actual_sha256": "3186eb2ce22867a15f590e68e15c6d5567bc6f3fdbe8574b534df546b8ee24f5",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_11_pf_active.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "pf_active.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/pf_active.h5",
+          "size_bytes": 111701,
+          "recorded_sha256": "09b19133780ba5e80939ea3c0354fffc88687a2e34898f6e2c17e246cbcbb4c0",
+          "actual_sha256": "09b19133780ba5e80939ea3c0354fffc88687a2e34898f6e2c17e246cbcbb4c0",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_12_wall.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "wall.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/wall.h5",
+          "size_bytes": 94128,
+          "recorded_sha256": "bc2f9c83b4593f9c1cd63805a359c6c27a0a62c62eb1ca4b7cdc132293e74292",
+          "actual_sha256": "bc2f9c83b4593f9c1cd63805a359c6c27a0a62c62eb1ca4b7cdc132293e74292",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_13_STEP_SPP_001_EBCC_ftop.nc__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "STEP_SPP_001_EBCC_ftop.nc",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/STEP_SPP_001_EBCC_ftop.nc",
+          "size_bytes": 1262321,
+          "recorded_sha256": "1090d924534e0e5f764ca2de8b7463caf64ae13f3a654360ff64dd40fcd4ab8b",
+          "actual_sha256": "1090d924534e0e5f764ca2de8b7463caf64ae13f3a654360ff64dd40fcd4ab8b",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_14_jetto.eqdsk_out__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.eqdsk_out",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.eqdsk_out",
+          "size_bytes": 384341,
+          "recorded_sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "actual_sha256": "36bc3166586cb13fa925edf20aaf9c42e2f816d5d0124d393df09cfe9cb14509",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_15_jetto.jsp__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.jsp",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.jsp",
+          "size_bytes": 176330,
+          "recorded_sha256": "50530f385c95c44fdd2d81fd498c3f39e77664a42169bcdab63c2e1ace3c1089",
+          "actual_sha256": "50530f385c95c44fdd2d81fd498c3f39e77664a42169bcdab63c2e1ace3c1089",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_16_jetto.jst__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.jst",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.jst",
+          "size_bytes": 17781,
+          "recorded_sha256": "b6c8c275356359ca53a7cff3956d9704d2ef78ab52c3ff27b880374f07b97a98",
+          "actual_sha256": "b6c8c275356359ca53a7cff3956d9704d2ef78ab52c3ff27b880374f07b97a98",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_17_jetto.ssp__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp",
+          "size_bytes": 5190,
+          "recorded_sha256": "4603838a68a7995215172aaaf08c2f8e8e19d3f84c408cd2bb1ce8bf8d2f5a36",
+          "actual_sha256": "4603838a68a7995215172aaaf08c2f8e8e19d3f84c408cd2bb1ce8bf8d2f5a36",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_18_jetto.ssp1__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp1",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp1",
+          "size_bytes": 21724,
+          "recorded_sha256": "9138084a1efedda9cbad5fc1201fefe8353321a8d96dd4dc5e0adb2a99e55984",
+          "actual_sha256": "9138084a1efedda9cbad5fc1201fefe8353321a8d96dd4dc5e0adb2a99e55984",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_19_jetto.ssp2__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp2",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp2",
+          "size_bytes": 10296,
+          "recorded_sha256": "2434926de67d9f2dca5fd0660611a5aa592765eee044c8fe7609b6d8f32f474e",
+          "actual_sha256": "2434926de67d9f2dca5fd0660611a5aa592765eee044c8fe7609b6d8f32f474e",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_20_jetto.ssp3__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp3",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.ssp3",
+          "size_bytes": 30295,
+          "recorded_sha256": "169904a0f80071455c3fb2f941989e028d520d361d38c5e030ce88bc5c0feb14",
+          "actual_sha256": "169904a0f80071455c3fb2f941989e028d520d361d38c5e030ce88bc5c0feb14",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_21_jetto.sst__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst",
+          "size_bytes": 380,
+          "recorded_sha256": "9aeafb108577aba10400dc62dd47f3cb59442501be463a51206894aa46aa0aa1",
+          "actual_sha256": "9aeafb108577aba10400dc62dd47f3cb59442501be463a51206894aa46aa0aa1",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_22_jetto.sst1__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst1",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst1",
+          "size_bytes": 1776,
+          "recorded_sha256": "976c61a7a4994291eedfcbe6d9ea631df945f0ca8da3176be80ff0c153a481db",
+          "actual_sha256": "976c61a7a4994291eedfcbe6d9ea631df945f0ca8da3176be80ff0c153a481db",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_23_jetto.sst2__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst2",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst2",
+          "size_bytes": 1484,
+          "recorded_sha256": "478dc2a941e808884d60a639f03e11f14606e88382b3082cdf5d137d4e0959af",
+          "actual_sha256": "478dc2a941e808884d60a639f03e11f14606e88382b3082cdf5d137d4e0959af",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_24_jetto.sst3__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst3",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/_src/jetto.sst3",
+          "size_bytes": 1995,
+          "recorded_sha256": "9dbabfb32d04c2896de8d169b6dd11e0ccfaba1241a41b914059aa4d7ea69b56",
+          "actual_sha256": "9dbabfb32d04c2896de8d169b6dd11e0ccfaba1241a41b914059aa4d7ea69b56",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_25_core_profiles.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_profiles.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_profiles.h5",
+          "size_bytes": 453056,
+          "recorded_sha256": "79e632666834e73de460bd5a5503ffba34e68559d4291104dd8986f0b3d407a4",
+          "actual_sha256": "79e632666834e73de460bd5a5503ffba34e68559d4291104dd8986f0b3d407a4",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_26_core_sources.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_sources.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_sources.h5",
+          "size_bytes": 177016,
+          "recorded_sha256": "37ee14586224aabb19e2d109e5645b68788f0bb15fbdc6982147f65fd01d2457",
+          "actual_sha256": "37ee14586224aabb19e2d109e5645b68788f0bb15fbdc6982147f65fd01d2457",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_27_core_transport.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_transport.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_transport.h5",
+          "size_bytes": 336864,
+          "recorded_sha256": "aa1a6340d57d47407e19472a2036362ce53249a941f0d26111f06e572ca8403b",
+          "actual_sha256": "aa1a6340d57d47407e19472a2036362ce53249a941f0d26111f06e572ca8403b",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_28_equilibrium.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "equilibrium.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/equilibrium.h5",
+          "size_bytes": 778660,
+          "recorded_sha256": "e20e4aed43bc62559e1e31753a8fd509c74db17d3739031e1e5b0a4ea7ce5bdf",
+          "actual_sha256": "e20e4aed43bc62559e1e31753a8fd509c74db17d3739031e1e5b0a4ea7ce5bdf",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_29_master.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "master.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/master.h5",
+          "size_bytes": 2400,
+          "recorded_sha256": "eb7e139e05aab60d6cae38832a64d295df1e65817df083c8eddb8f0792922b9c",
+          "actual_sha256": "eb7e139e05aab60d6cae38832a64d295df1e65817df083c8eddb8f0792922b9c",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_30_ntms.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "ntms.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/ntms.h5",
+          "size_bytes": 13096,
+          "recorded_sha256": "dfdde46cd2486793e8550e5993974ce993fdfbe9f3dd53f53f85ce955b7a5389",
+          "actual_sha256": "dfdde46cd2486793e8550e5993974ce993fdfbe9f3dd53f53f85ce955b7a5389",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_31_summary.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "summary.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/summary.h5",
+          "size_bytes": 224090,
+          "recorded_sha256": "cbe38ed6730cec912e15f1759506574ac01a73b83d219bde0ec596e662b34d4d",
+          "actual_sha256": "cbe38ed6730cec912e15f1759506574ac01a73b83d219bde0ec596e662b34d4d",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_32_STEP_SPP_001_ECHD_ftop.nc__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "STEP_SPP_001_ECHD_ftop.nc",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/STEP_SPP_001_ECHD_ftop.nc",
+          "size_bytes": 1260824,
+          "recorded_sha256": "64fe9e0d7f634be8ce4b748c08090ecdca2a4a5212473fb5a2c33cb2b6fd4bad",
+          "actual_sha256": "64fe9e0d7f634be8ce4b748c08090ecdca2a4a5212473fb5a2c33cb2b6fd4bad",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_33_jetto.eqdsk_out__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.eqdsk_out",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.eqdsk_out",
+          "size_bytes": 384341,
+          "recorded_sha256": "4181914e0c20a6941e976ea80f0d7b79ff2732418a16dd3a1e793864cf06f3dd",
+          "actual_sha256": "4181914e0c20a6941e976ea80f0d7b79ff2732418a16dd3a1e793864cf06f3dd",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_34_jetto.jsp__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.jsp",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.jsp",
+          "size_bytes": 176330,
+          "recorded_sha256": "da029f27d74561e34e072412bbccabf58873e92fa499d691607dddbca8e0e643",
+          "actual_sha256": "da029f27d74561e34e072412bbccabf58873e92fa499d691607dddbca8e0e643",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_35_jetto.jst__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.jst",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.jst",
+          "size_bytes": 17781,
+          "recorded_sha256": "63e2e24e32b7fc142457b624c181df98471630b95f2065467f2919595fcd1bb4",
+          "actual_sha256": "63e2e24e32b7fc142457b624c181df98471630b95f2065467f2919595fcd1bb4",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_36_jetto.ssp__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp",
+          "size_bytes": 5190,
+          "recorded_sha256": "5050936a43eba7fadaa20a029fe94c66a9e7ac75870a7b39924889f2071c4a9c",
+          "actual_sha256": "5050936a43eba7fadaa20a029fe94c66a9e7ac75870a7b39924889f2071c4a9c",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_37_jetto.ssp1__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp1",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp1",
+          "size_bytes": 21724,
+          "recorded_sha256": "23fb2720422d8009c52b1d7df8944702d8b7ab3bfd4e19ca5455d7697c61fbe8",
+          "actual_sha256": "23fb2720422d8009c52b1d7df8944702d8b7ab3bfd4e19ca5455d7697c61fbe8",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_38_jetto.ssp2__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp2",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp2",
+          "size_bytes": 10296,
+          "recorded_sha256": "d0039fa3e6df6696b02f11e44a7e8922c4e70249890ba421dec5fa038261daf7",
+          "actual_sha256": "d0039fa3e6df6696b02f11e44a7e8922c4e70249890ba421dec5fa038261daf7",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_39_jetto.ssp3__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.ssp3",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.ssp3",
+          "size_bytes": 30295,
+          "recorded_sha256": "19ca241c0374b4fbe763579814dac90109a5582faf1b3235c71179357318369a",
+          "actual_sha256": "19ca241c0374b4fbe763579814dac90109a5582faf1b3235c71179357318369a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_40_jetto.sst__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst",
+          "size_bytes": 380,
+          "recorded_sha256": "fb87006795d495c145b86d5c3f26a355b75983f7880fea0b033852f04ef5d6bf",
+          "actual_sha256": "fb87006795d495c145b86d5c3f26a355b75983f7880fea0b033852f04ef5d6bf",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_41_jetto.sst1__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst1",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst1",
+          "size_bytes": 1776,
+          "recorded_sha256": "7d210a1fab99b57600a18508a7327dfd08e367de16d3e8d634d3f90efefd3302",
+          "actual_sha256": "7d210a1fab99b57600a18508a7327dfd08e367de16d3e8d634d3f90efefd3302",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_42_jetto.sst2__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst2",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst2",
+          "size_bytes": 1484,
+          "recorded_sha256": "44766ef8573a1e625006dedde7811c121f759a7f1b54906afa15177432b4fc67",
+          "actual_sha256": "44766ef8573a1e625006dedde7811c121f759a7f1b54906afa15177432b4fc67",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_43_jetto.sst3__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "jetto.sst3",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/_src/jetto.sst3",
+          "size_bytes": 1995,
+          "recorded_sha256": "ed3e2765907b132d376889c0731b9f4216c3bfc4418e838718ad9e213c1c8cdc",
+          "actual_sha256": "ed3e2765907b132d376889c0731b9f4216c3bfc4418e838718ad9e213c1c8cdc",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_44_core_profiles.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_profiles.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_profiles.h5",
+          "size_bytes": 452820,
+          "recorded_sha256": "1a0ead14df43bd34b7da898e48b1093bfba0a045fc331bd4504b63b4e140070a",
+          "actual_sha256": "1a0ead14df43bd34b7da898e48b1093bfba0a045fc331bd4504b63b4e140070a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_45_core_sources.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_sources.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_sources.h5",
+          "size_bytes": 176192,
+          "recorded_sha256": "93d0c2f4f555934205850b92bea8a2fc9794ff1af946468d4d2a74540a375a1e",
+          "actual_sha256": "93d0c2f4f555934205850b92bea8a2fc9794ff1af946468d4d2a74540a375a1e",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_46_core_transport.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "core_transport.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_transport.h5",
+          "size_bytes": 336896,
+          "recorded_sha256": "5cc6048fb208721c047fe8b35aaf456c5f980bc9475b46272a1fd4d5a7b5a570",
+          "actual_sha256": "5cc6048fb208721c047fe8b35aaf456c5f980bc9475b46272a1fd4d5a7b5a570",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_47_equilibrium.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "equilibrium.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/equilibrium.h5",
+          "size_bytes": 780947,
+          "recorded_sha256": "6ed2671ebb2021b75f2bb0b780f756f5ba6f923732ed7a53deb371b331bc6299",
+          "actual_sha256": "6ed2671ebb2021b75f2bb0b780f756f5ba6f923732ed7a53deb371b331bc6299",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_48_master.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "master.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/master.h5",
+          "size_bytes": 2400,
+          "recorded_sha256": "10ba88a0d08801acc7ca7a9057e6f129b547064230f91994d1442562cbd8ee0a",
+          "actual_sha256": "10ba88a0d08801acc7ca7a9057e6f129b547064230f91994d1442562cbd8ee0a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_49_ntms.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "ntms.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/ntms.h5",
+          "size_bytes": 13096,
+          "recorded_sha256": "7ffc99b818a8c3f3009c305c0eebce01afcc314a5f508d837eafd840118893d3",
+          "actual_sha256": "7ffc99b818a8c3f3009c305c0eebce01afcc314a5f508d837eafd840118893d3",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_50_summary.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "summary.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/summary.h5",
+          "size_bytes": 224079,
+          "recorded_sha256": "d1f26649ad8cb1d4723512a8535f7ec9bc0d81128c4d853de7deae7a463a909f",
+          "actual_sha256": "d1f26649ad8cb1d4723512a8535f7ec9bc0d81128c4d853de7deae7a463a909f",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_51_fiesta_to_imas.m__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "fiesta_to_imas.m",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/fiesta_to_imas.m",
+          "size_bytes": 840,
+          "recorded_sha256": "f03ba6d77d19a8ec31c948348dbbd8e1ff8eafa48aaa4554a8533a002ed371f0",
+          "actual_sha256": "f03ba6d77d19a8ec31c948348dbbd8e1ff8eafa48aaa4554a8533a002ed371f0",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_52_free_boundary.png__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "free_boundary.png",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/free_boundary.png",
+          "size_bytes": 2068807,
+          "recorded_sha256": "cdaa76ac2b3a857580d684aa516e5b6a50b2b20203cb9bf06d5893f28032ab5d",
+          "actual_sha256": "cdaa76ac2b3a857580d684aa516e5b6a50b2b20203cb9bf06d5893f28032ab5d",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_53_ftop.png__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "ftop.png",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/ftop.png",
+          "size_bytes": 995896,
+          "recorded_sha256": "e6dfff91a414a89c0790a4e02d36bf8255072d4baeaddc3c5005d7151bf8e7dd",
+          "actual_sha256": "e6dfff91a414a89c0790a4e02d36bf8255072d4baeaddc3c5005d7151bf8e7dd",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_54_imas_to_nc.py__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "imas_to_nc.py",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/imas_to_nc.py",
+          "size_bytes": 706,
+          "recorded_sha256": "6289e7f60bcd4d03834c83e6f6683df1a7bc58ea20e9ceeefa78aeec28268dba",
+          "actual_sha256": "6289e7f60bcd4d03834c83e6f6683df1a7bc58ea20e9ceeefa78aeec28268dba",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_55_plot_equilibrium.ipynb__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "plot_equilibrium.ipynb",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/plot_equilibrium.ipynb",
+          "size_bytes": 182209,
+          "recorded_sha256": "89229bfcba6f22b23b1ba6ef516cf9ef1b5d45a2c124e5577e8074c690473aed",
+          "actual_sha256": "89229bfcba6f22b23b1ba6ef516cf9ef1b5d45a2c124e5577e8074c690473aed",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_56_plot_ftop.ipynb__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "plot_ftop.ipynb",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/plot_ftop.ipynb",
+          "size_bytes": 95962,
+          "recorded_sha256": "a0cd4a6e35726277638d81ebf7e127b256c4068ff37feb76c3ecb0a7e54adb66",
+          "actual_sha256": "a0cd4a6e35726277638d81ebf7e127b256c4068ff37feb76c3ecb0a7e54adb66",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_57_wall.ipynb__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "wall.ipynb",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/wall.ipynb",
+          "size_bytes": 30345,
+          "recorded_sha256": "8817e7beaa6b69c763b3f17aa3c0ea9cc4fa13f13a47cd2d901b733798c15024",
+          "actual_sha256": "8817e7beaa6b69c763b3f17aa3c0ea9cc4fa13f13a47cd2d901b733798c15024",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_58_wall.png__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "wall.png",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/scripts/wall.png",
+          "size_bytes": 379437,
+          "recorded_sha256": "92ca22a3ec29bd194ceea4053d854132faebd806ccdb8392281428b3f13a3832",
+          "actual_sha256": "92ca22a3ec29bd194ceea4053d854132faebd806ccdb8392281428b3f13a3832",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_59_STEP_SPP_001_wall.nc__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "STEP_SPP_001_wall.nc",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/STEP_SPP_001_wall.nc",
+          "size_bytes": 37967,
+          "recorded_sha256": "2ee7736a829d727dd5c08d1f450b1121dc0297a2162744eb1074a9949c5af460",
+          "actual_sha256": "2ee7736a829d727dd5c08d1f450b1121dc0297a2162744eb1074a9949c5af460",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_60_SPR45_2D_Wall.csv__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "SPR45_2D_Wall.csv",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/_src/SPR45_2D_Wall.csv",
+          "size_bytes": 11288,
+          "recorded_sha256": "fcdd5375dbecfbedc8ab7fb3b18c5d624dee05344793509f1fc0647c76889c1a",
+          "actual_sha256": "fcdd5375dbecfbedc8ab7fb3b18c5d624dee05344793509f1fc0647c76889c1a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_61_master.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "master.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/master.h5",
+          "size_bytes": 1992,
+          "recorded_sha256": "ab89802a0b6345e8b1982b356652de0c5157805de05f6a1070b09772fdff8ef9",
+          "actual_sha256": "ab89802a0b6345e8b1982b356652de0c5157805de05f6a1070b09772fdff8ef9",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "ukaea_openstep_step_spp_001_simulation_outputs_62_wall.h5__ukaea_openstep_step_spp_001_simulation_outputs__ukea_open_step",
+          "original_name": "wall.h5",
+          "stored_path": "01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/wall.h5",
+          "size_bytes": 45679,
+          "recorded_sha256": "541bac28d8113862fc3c420cb5b2c949daf45d126eac4b05c80a46fa4f8637b9",
+          "actual_sha256": "541bac28d8113862fc3c420cb5b2c949daf45d126eac4b05c80a46fa4f8637b9",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [
+    {
+      "parameter_id": "01:lower_dome",
+      "domain_id": "01",
+      "name": "lower_dome",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.936218"
+    },
+    {
+      "parameter_id": "01:main_wall",
+      "domain_id": "01",
+      "name": "main_wall",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.886955"
+    },
+    {
+      "parameter_id": "01:unnamed_1",
+      "domain_id": "01",
+      "name": "unnamed_1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.899284"
+    },
+    {
+      "parameter_id": "01:unnamed_3",
+      "domain_id": "01",
+      "name": "unnamed_3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.923764"
+    },
+    {
+      "parameter_id": "01:unnamed_5",
+      "domain_id": "01",
+      "name": "unnamed_5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.949113"
+    },
+    {
+      "parameter_id": "01:upper_dome",
+      "domain_id": "01",
+      "name": "upper_dome",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.911687"
+    }
+  ],
+  "scientific_metadata": [
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/STEP_SPP_001_EBCC_freeboundary.nc.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "nc",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/coilset.mat.json",
+      "status": "no_parameters",
+      "error": "Install scipy to read this format",
+      "scientific_metadata": {
+        "format": "mat",
+        "status": "unsupported",
+        "reason": "Install scipy to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/equilibrium.mat.json",
+      "status": "no_parameters",
+      "error": "Install scipy to read this format",
+      "scientific_metadata": {
+        "format": "mat",
+        "status": "unsupported",
+        "reason": "Install scipy to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/equilibrium.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/master.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/pf_active.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/imasdb/wall.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/STEP_SPP_001_EBCC_ftop.nc.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "nc",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_profiles.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_sources.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/core_transport.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/equilibrium.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/master.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/ntms.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/ftop/imasdb/summary.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/STEP_SPP_001_ECHD_ftop.nc.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "nc",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_profiles.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_sources.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/core_transport.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/equilibrium.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/master.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/ntms.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/summary.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/STEP_SPP_001_wall.nc.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "nc",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/_src/SPR45_2D_Wall.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/master.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    },
+    {
+      "file": "reports/extractions/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/wall/imasdb/wall.h5.json",
+      "status": "no_parameters",
+      "error": "Install h5py to read this format",
+      "scientific_metadata": {
+        "format": "h5",
+        "status": "unsupported",
+        "reason": "Install h5py to read this format"
+      }
+    }
+  ],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 6,
+    "with_missing_values": 0,
+    "units": [
+      "unknown"
+    ],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "plasma_stability",
+      "status": "not_evaluable",
+      "missing": [
+        "plasma_temperature",
+        "density",
+        "pressure",
+        "confinement",
+        "instabilities",
+        "energy",
+        "transport",
+        "magnetic_field",
+        "geometry",
+        "discharge_duration",
+        "experimental_conditions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "energy_gain",
+      "status": "not_evaluable",
+      "missing": [
+        "plasma_temperature",
+        "density",
+        "pressure",
+        "confinement",
+        "instabilities",
+        "energy",
+        "transport",
+        "magnetic_field",
+        "geometry",
+        "discharge_duration",
+        "experimental_conditions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "confinement_time",
+      "status": "not_evaluable",
+      "missing": [
+        "plasma_temperature",
+        "density",
+        "pressure",
+        "confinement",
+        "instabilities",
+        "energy",
+        "transport",
+        "magnetic_field",
+        "geometry",
+        "discharge_duration",
+        "experimental_conditions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Prédictions sur des impulsions non utilisées pour la découverte, puis comparaison entre plusieurs machines.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 1,
+    "datasets_discovered": 1,
+    "datasets_downloaded": 1,
+    "files_indexed": 63,
+    "files_with_matching_recorded_hash": 63,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

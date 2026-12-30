@@ -272,6 +272,8 @@ sources:
   response_config:
     results_path: data
     id_field: uci_id
+    params:
+      id: 9
 - source_id: nasa_ntrs
   domain_id: '05'
   name: NASA NTRS
@@ -552,6 +554,9 @@ sources:
   response_config:
     results_path: results
     id_field: primaryAccession
+    params:
+      query: organism_id:9606
+      size: 10
 - source_id: embl_ebi
   domain_id: '10'
   name: EMBL-EBI
@@ -1019,6 +1024,9 @@ sources:
   response_config:
     results_path: '1'
     id_field: id
+    params:
+      format: json
+      per_page: 2
 - source_id: faostat
   domain_id: '17'
   name: FAOSTAT
@@ -1171,6 +1179,9 @@ sources:
   retrieval_method: direct_download
   data_role: both
   notes: Données ouvertes sur les systèmes électriques
+  response_config:
+    download_url: https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv
+    expected_format: csv
 - source_id: eea_datahub
   domain_id: '21'
   name: EEA Datahub
@@ -1262,6 +1273,11 @@ sources:
   response_config:
     results_path: value.timeSeries
     id_field: name
+    params:
+      format: json
+      sites: "01646500"
+      parameterCd: "00060"
+      period: P1D
 - source_id: nist_nvd
   domain_id: '25'
   name: NIST NVD
@@ -1309,6 +1325,7 @@ sources:
   notes: 'Activée Lot C: API CVE Record MITRE validée en réel (HTTP 200)'
   response_config:
     id_field: cveMetadata.cveId
+    search_url: https://cveawg.mitre.org/api/cve/CVE-2024-0001
 - source_id: mitre_attack
   domain_id: '25'
   name: MITRE ATT&CK
@@ -1354,6 +1371,9 @@ sources:
   retrieval_method: direct_download
   data_role: both
   notes: Catalogue des vulnérabilités exploitées connues
+  response_config:
+    download_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    expected_format: json
 - source_id: fred
   domain_id: '26'
   name: FRED (Federal Reserve Economic Data)
@@ -1758,6 +1778,7 @@ sources:
   response_config:
     results_path: PropertyTable.Properties
     id_field: CID
+    search_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/water/property/MolecularFormula,MolecularWeight/JSON
   notes: 'PubChem PUG REST — propriétés moléculaires de référence officiels (formule,
     masse, SMILES, XLogP...). Requête: /name/{nom}/property/{props}/JSON'
 - source_id: nist_data

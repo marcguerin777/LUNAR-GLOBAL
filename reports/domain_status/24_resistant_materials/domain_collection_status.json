@@ -1,0 +1,207 @@
+{
+  "domain_id": "24",
+  "slug": "resistant_materials",
+  "generated_at": "2026-12-30T19:51:56.598137+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "24",
+    "slug": "resistant_materials",
+    "name": "Nouveaux matériaux résistants",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur les matériaux, dureté, élasticité, corrosion",
+    "sources": [
+      "nist_materials",
+      "materials_project",
+      "nomad",
+      "cod",
+      "nist_srd"
+    ],
+    "parameters": [
+      "hardness",
+      "elasticity",
+      "conductivity",
+      "mechanical_strength",
+      "fatigue",
+      "corrosion",
+      "structure",
+      "defects",
+      "thermal_stability",
+      "mass",
+      "element_availability"
+    ],
+    "criteria": [
+      "mechanical_strength",
+      "corrosion_resistance",
+      "weight_ratio"
+    ],
+    "research_goals": [
+      "Résistance mécanique",
+      "Résistance à la fatigue",
+      "Résistance thermique",
+      "Résistance chimique",
+      "Masse",
+      "Durabilité",
+      "Disponibilité des matières premières",
+      "Synthétisabilité"
+    ],
+    "validation_method": "Comparer les propriétés prédites aux mesures expérimentales et vérifier la faisabilité de synthèse.",
+    "distinctions_required": [
+      "proprietes_predites",
+      "mesures_experimentales"
+    ]
+  },
+  "research_goals": [
+    "Résistance mécanique",
+    "Résistance à la fatigue",
+    "Résistance thermique",
+    "Résistance chimique",
+    "Masse",
+    "Durabilité",
+    "Disponibilité des matières premières",
+    "Synthétisabilité"
+  ],
+  "expected_parameters": [
+    "hardness",
+    "elasticity",
+    "conductivity",
+    "mechanical_strength",
+    "fatigue",
+    "corrosion",
+    "structure",
+    "defects",
+    "thermal_stability",
+    "mass",
+    "element_availability"
+  ],
+  "expected_criteria": [
+    "mechanical_strength",
+    "corrosion_resistance",
+    "weight_ratio"
+  ],
+  "validation_method": "Comparer les propriétés prédites aux mesures expérimentales et vérifier la faisabilité de synthèse.",
+  "distinctions_required": [
+    "proprietes_predites",
+    "mesures_experimentales"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "oqmd_materials",
+      "name": "OQMD — Open Quantum Material Database",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nist_materials",
+      "name": "NIST Materials Data Repository",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nist_srd",
+      "name": "NIST Standard Reference Materials",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "mechanical_strength",
+      "status": "not_evaluable",
+      "missing": [
+        "hardness",
+        "elasticity",
+        "conductivity",
+        "mechanical_strength",
+        "fatigue",
+        "corrosion",
+        "structure",
+        "defects",
+        "thermal_stability",
+        "mass",
+        "element_availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "corrosion_resistance",
+      "status": "not_evaluable",
+      "missing": [
+        "hardness",
+        "elasticity",
+        "conductivity",
+        "mechanical_strength",
+        "fatigue",
+        "corrosion",
+        "structure",
+        "defects",
+        "thermal_stability",
+        "mass",
+        "element_availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "weight_ratio",
+      "status": "not_evaluable",
+      "missing": [
+        "hardness",
+        "elasticity",
+        "conductivity",
+        "mechanical_strength",
+        "fatigue",
+        "corrosion",
+        "structure",
+        "defects",
+        "thermal_stability",
+        "mass",
+        "element_availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer les propriétés prédites aux mesures expérimentales et vérifier la faisabilité de synthèse.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

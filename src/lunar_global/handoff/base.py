@@ -9,6 +9,8 @@ from typing import Any
 
 import structlog
 
+from ..hashing import calculate_sha256
+
 logger = structlog.get_logger()
 
 
@@ -81,16 +83,24 @@ class BaseHandoffAdapter(ABC):
             Reçu de transmission
         """
         package_path = Path(package_dir)
-        
+        manifest_path = package_path / "MANIFEST.json"
+        files = [path for path in package_path.rglob("*") if path.is_file()] if package_path.exists() else []
         receipt = {
             "receipt_id": f"RECEIPT-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}",
             "timestamp": datetime.utcnow().isoformat(),
+            "package_id": package_path.name,
             "package_path": str(package_path),
             "package_name": package_path.name,
+            "manifest_sha256": calculate_sha256(manifest_path) if manifest_path.is_file() else None,
+            "files_received": len(files) if success else 0,
+            "bytes_received": sum(path.stat().st_size for path in files) if success else 0,
             "success": success,
             "message": message,
             "adapter": self.__class__.__name__,
-            "lunar_receipt_received": False,  # Mis à jour uniquement sur confirmation réelle
+            "import_status": "transferred_awaiting_os_confirmation" if success else "failed",
+            "import_confirmed": False,
+            "run_id_os": None,
+            "lunar_receipt_received": False,
         }
         
         return receipt
