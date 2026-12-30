@@ -1,6 +1,6 @@
 # Rapport pilote — Domaine 13 Virologie (source genbank)
 
-Date: 2026-12-30T17:10:46.534744Z
+Date: 2026-12-30T17:22:09.923629Z
 Source: https://eutils.ncbi.nlm.nih.gov
 Enregistrements collectés (réels): 5
 SHA-256: 9c953643e9654677826ddc537153812012ca8ec43265ac50dd8646c59c0b408b
@@ -10,8 +10,8 @@ Licence: Public Domain
 - [x] Collecte réelle (5 IDs découverts)
 - [x] Données réelles récupérées: 5
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
-- [x] Paramètres extraits: {"records": 5, "with_ids": 0}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Paramètres extraits: {"records": 5, "with_ids": 5}
+- [x] Validation des données: passed (validator: _NcbiUidValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: Public Domain
 ## Verdict
 Domaine 13 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot13_97ezciwr
+Tmp: /tmp/lunar_pilot13_pqm8691o

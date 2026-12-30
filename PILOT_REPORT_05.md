@@ -1,6 +1,6 @@
 # Rapport pilote — Domaine 05 Moteurs-fusées et propulsion aérospatiale (source nasa_ntrs)
 
-Date: 2026-12-30T17:14:08.349248Z
+Date: 2026-12-30T17:21:47.052423Z
 Source: https://ntrs.nasa.gov/api/citations/search
 Enregistrements collectés (réels): 10
 SHA-256: 035e2f39ce4778b2b2cc4d249d88a05873b3825b65694e0813d16ed037f39ee4
@@ -11,7 +11,7 @@ Licence: NASA Open Data
 - [x] Données réelles récupérées: 10
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {"records": 10, "with_ids": 10}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Validation des données: passed (validator: NasaNtrsValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: NASA Open Data
 ## Verdict
 Domaine 05 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot05_58nxzy3m
+Tmp: /tmp/lunar_pilot05_5iy89x56

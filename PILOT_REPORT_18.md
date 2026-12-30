@@ -1,6 +1,6 @@
 # Rapport pilote — Domaine 18 Production alimentaire et rendement agricole (source world_bank)
 
-Date: 2026-12-30T17:14:38.154812Z
+Date: 2026-12-30T17:23:05.766130Z
 Source: https://api.worldbank.org/v2/country
 Enregistrements collectés (réels): 10
 SHA-256: 597b4f5e926232cfaf2cbed9fa33f0b705512e62ccdcdc223ae4dba535d7b740
@@ -11,7 +11,7 @@ Licence: CC-BY-4.0
 - [x] Données réelles récupérées: 10
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {"records": 10, "with_ids": 10}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Validation des données: passed (validator: WorldBankCountryValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: CC-BY-4.0
 ## Verdict
 Domaine 18 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot18_4ixdow9c
+Tmp: /tmp/lunar_pilot18_6s1ae3_r

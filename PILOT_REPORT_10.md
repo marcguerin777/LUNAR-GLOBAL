@@ -1,6 +1,6 @@
 # Rapport pilote — Domaine 10 Biologie moléculaire et protéines (source rcsb_pdb)
 
-Date: 2026-12-30T17:10:24.293832Z
+Date: 2026-12-30T17:22:02.033284Z
 Source: https://data.rcsb.org
 Enregistrements collectés (réels): 10
 SHA-256: 0eeeb1b268799f716c0dd12ade37e6cd6d0042499a85cbc1acd4b9f1d645d8d9
@@ -11,7 +11,7 @@ Licence: CC0-1.0
 - [x] Données réelles récupérées: 10
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {"records": 10, "with_ids": 10}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Validation des données: passed (validator: RcsbPdbValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: CC0-1.0
 ## Verdict
 Domaine 10 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot10_kvx2eg_f
+Tmp: /tmp/lunar_pilot10_qwivx1sl

@@ -1,17 +1,17 @@
-# Rapport pilote — Domaine 08 Décohérence quantique (source zenodo_decoherence)
+# Rapport pilote — Domaine 08 Décohérence quantique (source zenodo)
 
-Date: 2026-12-30T17:09:43.931374Z
+Date: 2026-12-30T17:21:58.966112Z
 Source: https://zenodo.org/api
 Enregistrements collectés (réels): 25
-SHA-256: 9a2359889cec62733a0cd29ea94187d6fa9bf5dbafe772582905f357dbf6ffd0
-Licence: varie (par dataset)
+SHA-256: 7ca41beafeefaac7ce8c05bc492861f7b7eecf9c2bf8fa1288b23c7c5949d3c9
+Licence:  variek (par dataset)
 
 ## Chaîne réalisée et vérifiée
 - [x] Collecte réelle (25 IDs découverts)
 - [x] Données réelles récupérées: 25
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {"records": 25, "with_ids": 25}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Validation des données: passed (validator: ZenodoValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: varie (par dataset)
 ## Verdict
 Domaine 08 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot08_khtq206w
+Tmp: /tmp/lunar_pilot08_kotu24xr

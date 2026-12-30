@@ -235,3 +235,255 @@ def test_generic_empty_fails():
     report = v.validate({"value": []})
     assert report["status"] == "failed"
     assert "non_empty" in report["failed_checks"]
+
+
+# === Tests des validateurs stricts par source ===
+
+from lunar_global.validation.domain_criteria import (
+    NasaNtrsValidator, ZenodoValidator, RcsbPdbValidator, NciGdcValidator,
+    _NcbiUidValidator, WhoDataValidator, WorldBankCountryValidator,
+    WorldBankIndicatorValidator, EurostatValidator, get_domain_validator,
+)
+
+
+def test_nasa_ntrs_valid():
+    records = [{
+        "id": "21074846094639", "stiType": "ACCEPTED_MANUSCRIPT",
+        "status": "CURATED", "distribution": "PUBLIC",
+        "created": "2026-11-30T06:49:49.327263+00:00",
+        "distributionDate": "2026-11-29T06:49:49.327164+00:00",
+        "downloadsAvailable": False, "title": "Test",
+    }]
+    report = NasaNtrsValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_nasa_ntrs_bad_id_fails():
+    records = [{"id": "ABC", "stiType": "X", "downloadsAvailable": True}]
+    report = NasaNtrsValidator().validate({"results": records})
+    assert report["status"] == "failed"
+    assert "id_format" in report["failed_checks"]
+
+
+def test_nasa_ntrs_bad_status_fails():
+    records = [{
+        "id": "12345", "stiType": "X", "status": "INVALID_STATUS",
+        "downloadsAvailable": True,
+    }]
+    report = NasaNtrsValidator().validate({"results": records})
+    assert "status_reference" in report["failed_checks"]
+
+
+def test_nasa_ntrs_empty_fails():
+    report = NasaNtrsValidator().validate({"results": []})
+    assert report["status"] == "failed"
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_zenodo_valid():
+    records = [{
+        "id": 17636264, "recid": "17636264", "doi": "10.5281/zenodo.17636264",
+        "state": "done", "status": "published",
+        "created": "2025-11-18T02:06:45.856850+00:00",
+        "modified": "2025-11-18T02:06:46.044931+00:00",
+        "metadata": {"resource_type": {"type": "dataset"}},
+    }]
+    report = ZenodoValidator().validate({"results": records, "domain_id": "07"})
+    assert report["status"] == "passed"
+
+
+def test_zenodo_bad_doi_fails():
+    records = [{
+        "id": 123, "doi": "not-a-doi", "state": "done",
+        "metadata": {"resource_type": {"type": "dataset"}},
+    }]
+    report = ZenodoValidator().validate({"results": records})
+    assert "doi_format" in report["failed_checks"]
+
+
+def test_zenodo_missing_metadata_fails():
+    records = [{"id": 123, "state": "done"}]
+    report = ZenodoValidator().validate({"results": records})
+    assert "metadata_resource_type" in report["failed_checks"]
+
+
+def test_rcsb_pdb_valid():
+    records = [{"identifier": "4HHB", "score": 1.0}, {"identifier": "1QK1"}]
+    report = RcsbPdbValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_rcsb_pdb_bad_id_fails():
+    records = [{"identifier": "TOOLONG"}, {"identifier": "AB"}]
+    report = RcsbPdbValidator().validate({"results": records})
+    assert "pdb_id_format" in report["failed_checks"]
+
+
+def test_nci_gdc_valid():
+    records = [{
+        "id": "6e3b6b72-142d-4b8d-a462-28a205796e41",
+        "case_id": "6e3b6b72-142d-4b8d-a462-28a205796e41",
+        "disease_type": "Adenomas and Adenocarcinomas",
+        "primary_site": "Bronchus and lung",
+        "lost_to_followup": "No",
+        "created_datetime": "2025-01-06T15:49:54.784153-06:00",
+        "updated_datetime": "2025-01-06T15:49:54.784153-06:00",
+    }]
+    report = NciGdcValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_nci_gdc_bad_uuid_fails():
+    records = [{"id": "not-a-uuid", "disease_type": "X", "primary_site": "Y"}]
+    report = NciGdcValidator().validate({"results": records})
+    assert "uuid_format" in report["failed_checks"]
+
+
+def test_nci_gdc_bad_lost_to_followup_fails():
+    records = [{
+        "id": "6e3b6b72-142d-4b8d-a462-28a205796e41",
+        "disease_type": "X", "primary_site": "Y",
+        "lost_to_followup": "Maybe",
+    }]
+    report = NciGdcValidator().validate({"results": records})
+    assert "lost_to_followup_reference" in report["failed_checks"]
+
+
+def test_ncbi_uid_valid():
+    v = _NcbiUidValidator("13", "GenBank")
+    report = v.validate({"results": ["3443402915", "200359495"]})
+    assert report["status"] == "passed"
+
+
+def test_ncbi_uid_bad_fails():
+    v = _NcbiUidValidator("15", "GEO")
+    report = v.validate({"results": ["ABC", "-5", "0"]})
+    assert "uid_format" in report["failed_checks"]
+
+
+def test_ncbi_uid_empty_fails():
+    v = _NcbiUidValidator("13", "GenBank")
+    report = v.validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_who_data_valid():
+    records = [{
+        "IndicatorCode": "ABORTION_ADMISSIONS",
+        "IndicatorName": "Abortion admissions per 1000 women",
+        "Language": "EN",
+    }]
+    report = WhoDataValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_who_data_bad_language_fails():
+    records = [{
+        "IndicatorCode": "TEST_CODE", "IndicatorName": "Test",
+        "Language": "XX",
+    }]
+    report = WhoDataValidator().validate({"results": records})
+    assert "language_reference" in report["failed_checks"]
+
+
+def test_world_bank_country_valid():
+    records = [{
+        "id": "ABW", "iso2Code": "AW", "name": "Aruba",
+        "incomeLevel": {"id": "HIC"}, "region": {"id": "LCN"},
+        "latitude": "12.5167", "longitude": "-70.0167",
+    }]
+    report = WorldBankCountryValidator().validate(
+        {"results": records, "domain_id": "18"})
+    assert report["status"] == "passed"
+
+
+def test_world_bank_filters_aggregates():
+    # AFE = agrégat régional (region.id=NA, pas de GPS) → exclu
+    # ABW = vrai pays → validé
+    records = [
+        {"id": "AFE", "iso2Code": "ZH", "name": "Aggregat",
+         "incomeLevel": {"id": "NA"}, "region": {"id": "NA"},
+         "latitude": "", "longitude": ""},
+        {"id": "ABW", "iso2Code": "AW", "name": "Aruba",
+         "incomeLevel": {"id": "HIC"}, "region": {"id": "LCN"},
+         "latitude": "12.5", "longitude": "-70.0"},
+    ]
+    report = WorldBankCountryValidator().validate({"results": records})
+    assert report["status"] == "passed"
+    assert report["records_count"] == 1  # seul ABW validé
+
+
+def test_world_bank_only_aggregates_fails():
+    records = [
+        {"id": "AFE", "region": {"id": "NA"}, "latitude": ""},
+        {"id": "AFR", "region": {"id": "NA"}, "latitude": ""},
+    ]
+    report = WorldBankCountryValidator().validate({"results": records})
+    assert report["status"] == "failed"
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_world_bank_bad_income_fails():
+    records = [{
+        "id": "ABW", "iso2Code": "AW", "name": "Aruba",
+        "incomeLevel": {"id": "WRONG"}, "region": {"id": "LCN"},
+        "latitude": "12.5", "longitude": "-70.0",
+    }]
+    report = WorldBankCountryValidator().validate({"results": records})
+    assert "incomeLevel_reference" in report["failed_checks"]
+
+
+def test_world_bank_bad_gps_fails():
+    records = [{
+        "id": "ABW", "iso2Code": "AW", "name": "Aruba",
+        "incomeLevel": {"id": "HIC"}, "region": {"id": "LCN"},
+        "latitude": "999", "longitude": "-70.0",
+    }]
+    report = WorldBankCountryValidator().validate({"results": records})
+    assert "gps_coordinates_valid" in report["failed_checks"]
+
+
+def test_world_bank_indicator_valid():
+    records = [{"id": "SP.POP.TOTL", "name": "Population, total"}]
+    report = WorldBankIndicatorValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_world_bank_indicator_bad_id_fails():
+    records = [{"id": "bad id with spaces!", "name": "Test"}]
+    report = WorldBankIndicatorValidator().validate({"results": records})
+    assert "indicator_id_format" in report["failed_checks"]
+
+
+def test_eurostat_valid():
+    records = [{"code": "env_wasmun", "id": "env_wasmun", "data": {}}]
+    report = EurostatValidator().validate({"results": records})
+    assert report["status"] == "passed"
+
+
+def test_eurostat_bad_code_fails():
+    records = [{"code": "Invalid Code!", "data": {}}]
+    report = EurostatValidator().validate({"results": records})
+    assert "dataset_code_format" in report["failed_checks"]
+
+
+def test_eurostat_missing_structure_fails():
+    records = [{"code": "env_wasmun"}]
+    report = EurostatValidator().validate({"results": records})
+    assert "jsonstat_structure" in report["failed_checks"]
+
+
+def test_get_domain_validator_with_source():
+    assert get_domain_validator("05", "nasa_ntrs").__class__.__name__ == "NasaNtrsValidator"
+    assert get_domain_validator("07", "zenodo").__class__.__name__ == "ZenodoValidator"
+    assert get_domain_validator("10", "rcsb_pdb").__class__.__name__ == "RcsbPdbValidator"
+    assert get_domain_validator("11", "nci_gdc").__class__.__name__ == "NciGdcValidator"
+    assert get_domain_validator("13", "genbank").__class__.__name__ == "_NcbiUidValidator"
+    assert get_domain_validator("15", "ncbi_geo").__class__.__name__ == "_NcbiUidValidator"
+    assert get_domain_validator("16", "who_data").__class__.__name__ == "WhoDataValidator"
+    assert get_domain_validator("18", "world_bank").__class__.__name__ == "WorldBankCountryValidator"
+    assert get_domain_validator("26", "world_bank").__class__.__name__ == "WorldBankCountryValidator"
+    assert get_domain_validator("28", "world_bank_supply").__class__.__name__ == "WorldBankIndicatorValidator"
+    assert get_domain_validator("23", "eurostat_wasmun").__class__.__name__ == "EurostatValidator"
+    assert get_domain_validator("25", "cisa_kev").__class__.__name__ == "CisaKevValidator"
+    assert get_domain_validator("12", "clinical_trials").__class__.__name__ == "ClinicalTrialsValidator"

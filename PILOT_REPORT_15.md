@@ -1,6 +1,6 @@
 # Rapport pilote — Domaine 15 Vieillissement cellulaire (source ncbi_geo)
 
-Date: 2026-12-30T17:16:39.672794Z
+Date: 2026-12-30T17:22:14.473673Z
 Source: https://eutils.ncbi.nlm.nih.gov
 Enregistrements collectés (réels): 5
 SHA-256: c1442626e1d68b10c0d1d2f76ea06f0ae79868a0e533efb10d6984f6cfb808ad
@@ -11,7 +11,7 @@ Licence: Public Domain
 - [x] Données réelles récupérées: 5
 - [x] Traçabilité (source, dataset, fichier, SHA-256, licence, provenance)
 - [x] Paramètres extraits: {"records": 5, "with_ids": 5}
-- [x] Validation des données: passed (validator: GenericRecordsValidator)
+- [x] Validation des données: passed (validator: _NcbiUidValidator)
 - [ ] Paquet LUNAR: completed
 
 ## Manques documentés (domaine NON déclaré complet)
@@ -21,4 +21,4 @@ Licence: Public Domain
 ## Verdict
 Domaine 15 : **INCOMPLET (manques documentés)**
 
-Tmp: /tmp/lunar_pilot15_8kqgpokp
+Tmp: /tmp/lunar_pilot15_30su5gni

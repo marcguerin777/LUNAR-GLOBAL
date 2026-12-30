@@ -418,7 +418,680 @@ class GenericRecordsValidator:
         }
 
 
-def get_domain_validator(domain_id: str):
-    """Retourne le validateur de données pour un domaine, ou None."""
+# === Validateurs stricts par source (normes officiels réelles) ===
+
+NCBI_UID_PATTERN = re.compile(r"^\d+$")
+PDB_ID_PATTERN = re.compile(r"^[0-9][A-Za-z0-9]{3}$")  # Norme PDB : 1 chiffre + 3 alnum
+UUID_PATTERN = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+)
+DOI_PATTERN = re.compile(r"^10\.\d{4,9}/\S+$")
+ISO3_PATTERN = re.compile(r"^[A-Z]{3}$")
+ISO2_PATTERN = re.compile(r"^[A-Z]{2}$")
+
+# Ensembles de référence OFFICIELS World Bank (valeurs observed + documentées)
+WB_INCOME_LEVELS = {"LIC", "LMC", "UMC", "HIC", "NA"}  # ids: Low/Lower-mid/Upper-mid/High income, N/A (agrégats)
+WB_REGIONS = {"EAS", "ECS", "LCN", "MEA", "NAC", "SAS", "SSF"}  # ids des 7 régions official (hors agrégats 'NA')
+WHO_LANGUAGES = {"EN", "FR", "ES", "RU", "AR", "ZH"}  # OMS
+NASA_DISTRIBUTION = {"PUBLIC", "RESTRICTED"}  # NASA NTRS
+NASA_STATUS = {"CURATED", "UNCURATED"}  # NASA NTRS (observé: CURATED)
+
+
+def _is_iso_date(value: Any) -> bool:
+    return _parse_iso_date(value) is not None
+
+
+class _NcbiUidValidator:
+    """Validateur des UIDs NCBI (GenBank, GEO, SRA) — enregistrements scalaires.
+
+    Norme NCBI : UID Entrez numérique positif.
+    """
+
+    def __init__(self, domain_id: str, source_label: str):
+        self.domain_id = domain_id
+        self.source_label = source_label
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} UIDs {self.source_label}",
+        }
+        if not records:
+            return {
+                "validator": type(self).__name__, "domain_id": self.domain_id,
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": f"Aucun UID {self.source_label} — validation impossible",
+            }
+        uids = [str(r) for r in records]
+        bad = [u for u in uids if not NCBI_UID_PATTERN.match(u) or int(u) <= 0]
+        checks["uid_format"] = {
+            "passed": len(bad) == 0,
+            "details": f"{len(bad)} UIDs invalides (norme NCBI: numérique > 0)",
+            "examples": bad[:5],
+        }
+        duplicates = len(uids) - len(set(uids))
+        checks["uid_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": type(self).__name__, "domain_id": self.domain_id,
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class NasaNtrsValidator:
+    """Validateur NASA NTRS (domaine 05).
+
+    Normes officiels NASA NTRS :
+    - id : numérique (14 chiffres observed)
+    - stiType : type de document STI (énumération NASA)
+    - status : CURATED / UNCURATED
+    - distribution : PUBLIC / RESTRICTED
+    - created, distributionDate : dates ISO 8601
+    - downloadsAvailable : booléen
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} citations NTRS",
+        }
+        if not records:
+            return {
+                "validator": "NasaNtrsValidator", "domain_id": "05",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune citation NTRS — validation impossible",
+            }
+        ids, bad_id, bad_sti, bad_status, bad_dist, bad_dates, bad_dl = (
+            [], [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            rid = str(r.get("id", ""))
+            ids.append(rid)
+            if not NCBI_UID_PATTERN.match(rid):
+                bad_id.append(rid or "?")
+            sti = r.get("stiType", "")
+            if not isinstance(sti, str) or not sti:
+                bad_sti.append(rid)
+            status = r.get("status", "")
+            if status and status not in NASA_STATUS:
+                bad_status.append(f"{rid}:{status}")
+            dist = r.get("distribution", "")
+            if dist and dist not in NASA_DISTRIBUTION:
+                bad_dist.append(f"{rid}:{dist}")
+            for field in ("created", "distributionDate"):
+                if r.get(field) and not _is_iso_date(r[field]):
+                    bad_dates.append(f"{rid}:{field}")
+            if not isinstance(r.get("downloadsAvailable"), bool):
+                bad_dl.append(rid)
+        duplicates = len(ids) - len(set(ids))
+        checks["id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} IDs invalides", "examples": bad_id[:5],
+        }
+        checks["id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["stiType_present"] = {
+            "passed": len(bad_sti) == 0,
+            "details": f"{len(bad_sti)} sans stiType", "examples": bad_sti[:5],
+        }
+        checks["status_reference"] = {
+            "passed": len(bad_status) == 0,
+            "details": f"{len(bad_status)} statuts hors référence NASA",
+            "examples": bad_status[:5],
+        }
+        checks["distribution_reference"] = {
+            "passed": len(bad_dist) == 0,
+            "details": f"{len(bad_dist)} distributions hors référence",
+            "examples": bad_dist[:5],
+        }
+        checks["iso_dates"] = {
+            "passed": len(bad_dates) == 0,
+            "details": f"{len(bad_dates)} dates non-ISO", "examples": bad_dates[:5],
+        }
+        checks["downloadsAvailable_bool"] = {
+            "passed": len(bad_dl) == 0,
+            "details": f"{len(bad_dl)} downloadsAvailable non-booléen",
+            "examples": bad_dl[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "NasaNtrsValidator", "domain_id": "05",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class ZenodoValidator:
+    """Validateur Zenodo (domaines 07, 08).
+
+    Normes officiels Zenodo :
+    - id / recid : numérique positif
+    - doi : format DOI (10.5281/zenodo.NNNN)
+    - state : done
+    - status : published / etc.
+    - created, modified : dates ISO 8601
+    - metadata : objet présent avec resource_type, license, etc.
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} records Zenodo",
+        }
+        if not records:
+            return {
+                "validator": "ZenodoValidator", "domain_id": catalog.get("domain_id", "?"),
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun record Zenodo — validation impossible",
+            }
+        ids, bad_id, bad_doi, bad_state, bad_dates, bad_meta = (
+            [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            rid = str(r.get("id", r.get("recid", "")))
+            ids.append(rid)
+            if not NCBI_UID_PATTERN.match(rid) or int(rid) <= 0:
+                bad_id.append(rid or "?")
+            doi = r.get("doi", "")
+            if doi and not DOI_PATTERN.match(doi):
+                bad_doi.append(f"{rid}:{doi}")
+            state = r.get("state", "")
+            if state and state != "done":
+                bad_state.append(f"{rid}:{state}")
+            for field in ("created", "modified"):
+                if r.get(field) and not _is_iso_date(r[field]):
+                    bad_dates.append(f"{rid}:{field}")
+            meta = r.get("metadata")
+            if not isinstance(meta, dict) or not meta.get("resource_type"):
+                bad_meta.append(rid)
+        duplicates = len(ids) - len(set(ids))
+        checks["id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} IDs invalides", "examples": bad_id[:5],
+        }
+        checks["id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["doi_format"] = {
+            "passed": len(bad_doi) == 0,
+            "details": f"{len(bad_doi)} DOI invalides", "examples": bad_doi[:5],
+        }
+        checks["state_done"] = {
+            "passed": len(bad_state) == 0,
+            "details": f"{len(bad_state)} states != done", "examples": bad_state[:5],
+        }
+        checks["iso_dates"] = {
+            "passed": len(bad_dates) == 0,
+            "details": f"{len(bad_dates)} dates non-ISO", "examples": bad_dates[:5],
+        }
+        checks["metadata_resource_type"] = {
+            "passed": len(bad_meta) == 0,
+            "details": f"{len(bad_meta)} sans metadata.resource_type",
+            "examples": bad_meta[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "ZenodoValidator", "domain_id": catalog.get("domain_id", "?"),
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class RcsbPdbValidator:
+    """Validateur RCSB PDB (domaine 10).
+
+    Norme officiel PDB : code d'identifiant à 4 caractères
+    (1 chiffre suivi de 3 caractères alphanumériques, ex: 4HHB, 1QK1).
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} structures PDB",
+        }
+        if not records:
+            return {
+                "validator": "RcsbPdbValidator", "domain_id": "10",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune structure PDB — validation impossible",
+            }
+        ids, bad_id = [], []
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            pid = str(r.get("identifier", ""))
+            ids.append(pid)
+            if not PDB_ID_PATTERN.match(pid):
+                bad_id.append(pid or "?")
+        duplicates = len(ids) - len(set(ids))
+        checks["pdb_id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} codes PDB invalides (norme: 1 chiffre + 3 alnum)",
+            "examples": bad_id[:5],
+        }
+        checks["pdb_id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "RcsbPdbValidator", "domain_id": "10",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class NciGdcValidator:
+    """Validateur NCI GDC (domaine 11).
+
+    Normes officiels GDC :
+    - id / case_id : UUID v4
+    - disease_type, primary_site : chaînes non-vides (énumérations GDC longues)
+    - lost_to_followup : Yes / No
+    - created_datetime, updated_datetime : dates ISO 8601
+    - submitter_id : format TCGA-XX-XXXX (ou analogue)
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} cas GDC",
+        }
+        if not records:
+            return {
+                "validator": "NciGdcValidator", "domain_id": "11",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun cas GDC — validation impossible",
+            }
+        ids, bad_uuid, bad_disease, bad_site, bad_lost, bad_dates = (
+            [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_uuid.append(str(r)[:20]); continue
+            rid = str(r.get("id", r.get("case_id", "")))
+            ids.append(rid)
+            if not UUID_PATTERN.match(rid):
+                bad_uuid.append(rid or "?")
+            if not r.get("disease_type"):
+                bad_disease.append(rid)
+            if not r.get("primary_site"):
+                bad_site.append(rid)
+            ltf = r.get("lost_to_followup", "")
+            if ltf and ltf not in {"Yes", "No"}:
+                bad_lost.append(f"{rid}:{ltf}")
+            for field in ("created_datetime", "updated_datetime"):
+                if r.get(field) and not _is_iso_date(r[field]):
+                    bad_dates.append(f"{rid}:{field}")
+        duplicates = len(ids) - len(set(ids))
+        checks["uuid_format"] = {
+            "passed": len(bad_uuid) == 0,
+            "details": f"{len(bad_uuid)} UUIDs invalides", "examples": bad_uuid[:5],
+        }
+        checks["uuid_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["disease_type_present"] = {
+            "passed": len(bad_disease) == 0,
+            "details": f"{len(bad_disease)} sans disease_type", "examples": bad_disease[:5],
+        }
+        checks["primary_site_present"] = {
+            "passed": len(bad_site) == 0,
+            "details": f"{len(bad_site)} sans primary_site", "examples": bad_site[:5],
+        }
+        checks["lost_to_followup_reference"] = {
+            "passed": len(bad_lost) == 0,
+            "details": f"{len(bad_lost)} valeurs hors Yes/No", "examples": bad_lost[:5],
+        }
+        checks["iso_dates"] = {
+            "passed": len(bad_dates) == 0,
+            "details": f"{len(bad_dates)} dates non-ISO", "examples": bad_dates[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "NciGdcValidator", "domain_id": "11",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class WhoDataValidator:
+    """Validateur WHO GHO (domaine 16).
+
+    Normes officiels OMS :
+    - IndicatorCode : code officiel (MAJUSCULES, underscores)
+    - IndicatorName : nom officiel non-vide
+    - Language : code langue OMS (EN, FR, ES, RU, AR, ZH)
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} indicateurs WHO",
+        }
+        if not records:
+            return {
+                "validator": "WhoDataValidator", "domain_id": "16",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun indicateur WHO — validation impossible",
+            }
+        codes, bad_code, bad_name, bad_lang = [], [], [], []
+        for r in records:
+            if not isinstance(r, dict):
+                bad_code.append(str(r)[:20]); continue
+            code = str(r.get("IndicatorCode", ""))
+            codes.append(code)
+            if not re.match(r"^[A-Za-z0-9_\-]+$", code):
+                bad_code.append(code or "?")
+            if not r.get("IndicatorName"):
+                bad_name.append(code)
+            lang = r.get("Language", "")
+            if lang and lang not in WHO_LANGUAGES:
+                bad_lang.append(f"{code}:{lang}")
+        duplicates = len(codes) - len(set(codes))
+        checks["indicator_code_format"] = {
+            "passed": len(bad_code) == 0,
+            "details": f"{len(bad_code)} codes invalides", "examples": bad_code[:5],
+        }
+        checks["indicator_code_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["indicator_name_present"] = {
+            "passed": len(bad_name) == 0,
+            "details": f"{len(bad_name)} sans IndicatorName", "examples": bad_name[:5],
+        }
+        checks["language_reference"] = {
+            "passed": len(bad_lang) == 0,
+            "details": f"{len(bad_lang)} langues hors référence OMS",
+            "examples": bad_lang[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "WhoDataValidator", "domain_id": "16",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class WorldBankCountryValidator:
+    """Validateur World Bank — pays (domaines 18, 26).
+
+    Normes officiels World Bank :
+    - id : code pays ISO3 (3 lettres majuscules)
+    - iso2Code : code ISO2 (2 lettres majuscules)
+    - name : nom officiel non-vide
+    - incomeLevel.id : LNY, LMYC, UMC, HIC (référence World Bank)
+    - region.id : EAS, ECS, LCN, MEA, NAC, SAS, SSF (référence World Bank)
+    - latitude, longitude : coordonnées GPS valides
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        # Filtrer les agrégats régionaux World Bank (AFE, AFR, ARB, etc.) :
+        # ce ne sont pas des pays. Un vrai pays a une région official
+        # (pas 'NA') ET des coordonnées GPS renseignées.
+        countries = [
+            r for r in records
+            if isinstance(r, dict)
+            and (r.get("region") or {}).get("id") in WB_REGIONS
+            and r.get("latitude") not in (None, "")
+        ]
+        excluded = len(records) - len(countries)
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(countries) > 0,
+            "details": f"{len(countries)} pays (sur {len(records)} entrées, "
+                       f"{excluded} agrégats exclus)",
+        }
+        if not countries:
+            return {
+                "validator": "WorldBankCountryValidator", "domain_id": catalog.get("domain_id", "?"),
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun pays World Bank valide — validation impossible",
+            }
+        ids, bad_iso3, bad_iso2, bad_name, bad_income, bad_region, bad_gps = (
+            [], [], [], [], [], [], []
+        )
+        for r in countries:
+            cid = str(r.get("id", ""))
+            ids.append(cid)
+            if not ISO3_PATTERN.match(cid):
+                bad_iso3.append(cid or "?")
+            iso2 = str(r.get("iso2Code", ""))
+            if iso2 and not ISO2_PATTERN.match(iso2):
+                bad_iso2.append(f"{cid}:{iso2}")
+            if not r.get("name"):
+                bad_name.append(cid)
+            income = (r.get("incomeLevel") or {}).get("id", "")
+            if income and income not in WB_INCOME_LEVELS:
+                bad_income.append(f"{cid}:{income}")
+            region = (r.get("region") or {}).get("id", "")
+            if region and region not in WB_REGIONS:
+                bad_region.append(f"{cid}:{region}")
+            for field, lo, hi in (("latitude", -90, 90), ("longitude", -180, 180)):
+                val = r.get(field)
+                if val is not None and val != "":
+                    try:
+                        fval = float(val)
+                        if not (lo <= fval <= hi):
+                            bad_gps.append(f"{cid}:{field}={val}")
+                    except (ValueError, TypeError):
+                        bad_gps.append(f"{cid}:{field}={val}")
+        duplicates = len(ids) - len(set(ids))
+        checks["iso3_format"] = {
+            "passed": len(bad_iso3) == 0,
+            "details": f"{len(bad_iso3)} codes ISO3 invalides", "examples": bad_iso3[:5],
+        }
+        checks["iso3_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["iso2_format"] = {
+            "passed": len(bad_iso2) == 0,
+            "details": f"{len(bad_iso2)} codes ISO2 invalides", "examples": bad_iso2[:5],
+        }
+        checks["name_present"] = {
+            "passed": len(bad_name) == 0,
+            "details": f"{len(bad_name)} sans name", "examples": bad_name[:5],
+        }
+        checks["incomeLevel_reference"] = {
+            "passed": len(bad_income) == 0,
+            "details": f"{len(bad_income)} incomeLevel hors référence WB",
+            "examples": bad_income[:5],
+        }
+        checks["region_reference"] = {
+            "passed": len(bad_region) == 0,
+            "details": f"{len(bad_region)} regions hors référence WB",
+            "examples": bad_region[:5],
+        }
+        checks["gps_coordinates_valid"] = {
+            "passed": len(bad_gps) == 0,
+            "details": f"{len(bad_gps)} coordonnées GPS invalides",
+            "examples": bad_gps[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "WorldBankCountryValidator", "domain_id": catalog.get("domain_id", "?"),
+            "records_count": len(countries), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class WorldBankIndicatorValidator:
+    """Validateur World Bank — indicators (domaine 28).
+
+    Normes officiels World Bank : id = code indicator (ex: SP.POP.TOTL,
+    format alphanumérique avec points).
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} indicators WB",
+        }
+        if not records:
+            return {
+                "validator": "WorldBankIndicatorValidator", "domain_id": "28",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun indicator World Bank — validation impossible",
+            }
+        ids, bad_id, bad_name = [], [], []
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            iid = str(r.get("id", ""))
+            ids.append(iid)
+            if not re.match(r"^[A-Za-z0-9._]+$", iid):
+                bad_id.append(iid or "?")
+            if not r.get("name"):
+                bad_name.append(iid)
+        duplicates = len(ids) - len(set(ids))
+        checks["indicator_id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} IDs invalides", "examples": bad_id[:5],
+        }
+        checks["indicator_id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["name_present"] = {
+            "passed": len(bad_name) == 0,
+            "details": f"{len(bad_name)} sans name", "examples": bad_name[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "WorldBankIndicatorValidator", "domain_id": "28",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class EurostatValidator:
+    """Validateur Eurostat (domaine 23).
+
+    Normes officiels Eurostat : code dataset (ex: env_wasmun), structure
+    JSON-stat avec dimension et value.
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} datasets Eurostat",
+        }
+        if not records:
+            return {
+                "validator": "EurostatValidator", "domain_id": "23",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun dataset Eurostat — validation impossible",
+            }
+        codes, bad_code, bad_structure = [], [], []
+        for r in records:
+            if not isinstance(r, dict):
+                bad_code.append(str(r)[:20]); continue
+            code = str(r.get("code", r.get("id", "")))
+            codes.append(code)
+            if not re.match(r"^[a-z0-9_]+$", code):
+                bad_code.append(code or "?")
+            if "data" not in r and "value" not in r:
+                bad_structure.append(code)
+        duplicates = len(codes) - len(set(codes))
+        checks["dataset_code_format"] = {
+            "passed": len(bad_code) == 0,
+            "details": f"{len(bad_code)} codes invalides", "examples": bad_code[:5],
+        }
+        checks["dataset_code_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["jsonstat_structure"] = {
+            "passed": len(bad_structure) == 0,
+            "details": f"{len(bad_structure)} sans structure de données",
+            "examples": bad_structure[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "EurostatValidator", "domain_id": "23",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+# Enregistrement des validateurs stricts par domaine
+DOMAIN_VALIDATORS["05"] = NasaNtrsValidator
+DOMAIN_VALIDATORS["10"] = RcsbPdbValidator
+DOMAIN_VALIDATORS["11"] = NciGdcValidator
+DOMAIN_VALIDATORS["16"] = WhoDataValidator
+DOMAIN_VALIDATORS["28"] = WorldBankIndicatorValidator
+DOMAIN_VALIDATORS["23"] = EurostatValidator
+
+# Validateurs partagés (nécessitent une configuration par domaine/source)
+# 07, 08 → ZenodoValidator ; 13 → NCBI UID (genbank) ; 15 → NCBI UID (geo)
+# 18, 26 → WorldBankCountryValidator
+
+
+def get_domain_validator(domain_id: str, source_id: str | None = None):
+    """Retourne le validateur de données pour un domaine (et optionnellement
+    une source), ou None.
+
+    Les validateurs partagés (Zenodo, NCBI UID, World Bank pays) sont
+    résolus via source_id quand fourni.
+    """
+    if source_id:
+        if source_id == "zenodo":
+            return ZenodoValidator()
+        if source_id in ("genbank", "ncbi_geo", "ncbi_sra"):
+            label = {"genbank": "GenBank", "ncbi_geo": "GEO", "ncbi_sra": "SRA"}[source_id]
+            return _NcbiUidValidator(domain_id, label)
+        if source_id == "world_bank":
+            return WorldBankCountryValidator()
     cls = DOMAIN_VALIDATORS.get(domain_id)
     return cls() if cls else None

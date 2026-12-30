@@ -226,16 +226,29 @@ def main() -> None:
     print(f"    Déclarés NON couverts: {missing_params}")
 
     # --- 4. Validation des données ---
-    validator = get_domain_validator(domain_id) or GENERIC_VALIDATORS.get(domain_id)
+    validator = get_domain_validator(domain_id, source_id) or GENERIC_VALIDATORS.get(domain_id)
     if validator is None:
         validator = GenericRecordsValidator(
             domain_id=domain_id, records_key="value", id_field="id",
         )
     # Construire le payload au format attendu par le validateur
-    records_key = getattr(validator, "records_key", "value")
-    validation_input = {records_key: records_data}
+    validator_name = type(validator).__name__
     try:
-        report = validator.validate(validation_input)
+        if validator_name == "ClinicalTrialsValidator":
+            # Prend une list d'études directement
+            report = validator.validate(records_data)
+        elif validator_name == "CisaKevValidator":
+            # Prend un dict avec vulnerabilities (+ count optionnel)
+            report = validator.validate({
+                "vulnerabilities": records_data,
+                "count": len(records_data),
+            })
+        else:
+            # Validateurs stricts : dict avec "results" + "domain_id"
+            records_key = getattr(validator, "records_key", "results")
+            report = validator.validate({
+                records_key: records_data, "domain_id": domain_id,
+            })
     except Exception as e:
         report = {"status": "failed", "failed_checks": ["exception"],
                   "error": str(e), "checks": {}}
