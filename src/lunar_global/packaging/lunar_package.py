@@ -288,28 +288,32 @@ class LunarPackageBuilder:
     
     def _export_domain_data(self) -> None:
         exporter = DataExporter(self.package_dir / "DOMAIN_DATA")
-        root = self.config.config_dir.parent
+        config_dir = getattr(self.config, "config_dir", None)
+        root = Path(config_dir).parent if config_dir is not None else Path.cwd()
         raw_root = Path(self.config.settings.raw_dir)
         if not raw_root.is_absolute():
             raw_root = root / raw_root
         raw_root = raw_root.resolve()
         package_root = (self.package_dir / "DOMAIN_DATA").resolve()
-        data_dir = Path(self.config.settings.data_dir)
+        data_dir = Path(getattr(self.config.settings, "data_dir", "data"))
         if not data_dir.is_absolute():
             data_dir = root / data_dir
         quarantine_root = data_dir / "quarantine"
 
         for domain in self.config.domains:
             domain_datasets = self.db.get_datasets_by_domain(domain.id)
-            with self.db.get_connection() as connection:
-                file_records = [
-                    dict(row) for row in connection.execute(
-                        "SELECT f.* FROM files f JOIN datasets d "
-                        "ON f.source_id = d.source_id AND f.dataset_id = d.dataset_id "
-                        "WHERE d.domain_id = ?",
-                        (domain.id,),
-                    ).fetchall()
-                ]
+            if hasattr(self.db, "get_connection"):
+                with self.db.get_connection() as connection:
+                    file_records = [
+                        dict(row) for row in connection.execute(
+                            "SELECT f.* FROM files f JOIN datasets d "
+                            "ON f.source_id = d.source_id AND f.dataset_id = d.dataset_id "
+                            "WHERE d.domain_id = ?",
+                            (domain.id,),
+                        ).fetchall()
+                    ]
+            else:
+                file_records = [dict(row) for row in self.db.get_files_by_domain(domain.id)]
             known_keys = {(item.get("source_id"), item.get("dataset_id")) for item in file_records}
             for item in domain_datasets:
                 key = (item.get("source_id"), item.get("dataset_id"))
@@ -407,7 +411,7 @@ class LunarPackageBuilder:
                     "note": "Only immutable files under data/raw are included; holdout and external paths are excluded.",
                 }, stream, indent=2, ensure_ascii=False, default=str)
 
-            status_source = Path(self.config.settings.reports_dir)
+            status_source = Path(getattr(self.config.settings, "reports_dir", "reports"))
             if not status_source.is_absolute():
                 status_source = root / status_source
             status_source = status_source / "domain_status" / f"{domain.id}_{domain.slug}" / "domain_collection_status.json"
@@ -421,7 +425,10 @@ class LunarPackageBuilder:
                         "slug": domain.slug,
                         "status": "not_generated",
                         "reason": "Generate domain statuses before packaging for a complete coverage report.",
-                        "roadmap": domain.model_dump(),
+                        "roadmap": domain.model_dump() if hasattr(domain, "model_dump") else {
+                            "id": domain.id,
+                            "slug": domain.slug,
+                        },
                     }, stream, indent=2, ensure_ascii=False, default=str)
 
         self.logger.info("Domain data exported", domains=len(self.config.domains))

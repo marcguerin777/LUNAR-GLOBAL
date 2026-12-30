@@ -759,7 +759,7 @@ class Orchestrator:
             raise
 
     def prepare(self) -> dict[str, Any]:
-        """Prépare les données : extraction des paramètres depuis les fichiers réels."""
+        """Extrait les champs scientifiques et conserve un rapport fichier par fichier."""
         self.logger.info("Preparing data")
 
         checkpoint_id = f"prepare-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
@@ -769,55 +769,99 @@ class Orchestrator:
             raw_dir = Path(self.config.settings.raw_dir)
             extracted_files = 0
             extracted_parameters = 0
+            failed_files = 0
+            empty_files = 0
+            file_reports: list[dict[str, Any]] = []
+            supported = {
+                ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".xls", ".parquet",
+                ".pdb", ".ent", ".cif", ".gz", ".fasta", ".fa", ".fas",
+                ".gb", ".gbk", ".genbank", ".h5", ".hdf5", ".nc", ".mat",
+            }
 
             if raw_dir.exists():
-                for file_path in raw_dir.rglob("*"):
-                    if file_path.is_file() and file_path.suffix.lower() in (
-                        ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".xls", ".parquet",
-                        ".pdb", ".ent", ".cif", ".gz", ".fasta", ".fa", ".fas",
-                        ".gb", ".gbk", ".genbank", ".h5", ".hdf5", ".nc", ".mat",
-                    ):
-                        # Extraire domain_id et source_id depuis le chemin relatif
-                        # Structure : raw_dir/domain_id/source_id/fichier
-                        rel_path = file_path.relative_to(raw_dir)
-                        path_parts = rel_path.parts
-                        domain_id = path_parts[0] if len(path_parts) > 0 else "unknown"
-                        source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
-                        extraction = self.parameter_extractor.extract_from_file_with_report(
-                            file_path,
-                            domain_id=domain_id,
-                            source_id=source_id,
-                        )
-                        params = extraction["parameters"]
-                        for param in params:
-                            self.parameter_dictionary.add_parameter(param)
-                            self.db.register_parameter({
-                                **param,
-                                "source_ids": param.get("source_id"),
-                            })
-                            extracted_parameters += 1
-                        extraction_path = Path(self.config.settings.reports_dir) / "extractions" / Path(*path_parts)
-                        extraction_path = extraction_path.with_name(extraction_path.name + ".json")
-                        extraction_path.parent.mkdir(parents=True, exist_ok=True)
-                        extraction_path.write_text(
-                            json.dumps(extraction, indent=2, ensure_ascii=False, default=str),
-                            encoding="utf-8",
-                        )
-                        extracted_files += 1
+                for file_path in sorted(raw_dir.rglob("*")):
+                    if not file_path.is_file() or file_path.suffix.lower() not in supported:
+                        continue
+                    rel_path = file_path.relative_to(raw_dir)
+                    path_parts = rel_path.parts
+                    domain_id = path_parts[0] if path_parts else "unknown"
+                    source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
+                    extraction = self.parameter_extractor.extract_from_file_with_report(
+                        file_path,
+                        domain_id=domain_id,
+                        source_id=source_id,
+                    )
+                    extracted_files += 1
+                    file_reports.append({
+                        key: value for key, value in extraction.items() if key != "parameters"
+                    })
+                    extraction_path = Path(getattr(self.config.settings, "reports_dir", "reports")) / "extractions" / Path(*path_parts)
+                    extraction_path = extraction_path.with_name(extraction_path.name + ".json")
+                    extraction_path.parent.mkdir(parents=True, exist_ok=True)
+                    extraction_path.write_text(
+                        json.dumps(extraction, indent=2, ensure_ascii=False, default=str),
+                        encoding="utf-8",
+                    )
+                    extraction_status = extraction.get("status", "completed")
+                    if extraction_status == "failed":
+                        failed_files += 1
+                        continue
+                    if extraction_status == "no_parameters":
+                        empty_files += 1
+                        continue
+                    for param in extraction["parameters"]:
+                        self.parameter_dictionary.add_parameter(param)
+                        self.db.register_parameter({
+                            **param,
+                            "source_ids": param.get("source_id"),
+                        })
+                        extracted_parameters += 1
 
             stats = self.db.get_statistics()
-            results = {
+            status = "completed"
+            if failed_files or empty_files:
+                status = "completed_with_warnings"
+            if extracted_files == 0:
+                status = "not_run"
+            report_dir = Path(getattr(self.config.settings, "metadata_dir", "metadata"))
+            report_dir.mkdir(parents=True, exist_ok=True)
+            report_path = report_dir / "parameter_extraction_report.json"
+            report = {
                 "prepared_at": datetime.utcnow().isoformat(),
+                "status": status,
+                "files_scanned": extracted_files,
+                "files_failed": failed_files,
+                "files_without_extractable_parameters": empty_files,
+                "parameter_fields_extracted": extracted_parameters,
+                "files": file_reports,
+                "evidence_policy": (
+                    "Numeric values are not automatically classified as experimental or observational. "
+                    "Unknown source evidence remains unknown; units are retained only when explicit."
+                ),
+            }
+            with open(report_path, "w", encoding="utf-8") as stream:
+                json.dump(report, stream, indent=2, ensure_ascii=False, default=str)
+            results = {
+                "prepared_at": report["prepared_at"],
                 "files_processed": extracted_files,
+                "files_failed": failed_files,
+                "files_without_extractable_parameters": empty_files,
                 "parameters_extracted": extracted_parameters,
+                "extraction_report": str(report_path),
                 "dictionary_stats": self.parameter_dictionary.get_statistics(),
                 "statistics": stats,
-                "status": "completed",
+                "status": status,
             }
 
             self.checkpoint.complete_checkpoint(checkpoint_id)
-            self.logger.info("Data preparation completed",
-                             files=extracted_files, parameters=extracted_parameters)
+            self.logger.info(
+                "Data preparation completed",
+                files=extracted_files,
+                parameters=extracted_parameters,
+                failed_files=failed_files,
+                empty_files=empty_files,
+                status=status,
+            )
             return results
 
         except Exception as e:
