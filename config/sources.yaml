@@ -251,7 +251,7 @@ sources:
   domain_id: '04'
   name: UCI Machine Learning Repository
   official_url: https://archive.ics.uci.edu/
-  api_url: https://archive.ics.uci.edu/api
+  api_url: https://archive.ics.uci.edu/api/dataset
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -270,6 +270,9 @@ sources:
   notes: 'Répertoire ML UCI avec API | AUDIT: API endpoint not verified against official
     documentation or not tested. Marked catalog_only pending verification. Do not
     claim this connector works.'
+  response_config:
+    results_path: data
+    id_field: id
 - source_id: nasa_ntrs
   domain_id: '05'
   name: NASA NTRS
@@ -340,7 +343,7 @@ sources:
   domain_id: '06'
   name: Crystallography Open Database
   official_url: https://www.crystallography.net/cod/
-  api_url: http://www.crystallography.net/cod/result
+  api_url: https://www.crystallography.net/cod/result
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -359,6 +362,9 @@ sources:
   data_role: both
   notes: 'Base de cristallographie ouverte | AUDIT: API reachable but response format
     not compatible. Marked catalog_only.'
+  response_config:
+    results_path: results
+    id_field: cod_id
 - source_id: cmpdc
   domain_id: '06'
   name: Condensed Matter Physics Data Center
@@ -631,7 +637,7 @@ sources:
   domain_id: '11'
   name: NCI Genomic Data Commons
   official_url: https://portal.gdc.cancer.gov/
-  api_url: https://api.gdc.cancer.gov
+  api_url: https://api.gdc.cancer.gov/cases
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -918,7 +924,7 @@ sources:
   domain_id: '14'
   name: Allen Brain Atlas
   official_url: https://portal.brain-map.org/
-  api_url: https://api.brain-map.org
+  api_url: https://api.brain-map.org/api/v2/data/Query
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -937,6 +943,9 @@ sources:
   notes: 'Atlas du cerveau Allen Institute | AUDIT: API endpoint not verified against
     official documentation or not tested. Marked catalog_only pending verification.
     Do not claim this connector works.'
+  response_config:
+    results_path: success
+    id_field: id
 - source_id: gtex
   domain_id: '15'
   name: GTEx Portal
@@ -990,7 +999,7 @@ sources:
   domain_id: '16'
   name: World Bank Data
   official_url: https://data.worldbank.org/
-  api_url: https://api.worldbank.org/v2
+  api_url: https://api.worldbank.org/v2/country
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1010,7 +1019,7 @@ sources:
   notes: 'Activée Lot C: World Bank API validée en réel (HTTP 200)'
   response_config:
     results_path: '1'
-    id_field: country.id
+    id_field: id
 - source_id: faostat
   domain_id: '17'
   name: FAOSTAT

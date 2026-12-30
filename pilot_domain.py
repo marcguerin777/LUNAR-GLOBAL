@@ -43,6 +43,9 @@ DOMAIN_QUERIES = {
     "13": {"term": "virus", "retmax": 5},
     "16": {"$top": "5"},
     "23": {"dataset": "env_wasmun"},
+    "05": {},
+    "11": {"size": "10"},
+    "18": {"per_page": "10", "format": "json"},
 }
 
 # Configuration des validateurs génériques par domaine (normes réelles)
@@ -67,6 +70,24 @@ GENERIC_VALIDATORS = {
     "28": GenericRecordsValidator(
         domain_id="28", records_key="1", id_field="country.id",
         required_fields=("country",),
+    ),
+    "05": GenericRecordsValidator(
+        domain_id="05", records_key="results", id_field="id",
+        # IDs NASA NTRS : numériques
+        id_pattern=r"^\d+$",
+        required_fields=("id", "title"),
+    ),
+    "11": GenericRecordsValidator(
+        domain_id="11", records_key="results", id_field="id",
+        # IDs GDC : UUID
+        id_pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        required_fields=("id",),
+    ),
+    "18": GenericRecordsValidator(
+        domain_id="18", records_key="results", id_field="id",
+        # Codes pays World Bank : 3 lettres majuscules (ISO3)
+        id_pattern=r"^[A-Z]{3}$",
+        required_fields=("id", "name"),
     ),
 }
 
