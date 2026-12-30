@@ -1760,3 +1760,592 @@ sources:
     id_field: CID
   notes: 'PubChem PUG REST — propriétés moléculaires de référence officiels (formule,
     masse, SMILES, XLogP...). Requête: /name/{nom}/property/{props}/JSON'
+- source_id: nist_data
+  domain_id: '04'
+  name: NIST Data
+  official_url: https://www.nist.gov/data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.nist.gov/data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 04, 07, 08,
+    09, 28'
+- source_id: esa
+  domain_id: '05'
+  name: European Space Agency
+  official_url: https://www.esa.int/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.esa.int/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 05'
+- source_id: eth_research
+  domain_id: '07'
+  name: ETH Research Collection
+  official_url: https://www.research-collection.ethz.ch/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.research-collection.ethz.ch/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 07, 08'
+- source_id: proteomic_datacommons
+  domain_id: '11'
+  name: Proteomic Data Commons
+  official_url: https://proteomic.datacommons.cancer.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://proteomic.datacommons.cancer.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: imaging_datacommons
+  domain_id: '11'
+  name: Imaging Data Commons
+  official_url: https://imaging.datacommons.cancer.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://imaging.datacommons.cancer.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: cbioportal
+  domain_id: '11'
+  name: cBioPortal
+  official_url: https://www.cbioportal.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cbioportal.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: niaid
+  domain_id: '13'
+  name: NIAID Data Discovery Portal
+  official_url: https://data.niaid.nih.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.niaid.nih.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 13'
+- source_id: brainlife
+  domain_id: '14'
+  name: BrainLife
+  official_url: https://brainlife.io/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://brainlife.io/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: neurodata
+  domain_id: '14'
+  name: NeuroData
+  official_url: https://neurodata.io/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://neurodata.io/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: dandi
+  domain_id: '14'
+  name: DANDI Archive
+  official_url: https://dandiarchive.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://dandiarchive.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: ageing_research
+  domain_id: '15'
+  name: Ageing Research Repository
+  official_url: https://ageing-research.group/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://ageing-research.group/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: human_ageing_genomic
+  domain_id: '15'
+  name: Human Ageing Genomic Resources
+  official_url: https://genomics.senescence.info/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://genomics.senescence.info/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: allen_aging
+  domain_id: '15'
+  name: Allen Aging Study
+  official_url: https://aging.brain-map.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://aging.brain-map.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: fao_agris
+  domain_id: '17'
+  name: FAO AGRIS
+  official_url: https://www.fao.org/agris/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/agris/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: crop_trust
+  domain_id: '17'
+  name: Crop Trust
+  official_url: https://www.crop-diversity.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.crop-diversity.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: cip
+  domain_id: '17'
+  name: CIP — International Potato Center
+  official_url: https://www.cipotato.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cipotato.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: cgiar
+  domain_id: '17'
+  name: CGIAR
+  official_url: https://www.cgiar.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cgiar.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: fao_food_loss
+  domain_id: '18'
+  name: FAO Food Loss and Waste
+  official_url: https://www.fao.org/platform-food-loss-waste/flw-data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/platform-food-loss-waste/flw-data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18, 23'
+- source_id: fao_aquastat
+  domain_id: '18'
+  name: FAO AQUASTAT
+  official_url: https://www.fao.org/aquastat/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/aquastat/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18, 22'
+- source_id: fao_land_water
+  domain_id: '18'
+  name: FAO Land, Soil and Water
+  official_url: https://www.fao.org/land-water/databases-and-software/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/land-water/databases-and-software/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18'
+- source_id: nrel_pvdaq
+  domain_id: '19'
+  name: NREL PVDAQ
+  official_url: https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 19'
+- source_id: ember_data
+  domain_id: '20'
+  name: Ember Energy Data
+  official_url: https://ember-energy.org/data/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://ember-energy.org/data/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 20'
+- source_id: iea_data
+  domain_id: '20'
+  name: IEA Data
+  official_url: https://www.iea.org/data-and-statistics
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.iea.org/data-and-statistics
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 20'
+- source_id: swiss_foen
+  domain_id: '21'
+  name: Swiss FOEN/BAFU
+  official_url: https://www.bafu.admin.ch/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.bafu.admin.ch/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: unep_data
+  domain_id: '21'
+  name: UNEP Data Hubs
+  official_url: https://www.unep.org/en/who-we-are/data-hubs
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.unep.org/en/who-we-are/data-hubs
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: us_epa
+  domain_id: '21'
+  name: US EPA Data
+  official_url: https://www.epa.gov/data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: ofev_data
+  domain_id: '22'
+  name: OFEV Environmental Data
+  official_url: https://data.bafu.admin.ch/en/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.bafu.admin.ch/en/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 22'
+- source_id: epa_water
+  domain_id: '22'
+  name: EPA Water Data
+  official_url: https://www.epa.gov/waterdata
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/waterdata
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 22'
+- source_id: us_epa_recycling
+  domain_id: '23'
+  name: US EPA Recycling
+  official_url: https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 23'
+- source_id: usgs_minerals
+  domain_id: '23'
+  name: USGS National Minerals
+  official_url: https://www.usgs.gov/centers/national-minerals-information-center
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.usgs.gov/centers/national-minerals-information-center
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 23'
+- source_id: nist_materials
+  domain_id: '24'
+  name: NIST Materials Data Repository
+  official_url: https://materialsdata.nist.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://materialsdata.nist.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 24'
+- source_id: nist_srd
+  domain_id: '24'
+  name: NIST Standard Reference Materials
+  official_url: https://www.nist.gov/srd/materials-0
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.nist.gov/srd/materials-0
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 24'
+- source_id: unb_cic
+  domain_id: '25'
+  name: UNB Canadian Institute for Cybersecurity
+  official_url: https://www.unb.ca/cic/datasets/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.unb.ca/cic/datasets/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 25'
+- source_id: virustotal
+  domain_id: '25'
+  name: VirusTotal
+  official_url: https://www.virustotal.com/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.virustotal.com/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 25'
+- source_id: bis_statistics
+  domain_id: '26'
+  name: BIS Statistics
+  official_url: https://www.bis.org/statistics/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.bis.org/statistics/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 26'
+- source_id: fastf1
+  domain_id: '27'
+  name: FastF1
+  official_url: https://github.com/theOehrly/Fast-F1
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://github.com/theOehrly/Fast-F1
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27'
+- source_id: fia
+  domain_id: '27'
+  name: FIA
+  official_url: https://www.fia.com/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fia.com/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27'
+- source_id: kaggle
+  domain_id: '27'
+  name: Kaggle Datasets
+  official_url: https://www.kaggle.com/datasets
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.kaggle.com/datasets
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27, 28'
+- source_id: european_data_portal
+  domain_id: '28'
+  name: European Data Portal
+  official_url: https://data.europa.eu/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.europa.eu/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 28, 29'
+- source_id: its_datahub
+  domain_id: '29'
+  name: ITS DataHub
+  official_url: https://its.dot.gov/data/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://its.dot.gov/data/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 29'
+- source_id: openstreetmap
+  domain_id: '29'
+  name: OpenStreetMap
+  official_url: https://www.openstreetmap.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.openstreetmap.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 29'
+- source_id: nrel_nsrdb
+  domain_id: '30'
+  name: NREL NSRDB
+  official_url: https://nsrdb.nrel.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://nsrdb.nrel.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 30'
