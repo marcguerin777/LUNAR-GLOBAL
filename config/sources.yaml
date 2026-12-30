@@ -1633,3 +1633,88 @@ sources:
   response_config:
     results_path: '1'
     id_field: id
+- source_id: world_bank_nuclear
+  domain_id: 09
+  name: World Bank — Production nucléaire (% total)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.ELC.NUCL.ZS
+  official_url: https://data.worldbank.org/indicator/EG.ELC.NUCL.ZS
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.ELC.NUCL.ZS — électricité nucléaire % du total
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_cereal_yield
+  domain_id: '17'
+  name: World Bank — Rendement céréales (kg/ha)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/AG.YLD.CREL.KG
+  official_url: https://data.worldbank.org/indicator/AG.YLD.CREL.KG
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank AG.YLD.CREL.KG — rendement céréales
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_electricity_access
+  domain_id: '20'
+  name: World Bank — Accès à l’électricité (%)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS
+  official_url: https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.ELC.ACCS.ZS — accès électricité
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_forest_area
+  domain_id: '21'
+  name: World Bank — Superficie forestière (km²)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2
+  official_url: https://data.worldbank.org/indicator/AG.LND.FRST.K2
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank AG.LND.FRST.K2 — superficie forestière
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_energy_use
+  domain_id: '30'
+  name: World Bank — Consommation d’énergie (kg éq. pétrole/hab)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.USE.PCAP.KG.OE
+  official_url: https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.USE.PCAP.KG.OE — consommation énergie
+  terms_url: https://data.worldbank.org/about/terms-of-use

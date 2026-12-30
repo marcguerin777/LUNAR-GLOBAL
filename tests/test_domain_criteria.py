@@ -656,3 +656,74 @@ def test_get_domain_validator_new_sources():
     assert get_domain_validator("22", "usgs_water").__class__.__name__ == "UsgsWaterValidator"
     assert get_domain_validator("27", "jolpica_f1").__class__.__name__ == "JolpicaF1Validator"
     assert get_domain_validator("29", "un_comtrade").__class__.__name__ == "UnComtradeValidator"
+
+
+# === Tests du validateur World Bank indicator data ===
+
+from lunar_global.validation.domain_criteria import WorldBankIndicatorDataValidator
+
+
+def _wb_data_record(iso3="ABW", date="2023", value=12.5, ind="EG.ELC.NUCL.ZS"):
+    return {
+        "indicator": {"id": ind, "value": "Test indicator"},
+        "country": {"id": "AW", "value": "Aruba"},
+        "countryiso3code": iso3,
+        "date": date,
+        "value": value,
+        "unit": "", "obs_status": "", "decimal": 0,
+    }
+
+
+def test_wb_indicator_data_valid():
+    records = [_wb_data_record("ABW", "2023", 12.5), _wb_data_record("AFG", "2022", 0.0)]
+    report = WorldBankIndicatorDataValidator().validate(
+        {"results": records, "domain_id": "09"})
+    assert report["status"] == "passed"
+
+
+def test_wb_indicator_data_filters_null_values():
+    records = [
+        _wb_data_record("ABW", "2023", 12.5),
+        _wb_data_record("AFG", "2023", None),  # valeur null → exclus du comptage
+    ]
+    report = WorldBankIndicatorDataValidator().validate({"results": records})
+    assert report["status"] == "passed"
+    assert report["records_count"] == 1
+
+
+def test_wb_indicator_data_only_null_fails():
+    records = [_wb_data_record("ABW", "2023", None)]
+    report = WorldBankIndicatorDataValidator().validate({"results": records})
+    assert report["status"] == "failed"
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_wb_indicator_data_bad_date_fails():
+    records = [_wb_data_record("ABW", "23-2023", 12.5)]
+    report = WorldBankIndicatorDataValidator().validate({"results": records})
+    assert "date_format" in report["failed_checks"]
+
+
+def test_wb_indicator_data_bad_value_fails():
+    records = [_wb_data_record("ABW", "2023", "not-a-number")]
+    report = WorldBankIndicatorDataValidator().validate({"results": records})
+    assert "value_numeric" in report["failed_checks"]
+
+
+def test_wb_indicator_data_bad_iso3_fails():
+    records = [_wb_data_record("TOOLONG", "2023", 12.5)]
+    report = WorldBankIndicatorDataValidator().validate({"results": records})
+    assert "iso3_format" in report["failed_checks"]
+
+
+def test_wb_indicator_data_empty_fails():
+    report = WorldBankIndicatorDataValidator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_get_domain_validator_wb_indicator_sources():
+    for sid in ("world_bank_nuclear", "world_bank_cereal_yield",
+                "world_bank_electricity_access", "world_bank_forest_area",
+                "world_bank_energy_use"):
+        v = get_domain_validator("09", sid)
+        assert v.__class__.__name__ == "WorldBankIndicatorDataValidator", sid

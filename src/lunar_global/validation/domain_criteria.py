@@ -1350,6 +1350,98 @@ class UnComtradeValidator:
         }
 
 
+class WorldBankIndicatorDataValidator:
+    """Validateur World Bank — données d'indicator (valeurs pays-année).
+
+    Utilisé pour les sources world_bank_* configurées avec un indicator
+    spécifique (ex: EG.ELC.NUCL.ZS, AG.YLD.CREL.KG).
+
+    Structure d'un record : {indicator: {id, value}, countryiso3code,
+    date (YYYY), value (numérique ou null), ...}.
+
+    Contrôles :
+    - Au moins un record avec une valeur non-nulle (données réelles)
+    - indicator.id au format World Bank
+    - countryiso3code : 3 lettres majuscules ou vide (agrégats)
+    - date : année YYYY valide
+    - value : numérique ou null
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        # Ne garder que les records avec une valeur réellement présente
+        with_values = [
+            r for r in records
+            if isinstance(r, dict) and r.get("value") not in (None, "")
+        ]
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(with_values) > 0,
+            "details": f"{len(with_values)} valeurs présentes "
+                       f"(sur {len(records)} records)",
+        }
+        if not with_values:
+            return {
+                "validator": "WorldBankIndicatorDataValidator",
+                "domain_id": catalog.get("domain_id", "?"),
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune valeur de données — validation impossible",
+            }
+        ids, bad_indicator, bad_iso3, bad_date, bad_value = (
+            [], [], [], [], []
+        )
+        for r in with_values:
+            ind = (r.get("indicator") or {}).get("id", "")
+            ids.append(f"{r.get('countryiso3code', '')}|{r.get('date', '')}|{ind}")
+            if not re.match(r"^[A-Za-z0-9._]+$", str(ind)):
+                bad_indicator.append(str(ind))
+            iso3 = str(r.get("countryiso3code", ""))
+            if iso3 and not ISO3_PATTERN.match(iso3):
+                bad_iso3.append(iso3)
+            date = str(r.get("date", ""))
+            if not re.match(r"^\d{4}$", date):
+                bad_date.append(date or "?")
+            try:
+                float(r["value"])
+            except (ValueError, TypeError):
+                bad_value.append(str(r.get("value")))
+        duplicates = len(ids) - len(set(ids))
+        checks["indicator_id_format"] = {
+            "passed": len(bad_indicator) == 0,
+            "details": f"{len(bad_indicator)} indicator.id invalides",
+            "examples": bad_indicator[:5],
+        }
+        checks["iso3_format"] = {
+            "passed": len(bad_iso3) == 0,
+            "details": f"{len(bad_iso3)} countryiso3code invalides",
+            "examples": bad_iso3[:5],
+        }
+        checks["date_format"] = {
+            "passed": len(bad_date) == 0,
+            "details": f"{len(bad_date)} dates invalides (YYYY)",
+            "examples": bad_date[:5],
+        }
+        checks["value_numeric"] = {
+            "passed": len(bad_value) == 0,
+            "details": f"{len(bad_value)} valeurs non-numériques",
+            "examples": bad_value[:5],
+        }
+        checks["id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "WorldBankIndicatorDataValidator",
+            "domain_id": catalog.get("domain_id", "?"),
+            "records_count": len(with_values), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
 # Enregistrement des validateurs stricts par domaine
 DOMAIN_VALIDATORS["05"] = NasaNtrsValidator
 DOMAIN_VALIDATORS["10"] = RcsbPdbValidator
@@ -1387,5 +1479,11 @@ def get_domain_validator(domain_id: str, source_id: str | None = None):
             return JolpicaF1Validator()
         if source_id == "un_comtrade":
             return UnComtradeValidator()
+        if source_id in (
+            "world_bank_nuclear", "world_bank_cereal_yield",
+            "world_bank_electricity_access", "world_bank_forest_area",
+            "world_bank_energy_use",
+        ):
+            return WorldBankIndicatorDataValidator()
     cls = DOMAIN_VALIDATORS.get(domain_id)
     return cls() if cls else None
