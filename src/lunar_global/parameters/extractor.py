@@ -1,7 +1,17 @@
-"""Extracteur automatique de paramètres depuis les datasets."""
+"""Extracteur automatique de paramètres depuis les datasets.
+
+Améliorations section 6 de la mission :
+- Niveaux de preuve distincts (6.1) : experimental_measured,
+  experimental_derived, computational, predicted, simulated,
+  observational, literature_reported, unknown
+- Identifiants stables avec métadonnées de domaine (6.2) pour éviter
+  les collisions sémantiques entre paramètres de même nom mais de
+  contextes différents.
+"""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +24,29 @@ from ..parsers.json_parser import JSONParser
 from ..parsers.metadata_parser import MetadataParser
 
 logger = structlog.get_logger()
+
+# Niveaux de preuve obligatoires (section 6.1)
+EVIDENCE_LEVELS = {
+    "experimental_measured",   # Mesure expérimentale directe
+    "experimental_derived",    # Dérivée d'une mesure expérimentale
+    "computational",           # Calcul numérique / simulation
+    "predicted",               # Prédiction (ex: AlphaFold)
+    "simulated",               # Données simulées
+    "observational",           # Observation (ex: données FRED)
+    "literature_reported",     # Rapporté dans la littérature
+    "unknown",                 # Niveau non déterminé
+}
+
+# Mapping des types de source vers les niveaux de preuve par défaut
+SOURCE_EVIDENCE_MAP = {
+    "rcsb_pdb": "experimental_measured",
+    "alphafold_db": "predicted",
+    "fred": "observational",
+    "zenodo": "unknown",  # Dépend du dataset
+    "materials_project": "computational",
+    "clinical_trials": "experimental_measured",
+    "ncbi": "experimental_measured",
+}
 
 
 class ParameterExtractor:
@@ -151,29 +184,53 @@ class ParameterExtractor:
         
         return parameters
     
-    def _analyze_column(self, column_name: str, series: pd.Series, domain_id: str | None) -> dict[str, Any] | None:
+    def _generate_stable_id(self, name: str, domain_id: str | None) -> str:
+        """Génère un identifiant stable incluant le domaine (section 6.2).
+
+        Évite les collisions sémantiques : 'temperature' dans le domaine 01
+        (plasma) et dans le domaine 03 (batterie) ont des identifiants
+        distincts car leurs contextes diffèrent.
+        """
+        normalized = self._normalize_name(name)
+        if domain_id:
+            return f"{domain_id}:{normalized}"
+        return normalized
+
+    def _infer_evidence_level(self, source_id: str | None, data_type: str) -> str:
+        """Infère le niveau de preuve (section 6.1)."""
+        if source_id and source_id in SOURCE_EVIDENCE_MAP:
+            return SOURCE_EVIDENCE_MAP[source_id]
+        if data_type == "numeric":
+            return "observational"
+        return "unknown"
+
+    def _analyze_column(self, column_name: str, series: pd.Series, domain_id: str | None,
+                        source_id: str | None = None) -> dict[str, Any] | None:
         """Analyse une colonne pour en extraire les paramètres."""
         # Normaliser le nom de la colonne
         normalized_name = self._normalize_name(column_name)
-        
+
         # Chercher dans les aliases connus
         known_param = self.aliases.get(normalized_name.lower())
-        
+
         # Déterminer le type de données
         data_type = self._infer_data_type(series)
-        
+
         # Essayer d'extraire l'unité
         unit = self._extract_unit(column_name, series)
-        
+
         # Calculer les statistiques
         observed_min = None
         observed_max = None
         if data_type == "numeric":
             observed_min = float(series.min()) if not series.isna().all() else None
             observed_max = float(series.max()) if not series.isna().all() else None
-        
+
+        stable_id = self._generate_stable_id(known_param or normalized_name, domain_id)
+        evidence_level = self._infer_evidence_level(source_id, data_type)
+
         return {
-            "parameter_id": f"P-{normalized_name.upper()}",
+            "parameter_id": stable_id,
             "name": known_param or normalized_name,
             "aliases": [column_name] if column_name != normalized_name else [],
             "domain_id": domain_id,
@@ -187,18 +244,27 @@ class ParameterExtractor:
             "missing_count": int(series.isna().sum()),
             "total_count": len(series),
             "evidence_type": "observed",
+            "evidence_level": evidence_level,
+            "context_metadata": {
+                "source_column": column_name,
+                "domain_id": domain_id,
+                "source_id": source_id,
+            },
             "source_column": column_name,
         }
-    
-    def _analyze_value(self, key: str, value: Any, domain_id: str | None) -> dict[str, Any] | None:
+
+    def _analyze_value(self, key: str, value: Any, domain_id: str | None,
+                       source_id: str | None = None) -> dict[str, Any] | None:
         """Analyse une valeur JSON pour en extraire les paramètres."""
         normalized_name = self._normalize_name(key)
         known_param = self.aliases.get(normalized_name.lower())
-        
+
         data_type = "numeric" if isinstance(value, (int, float)) else "string"
-        
+        stable_id = self._generate_stable_id(known_param or normalized_name, domain_id)
+        evidence_level = self._infer_evidence_level(source_id, data_type)
+
         return {
-            "parameter_id": f"P-{normalized_name.upper()}",
+            "parameter_id": stable_id,
             "name": known_param or normalized_name,
             "aliases": [key] if key != normalized_name else [],
             "domain_id": domain_id,
@@ -208,6 +274,12 @@ class ParameterExtractor:
             "data_type": data_type,
             "description": f"Champ JSON extrait de {key}",
             "evidence_type": "observed",
+            "evidence_level": evidence_level,
+            "context_metadata": {
+                "source_field": key,
+                "domain_id": domain_id,
+                "source_id": source_id,
+            },
             "source_field": key,
         }
     
