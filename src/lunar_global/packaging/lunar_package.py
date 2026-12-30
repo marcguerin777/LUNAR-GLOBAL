@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -231,24 +232,121 @@ class LunarPackageBuilder:
         self.logger.info("Criteria exported")
     
     def _export_domain_data(self) -> None:
-        """Exporte les données par domaine."""
+        """Exporte les index ET les fichiers bruts admissibles par domaine.
+
+        Seuls les fichiers réellement présents sous data/raw sont copiés. Les
+        fichiers de validation/holdout et les chemins externes sont exclus.
+        """
         exporter = DataExporter(self.package_dir / "DOMAIN_DATA")
-        
+        raw_root = Path(self.config.settings.raw_dir).resolve()
+        package_root = (self.package_dir / "DOMAIN_DATA").resolve()
+
         for domain in self.config.domains:
             domain_datasets = self.db.get_datasets_by_domain(domain.id)
-            
-            domain_data = {
-                "domain_id": domain.id,
-                "slug": domain.slug,
-                "name": domain.name,
-                "datasets": domain_datasets,
-                "parameters": [p.model_dump() for p in self.config.get_parameters_by_domain(domain.id)],
+            domain_parameters = [
+                p.model_dump() for p in self.config.get_parameters_by_domain(domain.id)
+            ]
+            copied_files: list[dict[str, Any]] = []
+            copied_paths: set[str] = set()
+            domain_dir = package_root / f"{domain.id}_{domain.slug}"
+
+            file_records = self.db.get_files_by_domain(domain.id)
+            known_keys = {
+                (item.get("source_id"), item.get("dataset_id")) for item in file_records
             }
-            
-            exporter.export_domain_data(domain.id, domain.slug, domain_data)
-        
+            # Compatibilité avec les bases legacy où seul datasets.file_path était rempli,
+            # et avec les lignes où le fichier primaire n'a pas été ajouté à la table files.
+            for item in domain_datasets:
+                key = (item.get("source_id"), item.get("dataset_id"))
+                if (
+                    key not in known_keys
+                    and item.get("file_path")
+                    and item.get("status") in {"downloaded", "parsed", "normalized", "validated", "packaged"}
+                ):
+                    file_records.append({
+                        "dataset_id": item.get("dataset_id"),
+                        "source_id": item.get("source_id"),
+                        "stored_path": item.get("file_path"),
+                        "original_name": Path(item.get("file_path") or "unknown").name,
+                        "sha256": item.get("sha256"),
+                    })
+
+            for file_record in file_records:
+                stored = file_record.get("stored_path")
+                if not stored:
+                    continue
+                source_path = Path(stored).resolve()
+                try:
+                    relative = source_path.relative_to(raw_root)
+                except ValueError:
+                    # Refuse d'embarquer des chemins externes ou des données holdout.
+                    continue
+                if not source_path.is_file() or str(relative) in copied_paths:
+                    continue
+
+                package_relative = Path(*relative.parts[1:]) if relative.parts and relative.parts[0] == domain.id else relative
+                destination = domain_dir / "raw" / package_relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_path, destination)
+                copied_paths.add(str(relative))
+                copied_files.append({
+                    "dataset_id": file_record.get("dataset_id"),
+                    "source_id": file_record.get("source_id"),
+                    "original_name": file_record.get("original_name"),
+                    "original_path": str(relative),
+                    "package_path": str(destination.relative_to(package_root)),
+                    "file_size": destination.stat().st_size,
+                    "sha256": self._sha256_file(destination),
+                    "status": "copied_and_hashed",
+                })
+
+            # Les chemins absolus locaux ne sont pas portables : le manifeste
+            # par dataset indique les chemins internes du paquet ou l'absence de copie.
+            packaged_datasets = []
+            copied_by_dataset: dict[tuple[str | None, str | None], list[dict[str, Any]]] = {}
+            for file_item in copied_files:
+                key = (file_item.get("source_id"), file_item.get("dataset_id"))
+                copied_by_dataset.setdefault(key, []).append(file_item)
+            for dataset in domain_datasets:
+                item = dict(dataset)
+                key = (item.get("source_id"), item.get("dataset_id"))
+                copied = copied_by_dataset.get(key, [])
+                local_path = item.pop("file_path", None)
+                if local_path:
+                    try:
+                        item["source_relative_path"] = str(Path(local_path).resolve().relative_to(raw_root))
+                    except (ValueError, OSError):
+                        item["source_relative_path"] = None
+                else:
+                    item["source_relative_path"] = None
+                item["package_file_paths"] = [entry.get("package_path") for entry in copied]
+                item["file_included_in_package"] = bool(copied)
+                packaged_datasets.append(item)
+
+            exporter.export_domain_data(domain.id, domain.slug, {
+                "datasets": packaged_datasets,
+                "parameters": domain_parameters,
+            })
+            files_index = domain_dir / "raw_files_manifest.json"
+            with open(files_index, "w", encoding="utf-8") as f:
+                json.dump({
+                    "domain_id": domain.id,
+                    "files_copied": len(copied_files),
+                    "files": copied_files,
+                    "note": "Only files under the configured raw-data directory are included.",
+                }, f, indent=2, ensure_ascii=False, default=str)
+
         self.logger.info("Domain data exported", domains=len(self.config.domains))
-    
+
+    @staticmethod
+    def _sha256_file(path: Path) -> str:
+        import hashlib
+        digest = hashlib.sha256()
+        with open(path, "rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
     def _export_provenance(self) -> None:
         """Exporte les informations de provenance."""
         provenance_dir = self.package_dir / "PROVENANCE"

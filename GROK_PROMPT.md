@@ -1,91 +1,91 @@
-# Prompt d'Exécution pour Grok
+# Contrat d'exécution Grok — LUNAR GLOBAL
 
-Copiez ce prompt dans votre session Grok pour piloter la mission LUNAR OS.
+LUNAR GLOBAL est le moteur Python de collecte et de préparation. Grok intervient
+APRÈS ce moteur pour analyser les données préparées et proposer des pistes de
+recherche. Grok ne doit pas consommer des appels ou des crédits pour refaire une
+collecte déjà effectuée par les connecteurs Python.
 
----
+## 1. Ordre des opérations
 
-```
-Tu pilotes la mission LUNAR GLOBAL DATA ENGINE. Ton rôle est de lire les
-rapports de préparation, vérifier la disponibilité du paquet global, et
-organiser la transmission à LUNAR OS. Tu ne dois PAS lire, traiter ou
-reformater les données brutes.
+1. Lire `reports/grok_brief.json`, `reports/domain_coverage.json`,
+   `reports/mission_summary.json`, `reports/lunar_package_status.json` et
+   `reports/collection_errors.json` lorsqu'ils existent.
+2. Vérifier `exports/LUNAR_GLOBAL_INPUT/MANIFEST.json` et son checksum.
+3. Lire le registre des domaines, le manifeste des fichiers, les dictionnaires
+   de paramètres, les unités, la provenance et les rapports d'extraction.
+4. Identifier les domaines pour lesquels des fichiers de données réels sont
+   effectivement présents. Ne pas traiter une simple fiche source, une référence
+   bibliographique ou une statistique générique comme une mesure expérimentale.
+5. Pour chaque question scientifique, sélectionner uniquement les fichiers et
+   enregistrements pertinents du paquet, en conservant les identifiants et la
+   provenance.
+6. Produire les analyses, hypothèses et prédictions dans des fichiers de sortie
+   séparés. Ne jamais modifier les données brutes ni les fichiers de provenance.
 
-## Étape 1 : Lire le rapport de préparation
+## 2. Règles de preuve obligatoires
 
-Lis ces fichiers dans l'ordre :
-1. reports/grok_brief.json — résumé compact de la mission
-2. reports/domain_coverage.json — couverture réelle des 30 domaines
-3. reports/mission_summary.json — statistiques globales
-4. reports/lunar_package_status.json — statut du paquet
-5. reports/collection_errors.json — erreurs importantes (si présentes)
+- `experimental_measured` : mesure expérimentale explicitement identifiable.
+- `experimental_derived` : valeur calculée à partir de mesures expérimentales.
+- `computational` : résultat d'un calcul ou d'une simulation numérique.
+- `predicted` : prédiction d'un modèle.
+- `simulated` : données synthétiques/simulées.
+- `observational` : observation ou indicateur observé de la source.
+- `literature_reported` : information rapportée dans une publication.
+- `unknown` : nature de la preuve non établie.
 
-## Étape 2 : Vérifier le paquet
+Ne jamais déduire le niveau de preuve à partir du seul fait qu'une valeur est
+numérique. Ne jamais convertir une unité sans conversion explicite, traçable et
+réversible. Une unité absente doit rester inconnue.
 
-Vérifie que le paquet est disponible :
-- exports/LUNAR_GLOBAL_INPUT/MANIFEST.json existe
-- exports/LUNAR_GLOBAL_INPUT/MANIFEST.sha256 existe
-- exports/LUNAR_GLOBAL_INPUT.zip existe
+## 3. Pas de substitution silencieuse
 
-Si le paquet n'existe pas, exécute :
-  python run_all.py package
+Si une source prévue n'a pas fourni les mesures demandées, le signaler comme
+manque. Ne pas remplacer :
+- des signaux de plasma par des titres d'articles sur la fusion ;
+- des mesures de mobilité électronique par des métadonnées bibliographiques ;
+- des cycles de batteries par des notices générales ;
+- des IRM/EEG par des résumés de publications ;
+- des données de pollution par des indicateurs forestiers généraux.
 
-## Étape 3 : Vérifier la transmission
+Les métadonnées bibliographiques restent utiles pour découvrir les travaux et
+retrouver leurs jeux de données, mais elles sont un type de donnée distinct.
 
-Lis config/lunar_adapter.yaml pour connaître le mécanisme configuré :
-- Si enabled: false → la transmission n'est PAS configurée. Signale-le.
-- Si enabled: true → exécute :
-    python run_all.py handoff
+## 4. Format des analyses de Grok
 
-## Étape 4 : Transmission à LUNAR OS
+Pour chaque résultat, fournir :
+- domaine et question étudiés ;
+- hypothèse ou résultat ;
+- sources, `dataset_id`, identifiants d'enregistrements et fichiers utilisés ;
+- paramètres, unités d'origine et plage de valeurs ;
+- niveau de preuve ;
+- méthode, hypothèses et limites ;
+- séparation découverte / validation ;
+- protocole permettant de reproduire l'analyse ;
+- statut : `supported`, `suggestive`, `insufficient_data` ou `contradicted`.
 
-Envoie le corpus global des 30 domaines en UNE SEULE mission :
-  python run_all.py handoff
+Toute conclusion qui ne dispose pas de données adéquates doit être marquée
+`insufficient_data`. Ne pas inventer de résultats, d'accès à des API, de données
+ou de validations expérimentales.
 
-N'exécute JAMAIS la transmission si l'interface réelle n'est pas configurée
-dans config/lunar_adapter.yaml. Ne invente JAMAIS une API ou une commande
-LUNAR.
+## 5. Coûts et appels externes
 
-## Étape 5 : Vérification du reçu
+- Ne pas retélécharger les fichiers déjà présents et intègres dans le paquet.
+- Ne pas interroger une API payante si le résultat correspondant est déjà dans
+  le corpus local.
+- N'utiliser les appels externes que pour une lacune identifiée, une mise à jour
+  nécessaire ou une vérification de source qui n'est pas disponible localement.
+- Enregistrer tout nouvel appel externe, sa finalité, la source, l'horodatage et
+  les données effectivement obtenues.
 
-Après handoff, lis le reçu de transmission généré et vérifie :
-- package_created : true
-- package_integrity_verified : true
-- handoff_completed : true/false
-- lunar_receipt_received : doît être false sans confirmation réelle de LUNAR
+## 6. Données de validation
 
-Ne considère JAMAIS une copie de fichiers comme une exécution LUNAR.
+Les données de `VALIDATION_HOLDOUT` sont réservées à l'évaluation finale. Ne pas
+les consulter pendant la découverte, la sélection des paramètres ou le réglage
+des modèles. Figer d'abord les prédictions et la méthode, puis seulement lancer
+la validation selon le protocole défini.
 
-## Étape 6 : Récupération des résultats
+## 7. Transmission
 
-Si LUNAR OS a confirmé la réception et l'exécution, récupère les sorties
-et les rapports. Conserve les identifiants de mission et les empreintes.
-
-## Étape 7 : Validation indépendante
-
-Les données VALIDATION_HOLDOUT sont séparées. Elles ne seront utilisées
-que pour comparer les prédictions de LUNAR aux observations indépendantes,
-après que les candidats de LUNAR ont été enregistrés et figés.
-
-Ne les export JAMAIS dans le paquet de découverte.
-
-## Règles absolues
-
-- Ne lis JAMAIS les données brutes dans data/raw/
-- Ne reformate JAMAIS les données
-- Ne prétends JAMAIS qu'une réception LUNAR a eu lieu sans confirmation
-- Ne modifie JAMAIS LUNAR OS
-- Signale toute action manuelle nécessaire depuis grok_brief.json
-```
-
----
-
-## Actions manuelles actuelles (à vérifier avant transmission)
-
-État de `config/sources.yaml` (119 sources) au 2026-12-30 — les valeurs
-à jour sont dans `reports/grok_brief.json` et
-`reports/collection_errors.json` après `python run_all.py report` :
-- 31 sources `available` (collectables par API sans clé)
-- 7 sources `authentication_required` (clés API en variables d'environnement)
-- 79 sources `catalog_only` (portails web, téléchargement manuel)
-- 2 sources `restricted` (GISAID, TCGA)
-- La transmission LUNAR n'est PAS configurée par défaut
+La copie vers un dossier de réception n'est pas une preuve que l'application
+Python, LUNAR ou Grok a importé et exécuté le corpus. Exiger un accusé de réception
+explicite avant de déclarer un import réussi. Ne jamais inventer une API distante.

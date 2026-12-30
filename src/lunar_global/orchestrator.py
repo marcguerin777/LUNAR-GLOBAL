@@ -214,7 +214,7 @@ class Orchestrator:
             raise
 
     def _run_collector_cycle(self, collector: Any, source: Any, profile: str,
-                             output_dir: Path) -> dict[str, Any]:
+                             output_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
         """Exécute le cycle complet de collecte pour une source (parties 2, 4.1).
 
         Corrections phase 2 :
@@ -234,6 +234,7 @@ class Orchestrator:
             "datasets_discovered": 0,
             "metadata_fetched": 0,
             "datasets_downloaded": 0,
+            "datasets_reused": 0,
             "files_integrity_verified": 0,
         }
 
@@ -354,7 +355,54 @@ class Orchestrator:
 
         for dataset_id in datasets_to_process:
             try:
-                # Récupérer les métadונות UNE SEULE FOIS
+                # Reprise incrémentale : réutilise un fichier déjà téléchargé si
+                # son chemin existe et si son SHA-256 local correspond à SQLite.
+                # --force-refresh permet de forcer une nouvelle version.
+                if not force_refresh and profile_cfg["download"]:
+                    cached = self.db.get_dataset_record(source.source_id, dataset_id)
+                    cached_path = Path(cached.get("file_path", "")) if cached else None
+                    expected_hash = cached.get("sha256") if cached else None
+                    if (
+                        cached
+                        and cached.get("status") == "downloaded"
+                        and cached_path is not None
+                        and expected_hash
+                    ):
+                        cached_files = self.db.get_files_by_dataset(source.source_id, dataset_id)
+                        if not cached_files:
+                            cached_files = [{"stored_path": str(cached_path), "sha256": expected_hash}]
+                        checked_files = []
+                        all_cached_files_valid = bool(cached_files)
+                        for cached_file in cached_files:
+                            stored_path = cached_file.get("stored_path")
+                            expected_file_hash = cached_file.get("sha256")
+                            if not stored_path or not expected_file_hash:
+                                all_cached_files_valid = False
+                                break
+                            local_file = Path(stored_path)
+                            integrity = self.integrity_checker.check_file(local_file)
+                            if not integrity.get("valid") or integrity.get("actual_hash") != expected_file_hash:
+                                all_cached_files_valid = False
+                                break
+                            checked_files.append({
+                                "file_path": str(local_file),
+                                "sha256": integrity.get("actual_hash"),
+                            })
+                        if all_cached_files_valid and checked_files:
+                            cycle["datasets_reused"] += 1
+                            cycle["files_integrity_verified"] += len(checked_files)
+                            cycle["steps"].append({
+                                "step": "cache_reuse",
+                                "dataset_id": dataset_id,
+                                "status": "completed",
+                                "files": checked_files,
+                                "metadata_refetched": False,
+                                "download_repeated": False,
+                            })
+                            continue
+
+                # Métadonnées récupérées seulement si le cache local est absent,
+                # invalide ou si l'opérateur demande un rafraîchissement forcé.
                 meta_result = collector.fetch_metadata(dataset_id)
                 if not meta_result.success:
                     cycle["steps"].append({"step": "metadata", "dataset_id": dataset_id,
@@ -478,7 +526,8 @@ class Orchestrator:
         return cycle
 
     def collect(self, profile: str = "sample", domain_ids: list[str] | None = None,
-                source_ids: list[str] | None = None) -> dict[str, Any]:
+                source_ids: list[str] | None = None,
+                force_refresh: bool = False) -> dict[str, Any]:
         """Lance la collecte avec statistiques séparées par étape (2.4, 2.5).
 
         Corrections phase 2 :
@@ -490,14 +539,17 @@ class Orchestrator:
         - Politique de statuts claire (completed/partial/failed/blocked)
         """
         self.logger.info("Starting data collection", profile=profile,
-                         domains=domain_ids)
+                         domains=domain_ids, force_refresh=force_refresh)
 
         if profile not in COLLECTION_PROFILES:
             return {"status": "failed", "error": f"Unknown profile: {profile}. "
                                                  f"Available: {list(COLLECTION_PROFILES.keys())}"}
 
         checkpoint_id = f"collect-{profile}-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
-        self.checkpoint.create_checkpoint(checkpoint_id, "collect", {"profile": profile})
+        self.checkpoint.create_checkpoint(
+            checkpoint_id, "collect",
+            {"profile": profile, "force_refresh": force_refresh},
+        )
 
         # Point 5 de la revue : réinitialiser le volume GLOBAL partagé
         # au début de chaque collecte
@@ -525,6 +577,7 @@ class Orchestrator:
                 "ids_extracted": 0,
                 "metadata_fetched": 0,
                 "datasets_downloaded": 0,
+                "datasets_reused": 0,
                 "files_integrity_verified": 0,
                 "sources_skipped": 0,
                 "errors": [],
@@ -576,7 +629,9 @@ class Orchestrator:
                     continue
 
                 results["sources_queried"] += 1
-                cycle = self._run_collector_cycle(collector, source, profile, raw_dir)
+                cycle = self._run_collector_cycle(
+                    collector, source, profile, raw_dir, force_refresh=force_refresh
+                )
                 results["cycles"].append(cycle)
 
                 # Agrégation des statistiques séparées
@@ -593,6 +648,7 @@ class Orchestrator:
                 results["ids_extracted"] += ids_count
                 results["metadata_fetched"] += cycle.get("metadata_fetched", 0)
                 results["datasets_downloaded"] += cycle.get("datasets_downloaded", 0)
+                results["datasets_reused"] += cycle.get("datasets_reused", 0)
                 results["files_integrity_verified"] += cycle.get(
                     "files_integrity_verified", 0
                 )
@@ -702,7 +758,7 @@ class Orchestrator:
             raise
 
     def prepare(self) -> dict[str, Any]:
-        """Prépare les données : extraction des paramètres depuis les fichiers réels."""
+        """Extrait les champs scientifiques et conserve un rapport fichier par fichier."""
         self.logger.info("Preparing data")
 
         checkpoint_id = f"prepare-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
@@ -712,41 +768,88 @@ class Orchestrator:
             raw_dir = Path(self.config.settings.raw_dir)
             extracted_files = 0
             extracted_parameters = 0
+            failed_files = 0
+            empty_files = 0
+            file_reports: list[dict[str, Any]] = []
 
+            supported = {".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".parquet"}
             if raw_dir.exists():
-                for file_path in raw_dir.rglob("*"):
-                    if file_path.is_file() and file_path.suffix.lower() in (
-                        ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".parquet"
-                    ):
-                        # Extraire domain_id et source_id depuis le chemin relatif
-                        # Structure : raw_dir/domain_id/source_id/fichier
-                        rel_path = file_path.relative_to(raw_dir)
-                        path_parts = rel_path.parts
-                        domain_id = path_parts[0] if len(path_parts) > 0 else "unknown"
-                        source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
-                        params = self.parameter_extractor.extract_from_file(
-                            file_path,
-                            domain_id=domain_id,
-                            source_id=source_id,
-                        )
-                        for param in params:
-                            self.parameter_dictionary.add_parameter(param)
-                            extracted_parameters += 1
-                        extracted_files += 1
+                for file_path in sorted(raw_dir.rglob("*")):
+                    if not file_path.is_file() or file_path.suffix.lower() not in supported:
+                        continue
+
+                    # Structure attendue : raw_dir/domain_id/source_id/fichier
+                    rel_path = file_path.relative_to(raw_dir)
+                    path_parts = rel_path.parts
+                    domain_id = path_parts[0] if len(path_parts) > 0 else "unknown"
+                    source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
+
+                    extraction = self.parameter_extractor.extract_from_file_with_report(
+                        file_path, domain_id=domain_id, source_id=source_id
+                    )
+                    extracted_files += 1
+                    file_reports.append({
+                        key: value for key, value in extraction.items() if key != "parameters"
+                    })
+
+                    if extraction["status"] == "failed":
+                        failed_files += 1
+                        continue
+                    if extraction["status"] == "no_parameters":
+                        empty_files += 1
+                        continue
+
+                    for param in extraction["parameters"]:
+                        self.parameter_dictionary.add_parameter(param)
+                        extracted_parameters += 1
 
             stats = self.db.get_statistics()
-            results = {
+            status = "completed"
+            if failed_files or empty_files:
+                status = "completed_with_warnings"
+            if extracted_files == 0:
+                status = "not_run"
+
+            report = {
                 "prepared_at": datetime.utcnow().isoformat(),
+                "status": status,
+                "files_scanned": extracted_files,
+                "files_failed": failed_files,
+                "files_without_extractable_parameters": empty_files,
+                "parameter_fields_extracted": extracted_parameters,
+                "files": file_reports,
+                "evidence_policy": (
+                    "Numeric values are not automatically classified as experimental or observational. "
+                    "Unknown source evidence remains unknown; units are retained only when explicit."
+                ),
+            }
+            report_dir = Path(self.config.settings.metadata_dir)
+            report_dir.mkdir(parents=True, exist_ok=True)
+            report_path = report_dir / "parameter_extraction_report.json"
+            with open(report_path, "w", encoding="utf-8") as f:
+                json.dump(report, f, indent=2, ensure_ascii=False, default=str)
+
+            results = {
+                "prepared_at": report["prepared_at"],
                 "files_processed": extracted_files,
+                "files_failed": failed_files,
+                "files_without_extractable_parameters": empty_files,
                 "parameters_extracted": extracted_parameters,
+                "extraction_report": str(report_path),
                 "dictionary_stats": self.parameter_dictionary.get_statistics(),
                 "statistics": stats,
-                "status": "completed",
+                "status": status,
             }
 
             self.checkpoint.complete_checkpoint(checkpoint_id)
-            self.logger.info("Data preparation completed",
-                             files=extracted_files, parameters=extracted_parameters)
+            self.logger.info(
+                "Data preparation completed",
+                files=extracted_files,
+                parameters=extracted_parameters,
+                failed_files=failed_files,
+                empty_files=empty_files,
+                status=status,
+            )
             return results
 
         except Exception as e:
@@ -1126,6 +1229,10 @@ def main() -> None:
     collect_parser.add_argument("--profile", choices=list(COLLECTION_PROFILES.keys()),
                                 default="sample", help="Collection profile (default: sample)")
     collect_parser.add_argument("--domains", nargs="+", help="Domain IDs to collect")
+    collect_parser.add_argument(
+        "--force-refresh", action="store_true",
+        help="Redownload known datasets even when the local SHA-256 is valid",
+    )
 
     update_parser = subparsers.add_parser(
         "update", help="Incremental update: collect only new or stale sources")
@@ -1162,7 +1269,8 @@ def main() -> None:
         elif args.command == "check-sources":
             result = orchestrator.check_sources()
         elif args.command == "collect":
-            result = orchestrator.collect(profile=args.profile, domain_ids=args.domains)
+            result = orchestrator.collect(profile=args.profile, domain_ids=args.domains,
+                                          force_refresh=args.force_refresh)
         elif args.command == "update":
             result = orchestrator.update(profile=args.profile,
                                          max_age_hours=args.max_age_hours)
