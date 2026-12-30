@@ -7,7 +7,7 @@ from typing import Any
 
 import structlog
 
-from ..hashing import calculate_sha256, verify_file_integrity
+from ..hashing import calculate_sha256
 
 logger = structlog.get_logger()
 

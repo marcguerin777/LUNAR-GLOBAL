@@ -15,8 +15,7 @@ import math
 import re
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
-from typing import Any, Iterable
+from typing import Any
 
 import pandas as pd
 import structlog

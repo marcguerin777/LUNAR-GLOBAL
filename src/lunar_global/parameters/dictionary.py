@@ -8,7 +8,7 @@ from typing import Any
 
 import structlog
 
-from ..configuration import Configuration, Parameter
+from ..configuration import Configuration
 
 logger = structlog.get_logger()
 
