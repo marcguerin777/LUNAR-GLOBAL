@@ -241,13 +241,13 @@ class GenericRestCollector(BaseCollector):
             )
 
         strategy = self._get_pagination_strategy()
-        query = query or {}
+        query = {**self.response_config.get("params", {}), **(query or {})}
         max_pages = max_pages or self.pagination_config.get("max_pages", 20)
 
         all_results: list[Any] = []
         seen_ids: set[str] = set()
         pages_fetched = 0
-        current_url = self.source.api_url
+        current_url = self.response_config.get("search_url") or self.source.api_url
         base_params = dict(query)
         cursor_value: Any = None
 
@@ -264,7 +264,7 @@ class GenericRestCollector(BaseCollector):
                     page_params = self._build_page_params(page, strategy, base_params)
 
                 params, headers = self._apply_auth(page_params, {})
-                request_url = current_url if strategy == "next_url" else self.source.api_url
+                request_url = current_url if strategy == "next_url" else (self.response_config.get("search_url") or self.source.api_url)
 
                 response = self._make_request("GET", request_url,
                                               params=params, headers=headers)

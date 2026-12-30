@@ -1,0 +1,1779 @@
+{
+  "domain_id": "07",
+  "slug": "trapped_ions_quantum",
+  "generated_at": "2026-12-30T19:51:56.505187+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "07",
+    "slug": "trapped_ions_quantum",
+    "name": "Ions piégés et informatique quantique",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur les ions piégés, états quantiques, fidelité",
+    "sources": [
+      "eth_tiqi",
+      "nist_data",
+      "zenodo",
+      "eth_research"
+    ],
+    "parameters": [
+      "quantum_states",
+      "fidelity",
+      "errors",
+      "counts",
+      "transitions",
+      "coherence_time",
+      "trap_geometry",
+      "noise",
+      "control_parameters"
+    ],
+    "criteria": [
+      "gate_fidelity",
+      "coherence_time",
+      "error_rate"
+    ],
+    "research_goals": [
+      "Fidélité des opérations",
+      "Réduction des erreurs",
+      "Stabilité",
+      "Temps de cohérence",
+      "Robustesse aux perturbations",
+      "Efficacité de correction d'erreurs"
+    ],
+    "validation_method": "Prédire des résultats expérimentaux non utilisés et comparer aux protocoles de référence.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Fidélité des opérations",
+    "Réduction des erreurs",
+    "Stabilité",
+    "Temps de cohérence",
+    "Robustesse aux perturbations",
+    "Efficacité de correction d'erreurs"
+  ],
+  "expected_parameters": [
+    "quantum_states",
+    "fidelity",
+    "errors",
+    "counts",
+    "transitions",
+    "coherence_time",
+    "trap_geometry",
+    "noise",
+    "control_parameters"
+  ],
+  "expected_criteria": [
+    "gate_fidelity",
+    "coherence_time",
+    "error_rate"
+  ],
+  "validation_method": "Prédire des résultats expérimentaux non utilisés et comparer aux protocoles de référence.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "eth_tiqi",
+      "name": "ETH Zurich TIQI Public Datasets",
+      "configured_status": "catalog_only",
+      "capability_status": "verified_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "zenodo",
+      "name": "Zenodo",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "eth_research",
+      "name": "ETH Research Collection",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "eth_tiqi"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Error correction of a logical grid state qubit",
+      "requested_url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data_Brennan.zip",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "evidence_type": "experimental_measured",
+      "fit": "raw trapped-ion/quantum measurements; not a universal gate-fidelity benchmark",
+      "attempted_at": "2026-12-30T19:40:32.826803+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "final_url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data_Brennan.zip",
+      "retrieved_at": "2026-12-30T19:40:33.432894+00:00",
+      "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/data_Brennan.zip",
+      "sha256": "d90ca00d5d7ed29f67a1af9a3361ac889744f59f1a564cb7b65b585a4fee2710",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 550101,
+      "files": [
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/data_Brennan.zip",
+          "sha256": "d90ca00d5d7ed29f67a1af9a3361ac889744f59f1a564cb7b65b585a4fee2710",
+          "size_bytes": 550101,
+          "role": "original_download"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig2/Z_L.txt",
+          "sha256": "0a1bd786caafdd7ede9c6adbe95f1eda8df3f2ffa9d560e6a32ff2ae4da48fd1",
+          "size_bytes": 375981,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig2/S_z.txt",
+          "sha256": "81a84ff07a131a6a7d0b79ae8bc04f2f6537a82ff9f6483a14c2f6af312a05d5",
+          "size_bytes": 186915,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_stab_on.txt",
+          "sha256": "8a199666f96744d43198e9a3316c2ca4a35f7ed03cd59c17c41210e979d3a6b6",
+          "size_bytes": 98972,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_conv.txt",
+          "sha256": "0a65fe9fc2ebcbcc80c4e021dd1bb7551597e52f67c41899cf883bf7694f7d6d",
+          "size_bytes": 405638,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_stab_on.txt",
+          "sha256": "30d45ad5a71ce568e65bb9a0a8a7e094b1671a7e385270fbb306ef7349486a64",
+          "size_bytes": 99755,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_conv.txt",
+          "sha256": "8f74ac16919792569d4ac88c482f71c168ec64b2f4708e2d1876b785a8c03fcd",
+          "size_bytes": 404733,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_stab_off.txt",
+          "sha256": "53054eccdf105939e6dc4f9e7ae851593c8045da635367c67a4d49438d8d3f4f",
+          "size_bytes": 91030,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_stab_off.txt",
+          "sha256": "93f4a068746b68030123a5868882239a9dfc8019c848e89734318dfc900d01c7",
+          "size_bytes": 90910,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Y_stab_off.txt",
+          "sha256": "3d934ac3fecb166f31b1655ff5f1e83849d9437686aae2d46b1315268b8875f5",
+          "size_bytes": 77860,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_X_stab_on.txt",
+          "sha256": "c77ebae1fc51b9ef8eec930c7544812becd70dab674a65ef8024ccba9fc678ef",
+          "size_bytes": 85490,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_X_stab_off.txt",
+          "sha256": "3512b4058478b0a60eacdc67b777ddb955724ada8745802b5326c3a2ea3f24dd",
+          "size_bytes": 78224,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_X_stab_on.txt",
+          "sha256": "b760c9a65e852505621250f30ab63900e4c00d8a8e49c46f04a0e56a29719db5",
+          "size_bytes": 84974,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Y_stab_on.txt",
+          "sha256": "a34abc4f3fab989e29ad48b31adbd023f30c47de49486076107735df67b1707a",
+          "size_bytes": 85619,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Y_stab_off.txt",
+          "sha256": "b2a2faf4dbaa3bad1e4865c108694c575b4550d6663e61fbd888df5bffd99ff5",
+          "size_bytes": 78357,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Z_stab_on.txt",
+          "sha256": "0f918606c4bef94a2fc40d5d02febbfa44e395bc2b3d6996488baa3c0ff722a2",
+          "size_bytes": 84546,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Z_stab_on.txt",
+          "sha256": "94152c79f03fb8404f957c113a2a6436e7e44bd14ee936a36e1e5268f498e269",
+          "size_bytes": 83842,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_X_stab_off.txt",
+          "sha256": "37e9b2be7568ea2a4db6185a4b870b5bdbc4dc5e109a91715c8035318970eb91",
+          "size_bytes": 77962,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Z_stab_off.txt",
+          "sha256": "952ea1426ffc0c181f23339eaef4ea4555ff7328cc55f1fd330f270e465dc513",
+          "size_bytes": 77886,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Y_stab_on.txt",
+          "sha256": "deb42865009f65887f1af27458250b20a448f6074d148f172c1911f2b77a4b86",
+          "size_bytes": 84229,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Z_stab_off.txt",
+          "sha256": "eefc48d73b0f249ab25141de8395259a6f6cb088f4c1a41e8a5b029863cc2f4a",
+          "size_bytes": 77478,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/README.txt",
+          "sha256": "d37f614f4cf217e3786509bf3bf590afb2ef4451066474a914a9d815c63281a1",
+          "size_bytes": 3569,
+          "role": "unpacked_archive_member"
+        }
+      ],
+      "extracted_files": 21
+    },
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Encoding a qubit in a trapped-ion mechanical oscillator",
+      "requested_url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data.zip",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "evidence_type": "experimental_measured",
+      "fit": "relevant trapped-ion experiment data; retain source paper and thresholding details",
+      "attempted_at": "2026-12-30T19:40:33.694674+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/zip",
+      "final_url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data.zip",
+      "retrieved_at": "2026-12-30T19:40:33.772102+00:00",
+      "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/data.zip",
+      "sha256": "1c4000816503d5abfc376b4879a409dd63e327b4efbe5930dc5ea0bd4bb927eb",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 15186,
+      "files": [
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/data.zip",
+          "sha256": "1c4000816503d5abfc376b4879a409dd63e327b4efbe5930dc5ea0bd4bb927eb",
+          "size_bytes": 15186,
+          "role": "original_download"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ContinousRotationsFig3ab.csv",
+          "sha256": "6b2b1124142555a9a0beab373b35a818bded04c7317bcd4dc1b8b75f9ff07d81",
+          "size_bytes": 3770,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1bRawMeas.csv",
+          "sha256": "e32efb23d8d34c0ef4633697e14ef26dca09996c55bdd72aa13f9e81451451d9",
+          "size_bytes": 5625,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cMomentumRawMeas.csv",
+          "sha256": "8b2132af14a16f76a53ca9ea8cb128d166dac68d8969e579b577bed406e9b2c8",
+          "size_bytes": 3760,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cPositionRawMeas.csv",
+          "sha256": "e28f7cddfe8a3786f7818b860692190df78aaef8897ed6112bfb3351f6cc1f21",
+          "size_bytes": 4732,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig2MeasuredStatesTraces.csv",
+          "sha256": "6e1e6fca114c2d78d605a21b4e9638599cae5a9992c65f0fd64df6cf7a87e008",
+          "size_bytes": 23421,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ProcessTomographyInputOutpusFig4.csv",
+          "sha256": "4d408ed7b88729c337236d2688f485c0114b0643d1a38fc16cf3b1aabd12f84b",
+          "size_bytes": 3903,
+          "role": "unpacked_archive_member"
+        },
+        {
+          "path": "data/raw/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/readme.txt",
+          "sha256": "74a07a9c2aaf16b7e7f35fa7825bffa19bcc393d16719e0a1ac02b1f34030f4a",
+          "size_bytes": 2509,
+          "role": "unpacked_archive_member"
+        }
+      ],
+      "extracted_files": 7
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator",
+      "source_id": "eth_tiqi",
+      "domain_id": "07",
+      "name": "ETH TIQI — Encoding a qubit in a trapped-ion mechanical oscillator",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data.zip",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:40:33.780191",
+      "file_size": 15186,
+      "sha256": "1c4000816503d5abfc376b4879a409dd63e327b4efbe5930dc5ea0bd4bb927eb",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_0_data.zip__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "data.zip",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/data.zip",
+          "size_bytes": 15186,
+          "recorded_sha256": "1c4000816503d5abfc376b4879a409dd63e327b4efbe5930dc5ea0bd4bb927eb",
+          "actual_sha256": "1c4000816503d5abfc376b4879a409dd63e327b4efbe5930dc5ea0bd4bb927eb",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_1_ContinousRotationsFig3ab.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "ContinousRotationsFig3ab.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ContinousRotationsFig3ab.csv",
+          "size_bytes": 3770,
+          "recorded_sha256": "6b2b1124142555a9a0beab373b35a818bded04c7317bcd4dc1b8b75f9ff07d81",
+          "actual_sha256": "6b2b1124142555a9a0beab373b35a818bded04c7317bcd4dc1b8b75f9ff07d81",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_2_Fig1bRawMeas.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "Fig1bRawMeas.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1bRawMeas.csv",
+          "size_bytes": 5625,
+          "recorded_sha256": "e32efb23d8d34c0ef4633697e14ef26dca09996c55bdd72aa13f9e81451451d9",
+          "actual_sha256": "e32efb23d8d34c0ef4633697e14ef26dca09996c55bdd72aa13f9e81451451d9",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_3_Fig1cMomentumRawMeas.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "Fig1cMomentumRawMeas.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cMomentumRawMeas.csv",
+          "size_bytes": 3760,
+          "recorded_sha256": "8b2132af14a16f76a53ca9ea8cb128d166dac68d8969e579b577bed406e9b2c8",
+          "actual_sha256": "8b2132af14a16f76a53ca9ea8cb128d166dac68d8969e579b577bed406e9b2c8",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_4_Fig1cPositionRawMeas.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "Fig1cPositionRawMeas.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cPositionRawMeas.csv",
+          "size_bytes": 4732,
+          "recorded_sha256": "e28f7cddfe8a3786f7818b860692190df78aaef8897ed6112bfb3351f6cc1f21",
+          "actual_sha256": "e28f7cddfe8a3786f7818b860692190df78aaef8897ed6112bfb3351f6cc1f21",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_5_Fig2MeasuredStatesTraces.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "Fig2MeasuredStatesTraces.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig2MeasuredStatesTraces.csv",
+          "size_bytes": 23421,
+          "recorded_sha256": "6e1e6fca114c2d78d605a21b4e9638599cae5a9992c65f0fd64df6cf7a87e008",
+          "actual_sha256": "6e1e6fca114c2d78d605a21b4e9638599cae5a9992c65f0fd64df6cf7a87e008",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_6_ProcessTomographyInputOutpusFig4.csv__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "ProcessTomographyInputOutpusFig4.csv",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ProcessTomographyInputOutpusFig4.csv",
+          "size_bytes": 3903,
+          "recorded_sha256": "4d408ed7b88729c337236d2688f485c0114b0643d1a38fc16cf3b1aabd12f84b",
+          "actual_sha256": "4d408ed7b88729c337236d2688f485c0114b0643d1a38fc16cf3b1aabd12f84b",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator_7_readme.txt__eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator__eth_tiqi",
+          "original_name": "readme.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/readme.txt",
+          "size_bytes": 2509,
+          "recorded_sha256": "74a07a9c2aaf16b7e7f35fa7825bffa19bcc393d16719e0a1ac02b1f34030f4a",
+          "actual_sha256": "74a07a9c2aaf16b7e7f35fa7825bffa19bcc393d16719e0a1ac02b1f34030f4a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    },
+    {
+      "dataset_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit",
+      "source_id": "eth_tiqi",
+      "domain_id": "07",
+      "name": "ETH TIQI — Error correction of a logical grid state qubit",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data_Brennan.zip",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:40:33.529998",
+      "file_size": 550101,
+      "sha256": "d90ca00d5d7ed29f67a1af9a3361ac889744f59f1a564cb7b65b585a4fee2710",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_0_data_Brennan.zip__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "data_Brennan.zip",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/data_Brennan.zip",
+          "size_bytes": 550101,
+          "recorded_sha256": "d90ca00d5d7ed29f67a1af9a3361ac889744f59f1a564cb7b65b585a4fee2710",
+          "actual_sha256": "d90ca00d5d7ed29f67a1af9a3361ac889744f59f1a564cb7b65b585a4fee2710",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_1_Z_L.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "Z_L.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig2/Z_L.txt",
+          "size_bytes": 375981,
+          "recorded_sha256": "0a1bd786caafdd7ede9c6adbe95f1eda8df3f2ffa9d560e6a32ff2ae4da48fd1",
+          "actual_sha256": "0a1bd786caafdd7ede9c6adbe95f1eda8df3f2ffa9d560e6a32ff2ae4da48fd1",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_2_S_z.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_z.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig2/S_z.txt",
+          "size_bytes": 186915,
+          "recorded_sha256": "81a84ff07a131a6a7d0b79ae8bc04f2f6537a82ff9f6483a14c2f6af312a05d5",
+          "actual_sha256": "81a84ff07a131a6a7d0b79ae8bc04f2f6537a82ff9f6483a14c2f6af312a05d5",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_3_S_z_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_z_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_stab_on.txt",
+          "size_bytes": 98972,
+          "recorded_sha256": "8a199666f96744d43198e9a3316c2ca4a35f7ed03cd59c17c41210e979d3a6b6",
+          "actual_sha256": "8a199666f96744d43198e9a3316c2ca4a35f7ed03cd59c17c41210e979d3a6b6",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_4_S_z_conv.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_z_conv.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_conv.txt",
+          "size_bytes": 405638,
+          "recorded_sha256": "0a65fe9fc2ebcbcc80c4e021dd1bb7551597e52f67c41899cf883bf7694f7d6d",
+          "actual_sha256": "0a65fe9fc2ebcbcc80c4e021dd1bb7551597e52f67c41899cf883bf7694f7d6d",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_5_S_x_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_x_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_stab_on.txt",
+          "size_bytes": 99755,
+          "recorded_sha256": "30d45ad5a71ce568e65bb9a0a8a7e094b1671a7e385270fbb306ef7349486a64",
+          "actual_sha256": "30d45ad5a71ce568e65bb9a0a8a7e094b1671a7e385270fbb306ef7349486a64",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_6_S_x_conv.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_x_conv.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_conv.txt",
+          "size_bytes": 404733,
+          "recorded_sha256": "8f74ac16919792569d4ac88c482f71c168ec64b2f4708e2d1876b785a8c03fcd",
+          "actual_sha256": "8f74ac16919792569d4ac88c482f71c168ec64b2f4708e2d1876b785a8c03fcd",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_7_S_z_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_z_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_z_stab_off.txt",
+          "size_bytes": 91030,
+          "recorded_sha256": "53054eccdf105939e6dc4f9e7ae851593c8045da635367c67a4d49438d8d3f4f",
+          "actual_sha256": "53054eccdf105939e6dc4f9e7ae851593c8045da635367c67a4d49438d8d3f4f",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_8_S_x_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "S_x_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig3/S_x_stab_off.txt",
+          "size_bytes": 90910,
+          "recorded_sha256": "93f4a068746b68030123a5868882239a9dfc8019c848e89734318dfc900d01c7",
+          "actual_sha256": "93f4a068746b68030123a5868882239a9dfc8019c848e89734318dfc900d01c7",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_9_square_Y_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_Y_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Y_stab_off.txt",
+          "size_bytes": 77860,
+          "recorded_sha256": "3d934ac3fecb166f31b1655ff5f1e83849d9437686aae2d46b1315268b8875f5",
+          "actual_sha256": "3d934ac3fecb166f31b1655ff5f1e83849d9437686aae2d46b1315268b8875f5",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_10_hex_X_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_X_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_X_stab_on.txt",
+          "size_bytes": 85490,
+          "recorded_sha256": "c77ebae1fc51b9ef8eec930c7544812becd70dab674a65ef8024ccba9fc678ef",
+          "actual_sha256": "c77ebae1fc51b9ef8eec930c7544812becd70dab674a65ef8024ccba9fc678ef",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_11_hex_X_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_X_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_X_stab_off.txt",
+          "size_bytes": 78224,
+          "recorded_sha256": "3512b4058478b0a60eacdc67b777ddb955724ada8745802b5326c3a2ea3f24dd",
+          "actual_sha256": "3512b4058478b0a60eacdc67b777ddb955724ada8745802b5326c3a2ea3f24dd",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_12_square_X_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_X_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_X_stab_on.txt",
+          "size_bytes": 84974,
+          "recorded_sha256": "b760c9a65e852505621250f30ab63900e4c00d8a8e49c46f04a0e56a29719db5",
+          "actual_sha256": "b760c9a65e852505621250f30ab63900e4c00d8a8e49c46f04a0e56a29719db5",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_13_hex_Y_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_Y_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Y_stab_on.txt",
+          "size_bytes": 85619,
+          "recorded_sha256": "a34abc4f3fab989e29ad48b31adbd023f30c47de49486076107735df67b1707a",
+          "actual_sha256": "a34abc4f3fab989e29ad48b31adbd023f30c47de49486076107735df67b1707a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_14_hex_Y_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_Y_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Y_stab_off.txt",
+          "size_bytes": 78357,
+          "recorded_sha256": "b2a2faf4dbaa3bad1e4865c108694c575b4550d6663e61fbd888df5bffd99ff5",
+          "actual_sha256": "b2a2faf4dbaa3bad1e4865c108694c575b4550d6663e61fbd888df5bffd99ff5",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_15_hex_Z_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_Z_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Z_stab_on.txt",
+          "size_bytes": 84546,
+          "recorded_sha256": "0f918606c4bef94a2fc40d5d02febbfa44e395bc2b3d6996488baa3c0ff722a2",
+          "actual_sha256": "0f918606c4bef94a2fc40d5d02febbfa44e395bc2b3d6996488baa3c0ff722a2",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_16_square_Z_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_Z_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Z_stab_on.txt",
+          "size_bytes": 83842,
+          "recorded_sha256": "94152c79f03fb8404f957c113a2a6436e7e44bd14ee936a36e1e5268f498e269",
+          "actual_sha256": "94152c79f03fb8404f957c113a2a6436e7e44bd14ee936a36e1e5268f498e269",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_17_square_X_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_X_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_X_stab_off.txt",
+          "size_bytes": 77962,
+          "recorded_sha256": "37e9b2be7568ea2a4db6185a4b870b5bdbc4dc5e109a91715c8035318970eb91",
+          "actual_sha256": "37e9b2be7568ea2a4db6185a4b870b5bdbc4dc5e109a91715c8035318970eb91",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_18_hex_Z_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "hex_Z_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/hex_Z_stab_off.txt",
+          "size_bytes": 77886,
+          "recorded_sha256": "952ea1426ffc0c181f23339eaef4ea4555ff7328cc55f1fd330f270e465dc513",
+          "actual_sha256": "952ea1426ffc0c181f23339eaef4ea4555ff7328cc55f1fd330f270e465dc513",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_19_square_Y_stab_on.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_Y_stab_on.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Y_stab_on.txt",
+          "size_bytes": 84229,
+          "recorded_sha256": "deb42865009f65887f1af27458250b20a448f6074d148f172c1911f2b77a4b86",
+          "actual_sha256": "deb42865009f65887f1af27458250b20a448f6074d148f172c1911f2b77a4b86",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_20_square_Z_stab_off.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "square_Z_stab_off.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/fig4/square_Z_stab_off.txt",
+          "size_bytes": 77478,
+          "recorded_sha256": "eefc48d73b0f249ab25141de8395259a6f6cb088f4c1a41e8a5b029863cc2f4a",
+          "actual_sha256": "eefc48d73b0f249ab25141de8395259a6f6cb088f4c1a41e8a5b029863cc2f4a",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        },
+        {
+          "file_id": "eth_tiqi_error_correction_of_a_logical_grid_state_qubit_21_README.txt__eth_tiqi_error_correction_of_a_logical_grid_state_qubit__eth_tiqi",
+          "original_name": "README.txt",
+          "stored_path": "07/eth_tiqi/eth_tiqi_error_correction_of_a_logical_grid_state_qubit/extracted/README.txt",
+          "size_bytes": 3569,
+          "recorded_sha256": "d37f614f4cf217e3786509bf3bf590afb2ef4451066474a914a9d815c63281a1",
+          "actual_sha256": "d37f614f4cf217e3786509bf3bf590afb2ef4451066474a914a9d815c63281a1",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [
+    {
+      "parameter_id": "07:1",
+      "domain_id": "07",
+      "name": "1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.120070"
+    },
+    {
+      "parameter_id": "07:10",
+      "domain_id": "07",
+      "name": "10",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.765073"
+    },
+    {
+      "parameter_id": "07:11",
+      "domain_id": "07",
+      "name": "11",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.793244"
+    },
+    {
+      "parameter_id": "07:2",
+      "domain_id": "07",
+      "name": "2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.132990"
+    },
+    {
+      "parameter_id": "07:3",
+      "domain_id": "07",
+      "name": "3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.211108"
+    },
+    {
+      "parameter_id": "07:4",
+      "domain_id": "07",
+      "name": "4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.289465"
+    },
+    {
+      "parameter_id": "07:5",
+      "domain_id": "07",
+      "name": "5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.368707"
+    },
+    {
+      "parameter_id": "07:6",
+      "domain_id": "07",
+      "name": "6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.445715"
+    },
+    {
+      "parameter_id": "07:7",
+      "domain_id": "07",
+      "name": "7",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.523354"
+    },
+    {
+      "parameter_id": "07:8",
+      "domain_id": "07",
+      "name": "8",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.601056"
+    },
+    {
+      "parameter_id": "07:9",
+      "domain_id": "07",
+      "name": "9",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.688389"
+    },
+    {
+      "parameter_id": "07:a_phi",
+      "domain_id": "07",
+      "name": "a_phi",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.894846"
+    },
+    {
+      "parameter_id": "07:a_sigx",
+      "domain_id": "07",
+      "name": "a_sigx",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.907694"
+    },
+    {
+      "parameter_id": "07:a_sigx_sem",
+      "domain_id": "07",
+      "name": "a_sigx_sem",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.920487"
+    },
+    {
+      "parameter_id": "07:a_sigy",
+      "domain_id": "07",
+      "name": "a_sigy",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.933884"
+    },
+    {
+      "parameter_id": "07:a_sigy_sem",
+      "domain_id": "07",
+      "name": "a_sigy_sem",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.946657"
+    },
+    {
+      "parameter_id": "07:a_sigz",
+      "domain_id": "07",
+      "name": "a_sigz",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.959075"
+    },
+    {
+      "parameter_id": "07:a_sigz_sem",
+      "domain_id": "07",
+      "name": "a_sigz_sem",
+      "quantity": "unknown",
+      "original_unit": "a",
+      "normalized_unit": "a",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.971732"
+    },
+    {
+      "parameter_id": "07:b_sigx",
+      "domain_id": "07",
+      "name": "b_sigx",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.997733"
+    },
+    {
+      "parameter_id": "07:b_sigx_sem",
+      "domain_id": "07",
+      "name": "b_sigx_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.010600"
+    },
+    {
+      "parameter_id": "07:b_sigy",
+      "domain_id": "07",
+      "name": "b_sigy",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.023590"
+    },
+    {
+      "parameter_id": "07:b_sigy_sem",
+      "domain_id": "07",
+      "name": "b_sigy_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.035941"
+    },
+    {
+      "parameter_id": "07:b_sigz",
+      "domain_id": "07",
+      "name": "b_sigz",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.047952"
+    },
+    {
+      "parameter_id": "07:b_sigz_sem",
+      "domain_id": "07",
+      "name": "b_sigz_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.061527"
+    },
+    {
+      "parameter_id": "07:b_theta",
+      "domain_id": "07",
+      "name": "b_theta",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.983961"
+    },
+    {
+      "parameter_id": "07:d_tlx",
+      "domain_id": "07",
+      "name": "d_tlx",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.995326"
+    },
+    {
+      "parameter_id": "07:d_tlx_sem",
+      "domain_id": "07",
+      "name": "d_tlx_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.008414"
+    },
+    {
+      "parameter_id": "07:d_tly",
+      "domain_id": "07",
+      "name": "d_tly",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.033392"
+    },
+    {
+      "parameter_id": "07:d_tly_sem",
+      "domain_id": "07",
+      "name": "d_tly_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.045984"
+    },
+    {
+      "parameter_id": "07:d_tlz",
+      "domain_id": "07",
+      "name": "d_tlz",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.071141"
+    },
+    {
+      "parameter_id": "07:d_tlz_sem",
+      "domain_id": "07",
+      "name": "d_tlz_sem",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.083931"
+    },
+    {
+      "parameter_id": "07:ia",
+      "domain_id": "07",
+      "name": "ia",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.981665"
+    },
+    {
+      "parameter_id": "07:ib",
+      "domain_id": "07",
+      "name": "ib",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.220336"
+    },
+    {
+      "parameter_id": "07:ic",
+      "domain_id": "07",
+      "name": "ic",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.452532"
+    },
+    {
+      "parameter_id": "07:iia",
+      "domain_id": "07",
+      "name": "iia",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.096642"
+    },
+    {
+      "parameter_id": "07:iib",
+      "domain_id": "07",
+      "name": "iib",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.335440"
+    },
+    {
+      "parameter_id": "07:iic",
+      "domain_id": "07",
+      "name": "iic",
+      "quantity": "unknown",
+      "original_unit": "t",
+      "normalized_unit": "t",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.569692"
+    },
+    {
+      "parameter_id": "07:im_d_it",
+      "domain_id": "07",
+      "name": "im_d_it",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.862003"
+    },
+    {
+      "parameter_id": "07:im_d_t",
+      "domain_id": "07",
+      "name": "im_d_t",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.132933"
+    },
+    {
+      "parameter_id": "07:in_x1",
+      "domain_id": "07",
+      "name": "in_x1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.866009"
+    },
+    {
+      "parameter_id": "07:in_x2",
+      "domain_id": "07",
+      "name": "in_x2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.016627"
+    },
+    {
+      "parameter_id": "07:in_x3",
+      "domain_id": "07",
+      "name": "in_x3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.172805"
+    },
+    {
+      "parameter_id": "07:in_x4",
+      "domain_id": "07",
+      "name": "in_x4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.327663"
+    },
+    {
+      "parameter_id": "07:in_x5",
+      "domain_id": "07",
+      "name": "in_x5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.483623"
+    },
+    {
+      "parameter_id": "07:in_x6",
+      "domain_id": "07",
+      "name": "in_x6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.649874"
+    },
+    {
+      "parameter_id": "07:in_y1",
+      "domain_id": "07",
+      "name": "in_y1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.891780"
+    },
+    {
+      "parameter_id": "07:in_y2",
+      "domain_id": "07",
+      "name": "in_y2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.041410"
+    },
+    {
+      "parameter_id": "07:in_y3",
+      "domain_id": "07",
+      "name": "in_y3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.198433"
+    },
+    {
+      "parameter_id": "07:in_y4",
+      "domain_id": "07",
+      "name": "in_y4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.355120"
+    },
+    {
+      "parameter_id": "07:in_y5",
+      "domain_id": "07",
+      "name": "in_y5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.510341"
+    },
+    {
+      "parameter_id": "07:in_y6",
+      "domain_id": "07",
+      "name": "in_y6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.675975"
+    },
+    {
+      "parameter_id": "07:in_z1",
+      "domain_id": "07",
+      "name": "in_z1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.916606"
+    },
+    {
+      "parameter_id": "07:in_z2",
+      "domain_id": "07",
+      "name": "in_z2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.068197"
+    },
+    {
+      "parameter_id": "07:in_z3",
+      "domain_id": "07",
+      "name": "in_z3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.224495"
+    },
+    {
+      "parameter_id": "07:in_z4",
+      "domain_id": "07",
+      "name": "in_z4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.381636"
+    },
+    {
+      "parameter_id": "07:in_z5",
+      "domain_id": "07",
+      "name": "in_z5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.536442"
+    },
+    {
+      "parameter_id": "07:in_z6",
+      "domain_id": "07",
+      "name": "in_z6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.701474"
+    },
+    {
+      "parameter_id": "07:out_x1",
+      "domain_id": "07",
+      "name": "out_x1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.941881"
+    },
+    {
+      "parameter_id": "07:out_x2",
+      "domain_id": "07",
+      "name": "out_x2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.094068"
+    },
+    {
+      "parameter_id": "07:out_x3",
+      "domain_id": "07",
+      "name": "out_x3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.249474"
+    },
+    {
+      "parameter_id": "07:out_x4",
+      "domain_id": "07",
+      "name": "out_x4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.407689"
+    },
+    {
+      "parameter_id": "07:out_x5",
+      "domain_id": "07",
+      "name": "out_x5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.562387"
+    },
+    {
+      "parameter_id": "07:out_x6",
+      "domain_id": "07",
+      "name": "out_x6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.727532"
+    },
+    {
+      "parameter_id": "07:out_y1",
+      "domain_id": "07",
+      "name": "out_y1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.967388"
+    },
+    {
+      "parameter_id": "07:out_y2",
+      "domain_id": "07",
+      "name": "out_y2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.120060"
+    },
+    {
+      "parameter_id": "07:out_y3",
+      "domain_id": "07",
+      "name": "out_y3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.275875"
+    },
+    {
+      "parameter_id": "07:out_y4",
+      "domain_id": "07",
+      "name": "out_y4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.432997"
+    },
+    {
+      "parameter_id": "07:out_y5",
+      "domain_id": "07",
+      "name": "out_y5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.587790"
+    },
+    {
+      "parameter_id": "07:out_y6",
+      "domain_id": "07",
+      "name": "out_y6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.752194"
+    },
+    {
+      "parameter_id": "07:out_z1",
+      "domain_id": "07",
+      "name": "out_z1",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.991580"
+    },
+    {
+      "parameter_id": "07:out_z2",
+      "domain_id": "07",
+      "name": "out_z2",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.146033"
+    },
+    {
+      "parameter_id": "07:out_z3",
+      "domain_id": "07",
+      "name": "out_z3",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.302703"
+    },
+    {
+      "parameter_id": "07:out_z4",
+      "domain_id": "07",
+      "name": "out_z4",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.458301"
+    },
+    {
+      "parameter_id": "07:out_z5",
+      "domain_id": "07",
+      "name": "out_z5",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.613828"
+    },
+    {
+      "parameter_id": "07:out_z6",
+      "domain_id": "07",
+      "name": "out_z6",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.779299"
+    },
+    {
+      "parameter_id": "07:re_d_it",
+      "domain_id": "07",
+      "name": "re_d_it",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.824396"
+    },
+    {
+      "parameter_id": "07:re_d_t",
+      "domain_id": "07",
+      "name": "re_d_t",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.094220"
+    },
+    {
+      "parameter_id": "07:sem_im_d_it",
+      "domain_id": "07",
+      "name": "sem_im_d_it",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.874961"
+    },
+    {
+      "parameter_id": "07:sem_im_d_t",
+      "domain_id": "07",
+      "name": "sem_im_d_t",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.145554"
+    },
+    {
+      "parameter_id": "07:sem_re_d_it",
+      "domain_id": "07",
+      "name": "sem_re_d_it",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:38.836564"
+    },
+    {
+      "parameter_id": "07:sem_re_d_t",
+      "domain_id": "07",
+      "name": "sem_re_d_t",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.107041"
+    },
+    {
+      "parameter_id": "07:sem_x",
+      "domain_id": "07",
+      "name": "sem_x",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.879375"
+    },
+    {
+      "parameter_id": "07:sem_y",
+      "domain_id": "07",
+      "name": "sem_y",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.979386"
+    },
+    {
+      "parameter_id": "07:sem_z",
+      "domain_id": "07",
+      "name": "sem_z",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:37.929110"
+    },
+    {
+      "parameter_id": "07:temperature",
+      "domain_id": "07",
+      "name": "temperature",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:39.080992"
+    }
+  ],
+  "scientific_metadata": [
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ContinousRotationsFig3ab.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1bRawMeas.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cMomentumRawMeas.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig1cPositionRawMeas.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/Fig2MeasuredStatesTraces.csv.json",
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "reports/extractions/07/eth_tiqi/eth_tiqi_encoding_a_qubit_in_a_trapped_ion_mechanical_oscillator/extracted/data/ProcessTomographyInputOutpusFig4.csv.json",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 85,
+    "with_missing_values": 0,
+    "units": [
+      "a",
+      "t",
+      "unknown"
+    ],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "gate_fidelity",
+      "status": "not_evaluable",
+      "missing": [
+        "quantum_states",
+        "fidelity",
+        "errors",
+        "counts",
+        "transitions",
+        "coherence_time",
+        "trap_geometry",
+        "noise",
+        "control_parameters",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "coherence_time",
+      "status": "not_evaluable",
+      "missing": [
+        "quantum_states",
+        "fidelity",
+        "errors",
+        "counts",
+        "transitions",
+        "coherence_time",
+        "trap_geometry",
+        "noise",
+        "control_parameters",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "error_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "quantum_states",
+        "fidelity",
+        "errors",
+        "counts",
+        "transitions",
+        "coherence_time",
+        "trap_geometry",
+        "noise",
+        "control_parameters",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Prédire des résultats expérimentaux non utilisés et comparer aux protocoles de référence.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 1,
+    "datasets_discovered": 2,
+    "datasets_downloaded": 2,
+    "files_indexed": 30,
+    "files_with_matching_recorded_hash": 30,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

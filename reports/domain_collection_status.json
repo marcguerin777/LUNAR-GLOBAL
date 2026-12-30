@@ -1,0 +1,517 @@
+{
+  "generated_at": "2026-12-30T19:51:56.645554+00:00",
+  "domain_count": 30,
+  "complete_domains": 0,
+  "domains": [
+    {
+      "domain_id": "01",
+      "slug": "fusion",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 1,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 63,
+        "files_with_matching_recorded_hash": 63,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "02",
+      "slug": "semiconductors",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "03",
+      "slug": "batteries",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 4,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "04",
+      "slug": "electric_thermal_motors",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "05",
+      "slug": "rocket_propulsion",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "06",
+      "slug": "superconductors",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "07",
+      "slug": "trapped_ions_quantum",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 1,
+        "datasets_discovered": 2,
+        "datasets_downloaded": 2,
+        "files_indexed": 30,
+        "files_with_matching_recorded_hash": 30,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "08",
+      "slug": "quantum_decoherence",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 1,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "09",
+      "slug": "nuclear_energy",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "10",
+      "slug": "molecular_biology",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 5,
+        "tested_sources": 2,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 2,
+        "files_with_matching_recorded_hash": 2,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "11",
+      "slug": "cancer",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 6,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "12",
+      "slug": "vaccines_immunology",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 1,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 1,
+        "files_with_matching_recorded_hash": 1,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "13",
+      "slug": "virology",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 5,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "14",
+      "slug": "brain_neurosciences",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 5,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "15",
+      "slug": "cellular_aging",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "16",
+      "slug": "gynecological_health",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 2,
+        "tested_sources": 2,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "17",
+      "slug": "agriculture_crops",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 7,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "18",
+      "slug": "food_production",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "19",
+      "slug": "solar_energy",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "20",
+      "slug": "electric_production",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 6,
+        "tested_sources": 1,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 1,
+        "files_with_matching_recorded_hash": 1,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "21",
+      "slug": "pollution",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 6,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "22",
+      "slug": "desalination",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "23",
+      "slug": "recycling",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "24",
+      "slug": "resistant_materials",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "25",
+      "slug": "cybersecurity",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 6,
+        "tested_sources": 3,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 1,
+        "files_with_matching_recorded_hash": 1,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "26",
+      "slug": "financial_portfolios",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "27",
+      "slug": "formula1",
+      "status": "incomplete",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 1,
+        "datasets_discovered": 1,
+        "datasets_downloaded": 1,
+        "files_indexed": 1,
+        "files_with_matching_recorded_hash": 1,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "28",
+      "slug": "industrial_production",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 2,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "29",
+      "slug": "logistics",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 4,
+        "tested_sources": 1,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    },
+    {
+      "domain_id": "30",
+      "slug": "energy_infrastructure",
+      "status": "no_data_retrieved",
+      "coverage": {
+        "expected_sources": 3,
+        "tested_sources": 0,
+        "datasets_discovered": 0,
+        "datasets_downloaded": 0,
+        "files_indexed": 0,
+        "files_with_matching_recorded_hash": 0,
+        "files_source_verified": 0,
+        "criteria_evaluated": 0,
+        "criteria_not_evaluable": 3,
+        "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+      }
+    }
+  ]
+}

@@ -1,0 +1,748 @@
+{
+  "domain_id": "20",
+  "slug": "electric_production",
+  "generated_at": "2026-12-30T19:51:56.594697+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "20",
+    "slug": "electric_production",
+    "name": "Production électrique et transition énergétique",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur la production électrique, réseau, émissions",
+    "sources": [
+      "eia_open_data",
+      "entsoe",
+      "open_power_system",
+      "ember_data",
+      "iea_data"
+    ],
+    "parameters": [
+      "production",
+      "consumption",
+      "price",
+      "demand",
+      "grid",
+      "losses",
+      "storage",
+      "installed_capacity",
+      "emissions",
+      "availability"
+    ],
+    "criteria": [
+      "grid_stability",
+      "renewable_penetration",
+      "emission_reduction"
+    ],
+    "research_goals": [
+      "Rendement global",
+      "Réduction des pertes",
+      "Stabilité réseau",
+      "Intégration des renouvelables",
+      "Disponibilité du stockage",
+      "Coût de production",
+      "Émissions par kWh"
+    ],
+    "validation_method": "Tester les optimisations sur des séries temporelles indépendantes et des scénarios de demande différents.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Rendement global",
+    "Réduction des pertes",
+    "Stabilité réseau",
+    "Intégration des renouvelables",
+    "Disponibilité du stockage",
+    "Coût de production",
+    "Émissions par kWh"
+  ],
+  "expected_parameters": [
+    "production",
+    "consumption",
+    "price",
+    "demand",
+    "grid",
+    "losses",
+    "storage",
+    "installed_capacity",
+    "emissions",
+    "availability"
+  ],
+  "expected_criteria": [
+    "grid_stability",
+    "renewable_penetration",
+    "emission_reduction"
+  ],
+  "validation_method": "Tester les optimisations sur des séries temporelles indépendantes et des scénarios de demande différents.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "eia_open_data",
+      "name": "EIA Open Data",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "entsoe",
+      "name": "ENTSO-E Transparency",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "open_power_system",
+      "name": "Open Power System Data",
+      "configured_status": "available",
+      "capability_status": "verified_download",
+      "access_type": "direct_download",
+      "authentication_required": false
+    },
+    {
+      "source_id": "world_bank_electricity_access",
+      "name": "World Bank — Accès à l’électricité (%)",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ember_data",
+      "name": "Ember Energy Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "iea_data",
+      "name": "IEA Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "open_power_system"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "20",
+      "source_id": "open_power_system",
+      "dataset": "Open Power System Data — 30-minute electricity time series",
+      "requested_url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+      "landing_url": "https://data.open-power-system-data.org/time_series/",
+      "access": "public_download",
+      "evidence": "observational",
+      "evidence_type": "observational",
+      "fit": "direct time-series data for grid/transition; historical version",
+      "attempted_at": "2026-12-30T19:40:18.604330+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "text/csv; charset=utf-8",
+      "final_url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+      "retrieved_at": "2026-12-30T19:40:20.443865+00:00",
+      "path": "data/raw/20/open_power_system/open_power_system_data_30_minute_electricity_time_series/time_series_30min_singleindex.csv",
+      "sha256": "af27bb28291fa9a1c54ccf8fc831d2b3300cdf2e7e8efd1090874277a4bf900c",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 39108457,
+      "files": [
+        {
+          "path": "data/raw/20/open_power_system/open_power_system_data_30_minute_electricity_time_series/time_series_30min_singleindex.csv",
+          "sha256": "af27bb28291fa9a1c54ccf8fc831d2b3300cdf2e7e8efd1090874277a4bf900c",
+          "size_bytes": 39108457,
+          "role": "original_download"
+        }
+      ],
+      "extracted_files": 0
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "open_power_system_data_30_minute_electricity_time_series",
+      "source_id": "open_power_system",
+      "domain_id": "20",
+      "name": "Open Power System Data — 30-minute electricity time series",
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:40:20.540409",
+      "file_size": 39108457,
+      "sha256": "af27bb28291fa9a1c54ccf8fc831d2b3300cdf2e7e8efd1090874277a4bf900c",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "file_id": "open_power_system_data_30_minute_electricity_time_series_0_time_series_30min_singleindex.csv__open_power_system_data_30_minute_electricity_time_series__open_power_system",
+          "original_name": "time_series_30min_singleindex.csv",
+          "stored_path": "20/open_power_system/open_power_system_data_30_minute_electricity_time_series/time_series_30min_singleindex.csv",
+          "size_bytes": 39108457,
+          "recorded_sha256": "af27bb28291fa9a1c54ccf8fc831d2b3300cdf2e7e8efd1090874277a4bf900c",
+          "actual_sha256": "af27bb28291fa9a1c54ccf8fc831d2b3300cdf2e7e8efd1090874277a4bf900c",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [
+    {
+      "parameter_id": "20:cet_cest_timestamp",
+      "domain_id": "20",
+      "name": "cet_cest_timestamp",
+      "quantity": "time",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.367143"
+    },
+    {
+      "parameter_id": "20:cy_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "cy_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.380237"
+    },
+    {
+      "parameter_id": "20:cy_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "cy_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.392822"
+    },
+    {
+      "parameter_id": "20:cy_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "cy_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.405127"
+    },
+    {
+      "parameter_id": "20:gb_gbn_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_gbn_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.417414"
+    },
+    {
+      "parameter_id": "20:gb_gbn_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_gbn_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.429630"
+    },
+    {
+      "parameter_id": "20:gb_gbn_solar_capacity",
+      "domain_id": "20",
+      "name": "gb_gbn_solar_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.441737"
+    },
+    {
+      "parameter_id": "20:gb_gbn_solar_generation_actual",
+      "domain_id": "20",
+      "name": "gb_gbn_solar_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.453630"
+    },
+    {
+      "parameter_id": "20:gb_gbn_solar_profile",
+      "domain_id": "20",
+      "name": "gb_gbn_solar_profile",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.465934"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_capacity",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.478141"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_generation_actual",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.490354"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_offshore_capacity",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_offshore_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.514504"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_offshore_generation_actual",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_offshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.527224"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_offshore_profile",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_offshore_profile",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.539923"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_onshore_capacity",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_onshore_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.552460"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.564675"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_onshore_profile",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_onshore_profile",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.577026"
+    },
+    {
+      "parameter_id": "20:gb_gbn_wind_profile",
+      "domain_id": "20",
+      "name": "gb_gbn_wind_profile",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.502659"
+    },
+    {
+      "parameter_id": "20:gb_nir_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_nir_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.590110"
+    },
+    {
+      "parameter_id": "20:gb_nir_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_nir_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.603729"
+    },
+    {
+      "parameter_id": "20:gb_nir_solar_capacity",
+      "domain_id": "20",
+      "name": "gb_nir_solar_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.615831"
+    },
+    {
+      "parameter_id": "20:gb_nir_wind_onshore_capacity",
+      "domain_id": "20",
+      "name": "gb_nir_wind_onshore_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.628083"
+    },
+    {
+      "parameter_id": "20:gb_nir_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "gb_nir_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.640405"
+    },
+    {
+      "parameter_id": "20:gb_ukm_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_ukm_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.653514"
+    },
+    {
+      "parameter_id": "20:gb_ukm_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "gb_ukm_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.665306"
+    },
+    {
+      "parameter_id": "20:gb_ukm_solar_capacity",
+      "domain_id": "20",
+      "name": "gb_ukm_solar_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.677537"
+    },
+    {
+      "parameter_id": "20:gb_ukm_solar_generation_actual",
+      "domain_id": "20",
+      "name": "gb_ukm_solar_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.689535"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_capacity",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.701672"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_generation_actual",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.714845"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_offshore_capacity",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_offshore_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.730498"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_offshore_generation_actual",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_offshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.743557"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_onshore_capacity",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_onshore_capacity",
+      "quantity": "capacity",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.756151"
+    },
+    {
+      "parameter_id": "20:gb_ukm_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "gb_ukm_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.769875"
+    },
+    {
+      "parameter_id": "20:ie_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "ie_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.782621"
+    },
+    {
+      "parameter_id": "20:ie_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "ie_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.795320"
+    },
+    {
+      "parameter_id": "20:ie_sem_load_actual_entsoe_transparency",
+      "domain_id": "20",
+      "name": "ie_sem_load_actual_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.820579"
+    },
+    {
+      "parameter_id": "20:ie_sem_load_forecast_entsoe_transparency",
+      "domain_id": "20",
+      "name": "ie_sem_load_forecast_entsoe_transparency",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.833618"
+    },
+    {
+      "parameter_id": "20:ie_sem_price_day_ahead",
+      "domain_id": "20",
+      "name": "ie_sem_price_day_ahead",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.846617"
+    },
+    {
+      "parameter_id": "20:ie_sem_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "ie_sem_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.859105"
+    },
+    {
+      "parameter_id": "20:ie_wind_onshore_generation_actual",
+      "domain_id": "20",
+      "name": "ie_wind_onshore_generation_actual",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.807864"
+    },
+    {
+      "parameter_id": "20:utc_timestamp",
+      "domain_id": "20",
+      "name": "utc_timestamp",
+      "quantity": "time",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:36.353906"
+    }
+  ],
+  "scientific_metadata": [
+    {
+      "file": "reports/extractions/20/open_power_system/open_power_system_data_30_minute_electricity_time_series/time_series_30min_singleindex.csv.json",
+      "status": "completed",
+      "error": null,
+      "temporal_metadata": {
+        "column": "utc_timestamp",
+        "timezone": "UTC",
+        "records": 10000,
+        "start": "2014-12-31T23:00:00+00:00",
+        "end": "2015-07-28T06:30:00+00:00",
+        "median_interval_seconds": 1800.0,
+        "missing_or_irregular_intervals": 0
+      }
+    }
+  ],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 41,
+    "with_missing_values": 0,
+    "units": [
+      "unknown"
+    ],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "grid_stability",
+      "status": "not_evaluable",
+      "missing": [
+        "production",
+        "consumption",
+        "price",
+        "demand",
+        "grid",
+        "losses",
+        "storage",
+        "installed_capacity",
+        "emissions",
+        "availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "renewable_penetration",
+      "status": "not_evaluable",
+      "missing": [
+        "production",
+        "consumption",
+        "price",
+        "demand",
+        "grid",
+        "losses",
+        "storage",
+        "installed_capacity",
+        "emissions",
+        "availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "emission_reduction",
+      "status": "not_evaluable",
+      "missing": [
+        "production",
+        "consumption",
+        "price",
+        "demand",
+        "grid",
+        "losses",
+        "storage",
+        "installed_capacity",
+        "emissions",
+        "availability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Tester les optimisations sur des séries temporelles indépendantes et des scénarios de demande différents.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 6,
+    "tested_sources": 1,
+    "datasets_discovered": 1,
+    "datasets_downloaded": 1,
+    "files_indexed": 1,
+    "files_with_matching_recorded_hash": 1,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

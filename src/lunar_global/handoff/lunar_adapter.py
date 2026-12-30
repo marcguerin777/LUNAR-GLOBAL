@@ -40,7 +40,8 @@ class LunarHandoffAdapter:
         adapter_type = self.config.get("adapter_type", "file_drop")
         
         if adapter_type == "file_drop":
-            file_drop_config = self.config.get("file_drop", {})
+            file_drop_config = dict(self.config.get("file_drop", {}))
+            file_drop_config["verification"] = self.config.get("verification", {})
             self._adapter = FileDropAdapter(file_drop_config)
             self.logger.info("File drop adapter initialized", receive_dir=file_drop_config.get("receive_directory"))
         elif adapter_type == "ssh":
@@ -90,11 +91,12 @@ class LunarHandoffAdapter:
             "handoff_completed": False,  # Mis à jour après transmission réussie
             "lunar_receipt_received": False,  # Uniquement sur confirmation réelle de LUNAR
             "config": {
-                "package_created": True,
-                "package_integrity_verified": True,
+                "package_created": None,
+                "package_integrity_verified": None,
                 "handoff_configured": self.is_configured(),
                 "handoff_completed": False,
                 "lunar_receipt_received": False,
+                "note": "Package existence and integrity are assessed by the package builder and transmission receipt.",
             },
         }
     

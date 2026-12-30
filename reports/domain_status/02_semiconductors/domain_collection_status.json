@@ -1,0 +1,199 @@
+{
+  "domain_id": "02",
+  "slug": "semiconductors",
+  "generated_at": "2026-12-30T19:51:56.496318+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "02",
+    "slug": "semiconductors",
+    "name": "Puces et semi-conducteurs",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur les semi-conducteurs, band gap, mobilité, dopage",
+    "sources": [
+      "materials_project",
+      "nomad",
+      "nist_materials_data",
+      "nist_mgi"
+    ],
+    "parameters": [
+      "band_gap",
+      "electron_mobility",
+      "conductivity",
+      "resistivity",
+      "permittivity",
+      "crystal_defects",
+      "doping",
+      "temperature",
+      "structure",
+      "power_consumption"
+    ],
+    "criteria": [
+      "band_gap_value",
+      "carrier_mobility",
+      "on_off_ratio"
+    ],
+    "research_goals": [
+      "Mobilité électronique élevée",
+      "Faible consommation",
+      "Stabilité thermique",
+      "Faible fuite électrique",
+      "Résistance aux défauts",
+      "Compatibilité avec les procédés de fabrication"
+    ],
+    "validation_method": "Prédire des propriétés de matériaux dont les mesures expérimentales sont conservées hors de l'apprentissage.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Mobilité électronique élevée",
+    "Faible consommation",
+    "Stabilité thermique",
+    "Faible fuite électrique",
+    "Résistance aux défauts",
+    "Compatibilité avec les procédés de fabrication"
+  ],
+  "expected_parameters": [
+    "band_gap",
+    "electron_mobility",
+    "conductivity",
+    "resistivity",
+    "permittivity",
+    "crystal_defects",
+    "doping",
+    "temperature",
+    "structure",
+    "power_consumption"
+  ],
+  "expected_criteria": [
+    "band_gap_value",
+    "carrier_mobility",
+    "on_off_ratio"
+  ],
+  "validation_method": "Prédire des propriétés de matériaux dont les mesures expérimentales sont conservées hors de l'apprentissage.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "materials_project",
+      "name": "Materials Project",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "nomad",
+      "name": "NOMAD",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nist_materials_data",
+      "name": "NIST Materials Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nist_mgi",
+      "name": "NIST Materials Genome Initiative",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "band_gap_value",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "electron_mobility",
+        "conductivity",
+        "resistivity",
+        "permittivity",
+        "crystal_defects",
+        "doping",
+        "temperature",
+        "structure",
+        "power_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "carrier_mobility",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "electron_mobility",
+        "conductivity",
+        "resistivity",
+        "permittivity",
+        "crystal_defects",
+        "doping",
+        "temperature",
+        "structure",
+        "power_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "on_off_ratio",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "electron_mobility",
+        "conductivity",
+        "resistivity",
+        "permittivity",
+        "crystal_defects",
+        "doping",
+        "temperature",
+        "structure",
+        "power_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Prédire des propriétés de matériaux dont les mesures expérimentales sont conservées hors de l'apprentissage.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

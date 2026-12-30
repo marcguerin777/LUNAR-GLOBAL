@@ -1,0 +1,195 @@
+{
+  "domain_id": "06",
+  "slug": "superconductors",
+  "generated_at": "2026-12-30T19:51:56.498892+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "06",
+    "slug": "superconductors",
+    "name": "Supraconducteurs et cuprates",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur les supraconducteurs, température critique Tc",
+    "sources": [
+      "nims_supercon",
+      "materials_project",
+      "nomad",
+      "cod",
+      "cmpdc"
+    ],
+    "parameters": [
+      "critical_temperature",
+      "crystal_structure",
+      "composition",
+      "doping",
+      "resistivity",
+      "magnetic_susceptibility",
+      "pressure",
+      "electronic_properties",
+      "phases"
+    ],
+    "criteria": [
+      "critical_temperature",
+      "phase_stability",
+      "critical_current"
+    ],
+    "research_goals": [
+      "Température critique élevée",
+      "Stabilité de phase",
+      "Propriétés supraconductrices mesurées",
+      "Pression de fonctionnement",
+      "Reproductibilité",
+      "Absence d'éléments indésirables si l'objectif le demande"
+    ],
+    "validation_method": "Distinguer strictement les candidats calculés, les matériaux synthétisés et les supraconducteurs dont la transition a été mesurée.",
+    "distinctions_required": [
+      "calculé",
+      "synthétisé",
+      "transition_mesurée"
+    ]
+  },
+  "research_goals": [
+    "Température critique élevée",
+    "Stabilité de phase",
+    "Propriétés supraconductrices mesurées",
+    "Pression de fonctionnement",
+    "Reproductibilité",
+    "Absence d'éléments indésirables si l'objectif le demande"
+  ],
+  "expected_parameters": [
+    "critical_temperature",
+    "crystal_structure",
+    "composition",
+    "doping",
+    "resistivity",
+    "magnetic_susceptibility",
+    "pressure",
+    "electronic_properties",
+    "phases"
+  ],
+  "expected_criteria": [
+    "critical_temperature",
+    "phase_stability",
+    "critical_current"
+  ],
+  "validation_method": "Distinguer strictement les candidats calculés, les matériaux synthétisés et les supraconducteurs dont la transition a été mesurée.",
+  "distinctions_required": [
+    "calculé",
+    "synthétisé",
+    "transition_mesurée"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "nims_supercon",
+      "name": "NIMS SuperCon",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "cod",
+      "name": "Crystallography Open Database",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "cmpdc",
+      "name": "Condensed Matter Physics Data Center",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "critical_temperature",
+      "status": "not_evaluable",
+      "missing": [
+        "critical_temperature",
+        "crystal_structure",
+        "composition",
+        "doping",
+        "resistivity",
+        "magnetic_susceptibility",
+        "pressure",
+        "electronic_properties",
+        "phases",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "phase_stability",
+      "status": "not_evaluable",
+      "missing": [
+        "critical_temperature",
+        "crystal_structure",
+        "composition",
+        "doping",
+        "resistivity",
+        "magnetic_susceptibility",
+        "pressure",
+        "electronic_properties",
+        "phases",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "critical_current",
+      "status": "not_evaluable",
+      "missing": [
+        "critical_temperature",
+        "crystal_structure",
+        "composition",
+        "doping",
+        "resistivity",
+        "magnetic_susceptibility",
+        "pressure",
+        "electronic_properties",
+        "phases",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Distinguer strictement les candidats calculés, les matériaux synthétisés et les supraconducteurs dont la transition a été mesurée.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

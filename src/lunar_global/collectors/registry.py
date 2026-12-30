@@ -12,6 +12,7 @@ from ..provenance import ProvenanceManager
 from ..validation.security import SharedVolumeTracker
 from .base import BaseCollector
 from .clinical_trials import ClinicalTrialsCollector
+from .direct_download import DirectDownloadCollector
 from .eurostat import EurostatCollector
 from .fred import FREDCollector
 from .generic_rest import GenericRestCollector
@@ -72,7 +73,10 @@ class CollectorRegistry:
             )
             return None
         
-        collector_class = self.CONNECTORS.get(source.connector)
+        if source.response_config and source.response_config.get("download_url"):
+            collector_class = DirectDownloadCollector
+        else:
+            collector_class = self.CONNECTORS.get(source.connector)
         if not collector_class:
             self.logger.warning(
                 "Unknown connector type",

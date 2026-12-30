@@ -1,0 +1,205 @@
+{
+  "domain_id": "19",
+  "slug": "solar_energy",
+  "generated_at": "2026-12-30T19:51:56.563166+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "19",
+    "slug": "solar_energy",
+    "name": "Énergie solaire et photovoltaïque",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur l'énergie solaire, photovoltaïque, matériaux",
+    "sources": [
+      "materials_project",
+      "nomad",
+      "nrel_pv",
+      "nrel_pvdaq",
+      "nsrdb",
+      "cod"
+    ],
+    "parameters": [
+      "band_gap",
+      "absorption",
+      "mobility",
+      "recombination",
+      "photovoltaic_efficiency",
+      "stability",
+      "irradiance",
+      "temperature",
+      "aging",
+      "crystal_structure"
+    ],
+    "criteria": [
+      "conversion_efficiency",
+      "stability_index",
+      "cost_per_watt"
+    ],
+    "research_goals": [
+      "Absence de plomb et d'argent si c'est la contrainte",
+      "Band gap adapté à l'application visée",
+      "Stabilité thermodynamique et environnementale",
+      "Mobilité des porteurs",
+      "Faible recombinaison",
+      "Éléments abondants et peu toxiques",
+      "Faisabilité de synthèse",
+      "Rendement expérimental"
+    ],
+    "validation_method": "Distinguer les matériaux calculés, synthétisés et caractérisés expérimentalement. Les performances calculées ne constituent pas une preuve de rendement photovoltaïque réel.",
+    "distinctions_required": [
+      "materiaux_calcules",
+      "materiaux_synthetikès",
+      "caracterises_experimentalement"
+    ]
+  },
+  "research_goals": [
+    "Absence de plomb et d'argent si c'est la contrainte",
+    "Band gap adapté à l'application visée",
+    "Stabilité thermodynamique et environnementale",
+    "Mobilité des porteurs",
+    "Faible recombinaison",
+    "Éléments abondants et peu toxiques",
+    "Faisabilité de synthèse",
+    "Rendement expérimental"
+  ],
+  "expected_parameters": [
+    "band_gap",
+    "absorption",
+    "mobility",
+    "recombination",
+    "photovoltaic_efficiency",
+    "stability",
+    "irradiance",
+    "temperature",
+    "aging",
+    "crystal_structure"
+  ],
+  "expected_criteria": [
+    "conversion_efficiency",
+    "stability_index",
+    "cost_per_watt"
+  ],
+  "validation_method": "Distinguer les matériaux calculés, synthétisés et caractérisés expérimentalement. Les performances calculées ne constituent pas une preuve de rendement photovoltaïque réel.",
+  "distinctions_required": [
+    "materiaux_calcules",
+    "materiaux_synthetikès",
+    "caracterises_experimentalement"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "nrel_pv",
+      "name": "NREL PV",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nsrdb",
+      "name": "NREL NSRDB",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "nrel_pvdaq",
+      "name": "NREL PVDAQ",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "conversion_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "absorption",
+        "mobility",
+        "recombination",
+        "photovoltaic_efficiency",
+        "stability",
+        "irradiance",
+        "temperature",
+        "aging",
+        "crystal_structure",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "stability_index",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "absorption",
+        "mobility",
+        "recombination",
+        "photovoltaic_efficiency",
+        "stability",
+        "irradiance",
+        "temperature",
+        "aging",
+        "crystal_structure",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "cost_per_watt",
+      "status": "not_evaluable",
+      "missing": [
+        "band_gap",
+        "absorption",
+        "mobility",
+        "recombination",
+        "photovoltaic_efficiency",
+        "stability",
+        "irradiance",
+        "temperature",
+        "aging",
+        "crystal_structure",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Distinguer les matériaux calculés, synthétisés et caractérisés expérimentalement. Les performances calculées ne constituent pas une preuve de rendement photovoltaïque réel.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

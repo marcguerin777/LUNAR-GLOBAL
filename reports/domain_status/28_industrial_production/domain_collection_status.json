@@ -1,0 +1,192 @@
+{
+  "domain_id": "28",
+  "slug": "industrial_production",
+  "generated_at": "2026-12-30T19:51:56.643890+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "28",
+    "slug": "industrial_production",
+    "name": "Chaînes de production et rendement industriel",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur la production industrielle, rendement, défauts",
+    "sources": [
+      "nist_data",
+      "nasa_pcoe",
+      "uci_ml",
+      "kaggle",
+      "european_data_portal"
+    ],
+    "parameters": [
+      "cycle_time",
+      "efficiency",
+      "capacity",
+      "downtime",
+      "defects",
+      "inventory",
+      "energy",
+      "lead_times",
+      "material_flow",
+      "machine_utilization"
+    ],
+    "criteria": [
+      "overall_equipment_effectiveness",
+      "defect_rate",
+      "throughput"
+    ],
+    "research_goals": [
+      "Unités produites par heure",
+      "Taux de défauts",
+      "Temps d'arrêt",
+      "Rendement matière",
+      "Consommation énergétique par unité",
+      "Temps de traversée",
+      "Taux d'utilisation des machines"
+    ],
+    "validation_method": "Tester les optimisations sur des périodes ou des lignes de production indépendantes et vérifier qu'elles respectent les contraintes physiques et opérationnelles.",
+    "distinctions_required": [
+      "contraintes_physiques",
+      "contraintes_operationnelles"
+    ]
+  },
+  "research_goals": [
+    "Unités produites par heure",
+    "Taux de défauts",
+    "Temps d'arrêt",
+    "Rendement matière",
+    "Consommation énergétique par unité",
+    "Temps de traversée",
+    "Taux d'utilisation des machines"
+  ],
+  "expected_parameters": [
+    "cycle_time",
+    "efficiency",
+    "capacity",
+    "downtime",
+    "defects",
+    "inventory",
+    "energy",
+    "lead_times",
+    "material_flow",
+    "machine_utilization"
+  ],
+  "expected_criteria": [
+    "overall_equipment_effectiveness",
+    "defect_rate",
+    "throughput"
+  ],
+  "validation_method": "Tester les optimisations sur des périodes ou des lignes de production indépendantes et vérifier qu'elles respectent les contraintes physiques et opérationnelles.",
+  "distinctions_required": [
+    "contraintes_physiques",
+    "contraintes_operationnelles"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "world_bank_supply",
+      "name": "World Bank — indicateurs chaînes de production",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "european_data_portal",
+      "name": "European Data Portal",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "overall_equipment_effectiveness",
+      "status": "not_evaluable",
+      "missing": [
+        "cycle_time",
+        "efficiency",
+        "capacity",
+        "downtime",
+        "defects",
+        "inventory",
+        "energy",
+        "lead_times",
+        "material_flow",
+        "machine_utilization",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "defect_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "cycle_time",
+        "efficiency",
+        "capacity",
+        "downtime",
+        "defects",
+        "inventory",
+        "energy",
+        "lead_times",
+        "material_flow",
+        "machine_utilization",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "throughput",
+      "status": "not_evaluable",
+      "missing": [
+        "cycle_time",
+        "efficiency",
+        "capacity",
+        "downtime",
+        "defects",
+        "inventory",
+        "energy",
+        "lead_times",
+        "material_flow",
+        "machine_utilization",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Tester les optimisations sur des périodes ou des lignes de production indépendantes et vérifier qu'elles respectent les contraintes physiques et opérationnelles.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 2,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

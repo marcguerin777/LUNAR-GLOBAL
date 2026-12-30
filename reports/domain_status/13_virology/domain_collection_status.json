@@ -1,0 +1,205 @@
+{
+  "domain_id": "13",
+  "slug": "virology",
+  "generated_at": "2026-12-30T19:51:56.559311+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "13",
+    "slug": "virology",
+    "name": "Virologie",
+    "category": "Biologie, Santé et Sciences du Vivant",
+    "description": "Données sur les virus, génomes, mutations, évolution",
+    "sources": [
+      "genbank",
+      "ncbi_sra",
+      "rcsb_pdb",
+      "ena",
+      "niaid",
+      "gisaid"
+    ],
+    "parameters": [
+      "genomes",
+      "viral_proteins",
+      "mutations",
+      "evolution",
+      "host_virus_interactions",
+      "immune_data",
+      "genetic_diversity",
+      "epidemiological_data"
+    ],
+    "criteria": [
+      "genome_coverage",
+      "mutation_rate",
+      "host_range"
+    ],
+    "research_goals": [
+      "Conservation des régions fonctionnelles",
+      "Évolution génétique",
+      "Interaction avec les protéines hôtes",
+      "Mécanismes de réplication",
+      "Réponse immunitaire",
+      "Reproductibilité sur plusieurs isolats et cohortes"
+    ],
+    "validation_method": "Tester les hypothèses sur des données indépendantes et distinguer les résultats informatiques des validations biologiques expérimentales.",
+    "distinctions_required": [
+      "resultats_informatiques",
+      "validations_biologiques_experimentales"
+    ]
+  },
+  "research_goals": [
+    "Conservation des régions fonctionnelles",
+    "Évolution génétique",
+    "Interaction avec les protéines hôtes",
+    "Mécanismes de réplication",
+    "Réponse immunitaire",
+    "Reproductibilité sur plusieurs isolats et cohortes"
+  ],
+  "expected_parameters": [
+    "genomes",
+    "viral_proteins",
+    "mutations",
+    "evolution",
+    "host_virus_interactions",
+    "immune_data",
+    "genetic_diversity",
+    "epidemiological_data"
+  ],
+  "expected_criteria": [
+    "genome_coverage",
+    "mutation_rate",
+    "host_range"
+  ],
+  "validation_method": "Tester les hypothèses sur des données indépendantes et distinguer les résultats informatiques des validations biologiques expérimentales.",
+  "distinctions_required": [
+    "resultats_informatiques",
+    "validations_biologiques_experimentales"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "genbank",
+      "name": "GenBank",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ncbi_sra",
+      "name": "NCBI SRA",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ena",
+      "name": "ENA (European Nucleotide Archive)",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "gisaid",
+      "name": "GISAID",
+      "configured_status": "restricted",
+      "capability_status": "restricted",
+      "access_type": "restricted",
+      "authentication_required": true
+    },
+    {
+      "source_id": "niaid",
+      "name": "NIAID Data Discovery Portal",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "genome_coverage",
+      "status": "not_evaluable",
+      "missing": [
+        "genomes",
+        "viral_proteins",
+        "mutations",
+        "evolution",
+        "host_virus_interactions",
+        "immune_data",
+        "genetic_diversity",
+        "epidemiological_data",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "mutation_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "genomes",
+        "viral_proteins",
+        "mutations",
+        "evolution",
+        "host_virus_interactions",
+        "immune_data",
+        "genetic_diversity",
+        "epidemiological_data",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "host_range",
+      "status": "not_evaluable",
+      "missing": [
+        "genomes",
+        "viral_proteins",
+        "mutations",
+        "evolution",
+        "host_virus_interactions",
+        "immune_data",
+        "genetic_diversity",
+        "epidemiological_data",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Tester les hypothèses sur des données indépendantes et distinguer les résultats informatiques des validations biologiques expérimentales.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 5,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

@@ -423,6 +423,21 @@ Vérifier que toutes les dépendances de développement sont installées :
 pip install -e ".[dev]"
 ```
 
+## Collecte réelle contrôlée et paquet LUNAR
+
+Les artefacts `LUNAR_REAL_DATA_ACQUISITION_CATALOG.json`, `LUNAR_SOURCE_REGISTER_119.csv` et `LUNAR_REAL_DATA_RUNNER.py` définissent les cibles publiques explicitement documentées.
+
+```bash
+python LUNAR_REAL_DATA_RUNNER.py --profile sample --domains 10 12 25 27
+python scripts/check_source_contracts.py
+python run_all.py prepare
+python run_all.py package
+```
+
+Le runner ne télécharge que les endpoints publics directs ou les API explicitement configurées. Il calcule SHA-256, préserve les copies brutes, contrôle les archives et enregistre la provenance. Les rapports sont disponibles dans `reports/direct_data_acquisition.json`, `reports/api_contract_checks.json`, `reports/source_capability_matrix.csv` et `reports/domain_status/`.
+
+Le paquet contient la feuille de route complète dans `ROADMAP/`, les statuts des 30 domaines et les fichiers bruts admissibles. Les dossiers `data/`, `state/` et `exports/` restent des artefacts runtime non versionnés.
+
 ## Contribution
 
 Ce projet est construit de manière modulaire et extensible. Pour ajouter un nouveau connecteur :

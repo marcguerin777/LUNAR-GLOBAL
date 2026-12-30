@@ -109,39 +109,25 @@ class DataExporter:
         return output_path
     
     def export_domain_data(self, domain_id: str, domain_slug: str, data: dict[str, Any]) -> dict[str, Path]:
-        """Exporte les données d'un domaine dans la structure LUNAR.
-        
-        Args:
-            domain_id: ID du domaine
-            domain_slug: Slug du domaine
-            data: Données du domaine
-        
-        Returns:
-            Dictionnaire des fichiers exportés
-        """
-        domain_dir = self.output_dir / "DOMAIN_DATA" / f"{domain_id}_{domain_slug}"
+        domain_dir = self.output_dir / f"{domain_id}_{domain_slug}"
         domain_dir.mkdir(parents=True, exist_ok=True)
-        
-        exported = {}
-        
-        # Exporter les métadonnées du domaine
+        exported: dict[str, Path] = {}
         metadata = {
             "domain_id": domain_id,
             "slug": domain_slug,
             "exported_at": __import__("datetime").datetime.utcnow().isoformat(),
         }
-        exported["metadata"] = self.export_json(metadata, "domain_metadata.json")
-        
-        # Exporter les datasets si présents
-        if "datasets" in data:
-            datasets_dir = domain_dir / "datasets"
-            datasets_dir.mkdir(exist_ok=True)
-            exported["datasets"] = self.export_json(data["datasets"], "datasets.json")
-        
-        # Exporter les paramètres si présents
-        if "parameters" in data:
-            params_dir = domain_dir / "parameters"
-            params_dir.mkdir(exist_ok=True)
-            exported["parameters"] = self.export_json(data["parameters"], "parameters.json")
-        
+        metadata_path = domain_dir / "domain_metadata.json"
+        with open(metadata_path, "w", encoding="utf-8") as stream:
+            json.dump(metadata, stream, indent=2, ensure_ascii=False, default=str)
+        exported["metadata"] = metadata_path
+        for key, filename in (("datasets", "datasets.json"), ("parameters", "parameters.json")):
+            if key not in data:
+                continue
+            target_dir = domain_dir / key
+            target_dir.mkdir(parents=True, exist_ok=True)
+            output_path = target_dir / filename
+            with open(output_path, "w", encoding="utf-8") as stream:
+                json.dump(data[key], stream, indent=2, ensure_ascii=False, default=str)
+            exported[key] = output_path
         return exported

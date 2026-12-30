@@ -485,9 +485,7 @@ class BaseCollector(ABC):
                     )
 
             # 8. Renommage ATOMIQUE
-            if final_path.exists():
-                final_path.unlink()
-            tmp_path.rename(final_path)
+            tmp_path.replace(final_path)
 
             return {
                 "file_path": str(final_path),

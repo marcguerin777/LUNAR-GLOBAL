@@ -1,0 +1,208 @@
+{
+  "domain_id": "22",
+  "slug": "desalination",
+  "generated_at": "2026-12-30T19:51:56.596802+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "22",
+    "slug": "desalination",
+    "name": "Dessalement et traitement de l'eau",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur le dessalement, salinité, membranes",
+    "sources": [
+      "fao_aquastat",
+      "gemstat",
+      "usgs_water",
+      "ofev_data",
+      "epa_water"
+    ],
+    "parameters": [
+      "salinity",
+      "ions",
+      "pressure",
+      "flow_rate",
+      "temperature",
+      "permeability",
+      "water_quality",
+      "energy_per_m3",
+      "membrane_lifetime",
+      "fouling"
+    ],
+    "criteria": [
+      "energy_efficiency",
+      "water_recovery_rate",
+      "membrane_longevity"
+    ],
+    "research_goals": [
+      "Énergie par mètre cube",
+      "Taux de récupération",
+      "Rétention des sels",
+      "Débit",
+      "Durée de vie des membranes",
+      "Résistance à l'encrassement",
+      "Impact des rejets concentrés"
+    ],
+    "validation_method": "Comparer les performances aux procédés de référence dans des conditions expérimentales comparables.",
+    "distinctions_required": [
+      "procedes_de_reference"
+    ]
+  },
+  "research_goals": [
+    "Énergie par mètre cube",
+    "Taux de récupération",
+    "Rétention des sels",
+    "Débit",
+    "Durée de vie des membranes",
+    "Résistance à l'encrassement",
+    "Impact des rejets concentrés"
+  ],
+  "expected_parameters": [
+    "salinity",
+    "ions",
+    "pressure",
+    "flow_rate",
+    "temperature",
+    "permeability",
+    "water_quality",
+    "energy_per_m3",
+    "membrane_lifetime",
+    "fouling"
+  ],
+  "expected_criteria": [
+    "energy_efficiency",
+    "water_recovery_rate",
+    "membrane_longevity"
+  ],
+  "validation_method": "Comparer les performances aux procédés de référence dans des conditions expérimentales comparables.",
+  "distinctions_required": [
+    "procedes_de_reference"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "gemstat",
+      "name": "GEMStat",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "usgs_water",
+      "name": "USGS Water Resources",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ofev_data",
+      "name": "OFEV Environmental Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "epa_water",
+      "name": "EPA Water Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "usgs_water"
+  ],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "energy_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "salinity",
+        "ions",
+        "pressure",
+        "flow_rate",
+        "temperature",
+        "permeability",
+        "water_quality",
+        "energy_per_m3",
+        "membrane_lifetime",
+        "fouling",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "water_recovery_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "salinity",
+        "ions",
+        "pressure",
+        "flow_rate",
+        "temperature",
+        "permeability",
+        "water_quality",
+        "energy_per_m3",
+        "membrane_lifetime",
+        "fouling",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "membrane_longevity",
+      "status": "not_evaluable",
+      "missing": [
+        "salinity",
+        "ions",
+        "pressure",
+        "flow_rate",
+        "temperature",
+        "permeability",
+        "water_quality",
+        "energy_per_m3",
+        "membrane_lifetime",
+        "fouling",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer les performances aux procédés de référence dans des conditions expérimentales comparables.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 1,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}
