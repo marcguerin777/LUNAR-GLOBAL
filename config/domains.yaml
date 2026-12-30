@@ -1,0 +1,1131 @@
+version: '1.0'
+domains:
+- id: '01'
+  slug: fusion
+  name: Fusion nucléaire
+  category: Physique, Énergie et Ingénierie
+  description: Données sur la fusion nucléaire, plasma, confinement,-instabilités
+  sources:
+  - iaea_fusion_data_lake
+  - iaea_ciclop
+  - ukea_open_step
+  - iaea_ffdb
+  parameters:
+  - plasma_temperature
+  - density
+  - pressure
+  - confinement
+  - instabilities
+  - energy
+  - transport
+  - magnetic_field
+  - geometry
+  - discharge_duration
+  - experimental_conditions
+  criteria:
+  - plasma_stability
+  - energy_gain
+  - confinement_time
+  research_goals:
+  - Améliorer le confinement
+  - Réduire les instabilités
+  - Améliorer la stabilité sur longue durée
+  - Optimiser le transport énergétique
+  - Identifier les configurations présentant de meilleures performances
+  validation_method: Prédictions sur des impulsions non utilisées pour la découverte,
+    puis comparaison entre plusieurs machines.
+  distinctions_required: []
+- id: '02'
+  slug: semiconductors
+  name: Puces et semi-conducteurs
+  category: Physique, Énergie et Ingénierie
+  description: Données sur les semi-conducteurs, band gap, mobilité, dopage
+  sources:
+  - materials_project
+  - nomad
+  - nist_materials_data
+  - nist_mgi
+  parameters:
+  - band_gap
+  - electron_mobility
+  - conductivity
+  - resistivity
+  - permittivity
+  - crystal_defects
+  - doping
+  - temperature
+  - structure
+  - power_consumption
+  criteria:
+  - band_gap_value
+  - carrier_mobility
+  - on_off_ratio
+  research_goals:
+  - Mobilité électronique élevée
+  - Faible consommation
+  - Stabilité thermique
+  - Faible fuite électrique
+  - Résistance aux défauts
+  - Compatibilité avec les procédés de fabrication
+  validation_method: Prédire des propriétés de matériaux dont les mesures expérimentales
+    sont conservées hors de l'apprentissage.
+  distinctions_required: []
+- id: '03'
+  slug: batteries
+  name: Batteries
+  category: Physique, Énergie et Ingénierie
+  description: Données sur les batteries, capacité, cycles, dégradation
+  sources:
+  - battery_archive
+  - nasa_pcoe
+  - materials_project
+  - digbat
+  parameters:
+  - capacity
+  - voltage
+  - current
+  - temperature
+  - cycle_count
+  - impedance
+  - energy
+  - energy_density
+  - degradation
+  - lifetime
+  - composition
+  - thermal_stability
+  criteria:
+  - capacity_retention
+  - cycle_life
+  - energy_density
+  - safety
+  research_goals:
+  - Densité énergétique élevée
+  - Dégradation lente
+  - Charge rapide
+  - Stabilité thermique
+  - Sécurité
+  - Disponibilité des éléments chimiques
+  - Faible coût matière
+  validation_method: Prédire la durée de vie et les performances de cellules ou de
+    cycles non utilisés pendant la recherche.
+  distinctions_required: []
+- id: '04'
+  slug: electric_thermal_motors
+  name: Moteurs électriques et thermiques
+  category: Physique, Énergie et Ingénierie
+  description: Données sur les moteurs, couple, vitesse, vibrations, usure
+  sources:
+  - nasa_pcoe
+  - phm_society
+  - nist_data
+  - uci_ml
+  parameters:
+  - torque
+  - speed
+  - power
+  - efficiency
+  - vibration
+  - temperature
+  - pressure
+  - current
+  - consumption
+  - wear
+  - thermal_losses
+  - lifetime
+  criteria:
+  - efficiency
+  - power_density
+  - reliability
+  research_goals:
+  - Rendement énergétique
+  - Puissance massique
+  - Pertes thermiques
+  - Résistance à l'usure
+  - Durée de vie
+  - Stabilité sous charge variable
+  validation_method: Prédiction sur des essais moteur indépendants et comparaison
+    aux mesures réelles.
+  distinctions_required: []
+- id: '05'
+  slug: rocket_propulsion
+  name: Moteurs-fusées et propulsion aérospatiale
+  category: Physique, Énergie et Ingénierie
+  description: Données sur la propulsion, poussée, tuyères, matériaux
+  sources:
+  - nasa_ntrs
+  - nasa_open_data
+  - nasa_pcoe
+  - esa
+  parameters:
+  - thrust
+  - flow_rate
+  - pressure
+  - temperature
+  - efficiency
+  - thermal_constraints
+  - vibration
+  - nozzle_geometry
+  - materials
+  - mass
+  - stability
+  criteria:
+  - specific_impulse
+  - thrust_to_weight
+  - reliability
+  research_goals:
+  - Rendement de conversion
+  - Stabilité thermique
+  - Résistance des matériaux
+  - Réduction de masse
+  - Fiabilité
+  - Durée de fonctionnement
+  validation_method: Reproduire les résultats d'essais publiés et tester les prédictions
+    sur des données indépendantes. Les rapports techniques ne sont pas tous accompagnés
+    de données brutes.
+  distinctions_required: []
+- id: '06'
+  slug: superconductors
+  name: Supraconducteurs et cuprates
+  category: Physique, Énergie et Ingénierie
+  description: Données sur les supraconducteurs, température critique Tc
+  sources:
+  - nims_supercon
+  - materials_project
+  - nomad
+  - cod
+  - cmpdc
+  parameters:
+  - critical_temperature
+  - crystal_structure
+  - composition
+  - doping
+  - resistivity
+  - magnetic_susceptibility
+  - pressure
+  - electronic_properties
+  - phases
+  criteria:
+  - critical_temperature
+  - phase_stability
+  - critical_current
+  research_goals:
+  - Température critique élevée
+  - Stabilité de phase
+  - Propriétés supraconductrices mesurées
+  - Pression de fonctionnement
+  - Reproductibilité
+  - Absence d'éléments indésirables si l'objectif le demande
+  validation_method: Distinguer strictement les candidats calculés, les matériaux
+    synthétisés et les supraconducteurs dont la transition a été mesurée.
+  distinctions_required:
+  - calculé
+  - synthétisé
+  - transition_mesurée
+- id: '07'
+  slug: trapped_ions_quantum
+  name: Ions piégés et informatique quantique
+  category: Physique, Énergie et Ingénierie
+  description: Données sur les ions piégés, états quantiques, fidelité
+  sources:
+  - eth_tiqi
+  - nist_data
+  - zenodo
+  - eth_research
+  parameters:
+  - quantum_states
+  - fidelity
+  - errors
+  - counts
+  - transitions
+  - coherence_time
+  - trap_geometry
+  - noise
+  - control_parameters
+  criteria:
+  - gate_fidelity
+  - coherence_time
+  - error_rate
+  research_goals:
+  - Fidélité des opérations
+  - Réduction des erreurs
+  - Stabilité
+  - Temps de cohérence
+  - Robustesse aux perturbations
+  - Efficacité de correction d'erreurs
+  validation_method: Prédire des résultats expérimentaux non utilisés et comparer
+    aux protocoles de référence.
+  distinctions_required: []
+- id: 08
+  slug: quantum_decoherence
+  name: Décohérence quantique
+  category: Physique, Énergie et Ingénierie
+  description: Données sur la décohérence, T1, T2, spectres de bruit
+  sources:
+  - eth_tiqi
+  - nist_data
+  - zenodo
+  - eth_research
+  parameters:
+  - T1
+  - T2
+  - noise_spectra
+  - states
+  - environment_interactions
+  - repeated_measurements
+  - temporal_evolution
+  - control_errors
+  criteria:
+  - T1_time
+  - T2_time
+  - coherence_preservation
+  research_goals:
+  - Identifier les mécanismes dominants de décohérence
+  - Prédire la perte de cohérence
+  - Déterminer les paramètres de protection
+  - Améliorer la robustesse des états
+  - Réduire les erreurs de mesure et de contrôle
+  validation_method: Tester sur des séries temporelles expérimentales indépendantes,
+    en séparant bruit de mesure et évolution physique.
+  distinctions_required:
+  - bruit_de_mesure
+  - evolution_physique
+- id: 09
+  slug: nuclear_energy
+  name: Énergie nucléaire
+  category: Physique, Énergie et Ingénierie
+  description: Données sur l'énergie nucléaire, réacteurs, combustible
+  sources:
+  - iaea_pris
+  - oecd_nea
+  - nndc
+  - nist_data
+  parameters:
+  - power
+  - availability
+  - efficiency
+  - fuel
+  - isotopes
+  - reactions
+  - temperature
+  - material_properties
+  - operating_conditions
+  - losses
+  criteria:
+  - capacity_factor
+  - thermal_efficiency
+  - safety_index
+  research_goals:
+  - Rendement
+  - Sûreté
+  - Stabilité
+  - Résistance des matériaux
+  - Gestion du combustible
+  - Réduction des pertes et déchets
+  validation_method: Benchmarks sur données de référence et résultats expérimentaux
+    publiés. Ne pas confondre statistiques de réacteurs et données physiques détaillées
+    de fonctionnement.
+  distinctions_required:
+  - statistiques_reacteurs
+  - donnees_physiques_detaillees
+- id: '10'
+  slug: molecular_biology
+  name: Biologie moléculaire et protéines
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur les protéines, séquences, structures 3D
+  sources:
+  - rcsb_pdb
+  - uniprot
+  - embl_ebi
+  - ncbi_geo
+  - alphafold_db
+  parameters:
+  - sequences
+  - three_d_structures
+  - folding
+  - mutations
+  - active_sites
+  - interactions
+  - expression
+  - stability
+  - affinity
+  - measured_activity
+  criteria:
+  - structure_resolution
+  - sequence_identity
+  - binding_affinity
+  research_goals:
+  - Structure compatible avec la fonction
+  - Stabilité moléculaire
+  - Activité mesurée
+  - Sélectivité
+  - Interactions reproductibles
+  validation_method: Confronter les prédictions à des structures et expériences indépendantes,
+    notamment enzymatiques.
+  distinctions_required:
+  - structures_experimentales
+  - predictions_informatiques
+- id: '11'
+  slug: cancer
+  name: Cancer et apparition des tumeurs
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur le cancer, mutations, expression ARN
+  sources:
+  - nci_gdc
+  - proteomic_datacommons
+  - imaging_datacommons
+  - depmap
+  - cbioportal
+  - tcga
+  parameters:
+  - mutations
+  - rna_expression
+  - methylation
+  - proteins
+  - tumor_microenvironment
+  - histology
+  - progression
+  - cell_dependencies
+  - treatment_response
+  criteria:
+  - mutation_frequency
+  - survival_rate
+  - treatment_efficacy
+  research_goals:
+  - Identifier les transitions vers un état tumoral
+  - Distinguer facteurs causaux et corrélations
+  - Identifier les mécanismes de prolifération
+  - Prédire les dépendances cellulaires
+  - Détecter les différences entre tissus sains et tumoraux
+  - Reproduire les résultats sur des cohortes indépendantes
+  validation_method: Confronter les hypothèses à des cohortes indépendantes et distinguer
+    les observations statistiques des mécanismes causaux démontrés.
+  distinctions_required:
+  - observations_statistiques
+  - mecanismes_causaux_demonstrés
+- id: '12'
+  slug: vaccines_immunology
+  name: Vaccins et immunologie
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur les vaccins, antigènes, réponses immunitaires
+  sources:
+  - immport
+  - iedb
+  - ncbi_geo
+  - clinical_trials
+  - rcsb_pdb
+  parameters:
+  - antigens
+  - epitopes
+  - antibodies
+  - cytokines
+  - lymphocytes
+  - immune_responses
+  - immunogenicity
+  - specificity
+  - response_duration
+  - clinical_trials
+  criteria:
+  - immunogenicity_score
+  - antibody_titer
+  - protection_duration
+  research_goals:
+  - Reconnaissance antigénique
+  - Immunogénicité mesurée
+  - Spécificité
+  - Durée de réponse
+  - Tolérance
+  - Reproductibilité
+  validation_method: Comparer les résultats à des observations immunologiques indépendantes
+    et aux résultats cliniques disponibles.
+  distinctions_required:
+  - resultats_precliniques
+  - resultats_cliniques
+- id: '13'
+  slug: virology
+  name: Virologie
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur les virus, génomes, mutations, évolution
+  sources:
+  - genbank
+  - ncbi_sra
+  - rcsb_pdb
+  - ena
+  - niaid
+  - gisaid
+  parameters:
+  - genomes
+  - viral_proteins
+  - mutations
+  - evolution
+  - host_virus_interactions
+  - immune_data
+  - genetic_diversity
+  - epidemiological_data
+  criteria:
+  - genome_coverage
+  - mutation_rate
+  - host_range
+  research_goals:
+  - Conservation des régions fonctionnelles
+  - Évolution génétique
+  - Interaction avec les protéines hôtes
+  - Mécanismes de réplication
+  - Réponse immunitaire
+  - Reproductibilité sur plusieurs isolats et cohortes
+  validation_method: Tester les hypothèses sur des données indépendantes et distinguer
+    les résultats informatiques des validations biologiques expérimentales.
+  distinctions_required:
+  - resultats_informatiques
+  - validations_biologiques_experimentales
+- id: '14'
+  slug: brain_neurosciences
+  name: Cerveau et neurosciences
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur le cerveau, IRM, EEG, activité neuronale
+  sources:
+  - openneuro
+  - allen_brain_atlas
+  - brainlife
+  - neurodata
+  - dandi
+  parameters:
+  - mri
+  - fmri
+  - eeg
+  - neuronal_activity
+  - connectivity
+  - transcriptomics
+  - anatomy
+  - electrical_signals
+  - temporal_dynamics
+  criteria:
+  - signal_quality
+  - spatial_resolution
+  - temporal_resolution
+  research_goals:
+  - Connectivité fonctionnelle
+  - Propagation des signaux
+  - Synchronisation
+  - Relations structure-fonction
+  - Dynamique temporelle
+  - Reproductibilité entre sujets et laboratoires
+  validation_method: Tester les modèles sur des sujets, des sessions et des jeux de
+    données indépendants.
+  distinctions_required: []
+- id: '15'
+  slug: cellular_aging
+  name: Vieillissement cellulaire
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur le vieillissement, sénescence, mitochondries
+  sources:
+  - ncbi_geo
+  - gtex
+  - ageing_research
+  - human_ageing_genomic
+  - allen_aging
+  parameters:
+  - gene_expression
+  - senescence
+  - mitochondria
+  - inflammation
+  - metabolism
+  - cellular_damage
+  - biological_age
+  - functional_markers
+  criteria:
+  - aging_marker_expression
+  - senescence_score
+  - mitochondrial_function
+  research_goals:
+  - Distinguer vieillissement chronologique et biologique
+  - Identifier les marqueurs reproductibles
+  - Caractériser les mécanismes de sénescence
+  - Mesurer la perte fonctionnelle
+  - Tester les relations sur plusieurs tissus et organismes
+  validation_method: Vérifier les marqueurs et mécanismes sur plusieurs cohortes,
+    tissus et organismes indépendants.
+  distinctions_required:
+  - vieillissement_chronologique
+  - vieillissement_biologique
+- id: '16'
+  slug: gynecological_health
+  name: Santé gynécologique et dysménorrhée
+  category: Biologie, Santé et Sciences du Vivant
+  description: Données sur la santé gynécologique, dysménorrhée, endométriose
+  sources:
+  - clinical_trials
+  - ncbi_geo
+  - embl_ebi
+  - who_data
+  - world_bank
+  parameters:
+  - prostaglandins
+  - inflammation
+  - hormones
+  - uterine_contractions
+  - endometriosis
+  - symptoms
+  - treatments
+  - clinical_measurements
+  - therapeutic_outcomes
+  criteria:
+  - pain_reduction
+  - symptom_improvement
+  - treatment_efficacy
+  research_goals:
+  - Distinguer dysménorrhée primaire et secondaire
+  - Séparer douleurs menstruelles et endométriose
+  - Identifier les marqueurs biologiques pertinents
+  - Rechercher les relations entre inflammation, contractions et douleur
+  - Évaluer les traitements avec des résultats cliniques mesurés
+  validation_method: Combiner plusieurs cohortes et publications. Il n'existe pas
+    une grande base ouverte universelle réunissant toutes les mesures biologiques
+    et cliniques nécessaires.
+  distinctions_required:
+  - dysmenorrhee_primaire
+  - dysmenorrhee_secondaire
+- id: '17'
+  slug: agriculture_crops
+  name: Agriculture et variétés végétales
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur l'agriculture, variétés, rendements, génomes
+  sources:
+  - faostat
+  - fao_agris
+  - genesys_pgr
+  - crop_trust
+  - cip
+  - cgiar
+  parameters:
+  - genomes
+  - varieties
+  - yield
+  - rainfall
+  - soils
+  - nutrients
+  - diseases
+  - temperature
+  - drought_resistance
+  - genetic_diversity
+  criteria:
+  - yield_potential
+  - drought_tolerance
+  - disease_resistance
+  research_goals:
+  - Rendement par hectare
+  - Résistance hydrique
+  - Résistance aux maladies
+  - Adaptation au sol
+  - Qualité nutritionnelle
+  - Stabilité du rendement
+  - Diversité génétique
+  validation_method: Tester les prédictions sur des variétés, saisons, régions et
+    conditions climatiques indépendantes.
+  distinctions_required: []
+- id: '18'
+  slug: food_production
+  name: Production alimentaire et rendement agricole
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur la production alimentaire, pertes, consommation
+  sources:
+  - faostat
+  - fao_food_loss
+  - fao_aquastat
+  - fao_land_water
+  - world_bank
+  parameters:
+  - yields
+  - harvests
+  - losses
+  - consumption
+  - irrigation
+  - energy
+  - transport
+  - storage
+  - food_availability
+  - water_resources
+  criteria:
+  - production_efficiency
+  - loss_reduction
+  - food_security_index
+  research_goals:
+  - Rendement net
+  - Pertes après récolte
+  - Consommation d'eau
+  - Consommation énergétique
+  - Qualité nutritionnelle
+  - Robustesse face aux aléas
+  - Coût de production
+  validation_method: Comparer les modèles à des résultats agricoles réels sur des
+    périodes et régions non utilisées lors de la découverte.
+  distinctions_required: []
+- id: '19'
+  slug: solar_energy
+  name: Énergie solaire et photovoltaïque
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur l'énergie solaire, photovoltaïque, matériaux
+  sources:
+  - materials_project
+  - nomad
+  - nrel_pv
+  - nrel_pvdaq
+  - nsrdb
+  - cod
+  parameters:
+  - band_gap
+  - absorption
+  - mobility
+  - recombination
+  - photovoltaic_efficiency
+  - stability
+  - irradiance
+  - temperature
+  - aging
+  - crystal_structure
+  criteria:
+  - conversion_efficiency
+  - stability_index
+  - cost_per_watt
+  research_goals:
+  - Absence de plomb et d'argent si c'est la contrainte
+  - Band gap adapté à l'application visée
+  - Stabilité thermodynamique et environnementale
+  - Mobilité des porteurs
+  - Faible recombinaison
+  - Éléments abondants et peu toxiques
+  - Faisabilité de synthèse
+  - Rendement expérimental
+  validation_method: Distinguer les matériaux calculés, synthétisés et caractérisés
+    expérimentalement. Les performances calculées ne constituent pas une preuve de
+    rendement photovoltaïque réel.
+  distinctions_required:
+  - materiaux_calcules
+  - materiaux_synthetikès
+  - caracterises_experimentalement
+- id: '20'
+  slug: electric_production
+  name: Production électrique et transition énergétique
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur la production électrique, réseau, émissions
+  sources:
+  - eia_open_data
+  - entsoe
+  - open_power_system
+  - ember_data
+  - iea_data
+  parameters:
+  - production
+  - consumption
+  - price
+  - demand
+  - grid
+  - losses
+  - storage
+  - installed_capacity
+  - emissions
+  - availability
+  criteria:
+  - grid_stability
+  - renewable_penetration
+  - emission_reduction
+  research_goals:
+  - Rendement global
+  - Réduction des pertes
+  - Stabilité réseau
+  - Intégration des renouvelables
+  - Disponibilité du stockage
+  - Coût de production
+  - Émissions par kWh
+  validation_method: Tester les optimisations sur des séries temporelles indépendantes
+    et des scénarios de demande différents.
+  distinctions_required: []
+- id: '21'
+  slug: pollution
+  name: Pollution et dépollution
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur la pollution, concentrations, émissions
+  sources:
+  - eea_datahub
+  - swiss_foen
+  - unep_data
+  - openaq
+  - us_epa
+  parameters:
+  - concentrations
+  - emissions
+  - particulates
+  - heavy_metals
+  - organic_pollutants
+  - soils
+  - water
+  - dispersion
+  - time_series
+  - degradation_products
+  criteria:
+  - air_quality_index
+  - emission_reduction
+  - pollution_level
+  research_goals:
+  - Réduction de concentration
+  - Vitesse de dégradation
+  - Sélectivité de dépollution
+  - Toxicité des sous-produits
+  - Consommation énergétique
+  - Coût de traitement
+  - Efficacité à différentes concentrations
+  validation_method: Comparer les prédictions à des mesures de terrain ou de laboratoire
+    indépendantes et vérifier les éventuels sous-produits toxiques.
+  distinctions_required:
+  - mesures_terrain
+  - mesures_laboratoire
+- id: '22'
+  slug: desalination
+  name: Dessalement et traitement de l'eau
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur le dessalement, salinité, membranes
+  sources:
+  - fao_aquastat
+  - gemstat
+  - usgs_water
+  - ofev_data
+  - epa_water
+  parameters:
+  - salinity
+  - ions
+  - pressure
+  - flow_rate
+  - temperature
+  - permeability
+  - water_quality
+  - energy_per_m3
+  - membrane_lifetime
+  - fouling
+  criteria:
+  - energy_efficiency
+  - water_recovery_rate
+  - membrane_longevity
+  research_goals:
+  - Énergie par mètre cube
+  - Taux de récupération
+  - Rétention des sels
+  - Débit
+  - Durée de vie des membranes
+  - Résistance à l'encrassement
+  - Impact des rejets concentrés
+  validation_method: Comparer les performances aux procédés de référence dans des
+    conditions expérimentales comparables.
+  distinctions_required:
+  - procedes_de_reference
+- id: '23'
+  slug: recycling
+  name: Recyclage et économie circulaire
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur le recyclage, déchets, matériaux récupérables
+  sources:
+  - eea_datahub
+  - us_epa_recycling
+  - usgs_minerals
+  - materials_project
+  - fao_food_loss
+  parameters:
+  - waste_composition
+  - recoverable_materials
+  - purity
+  - separation
+  - energy
+  - recovery_rate
+  - residues
+  - costs
+  - reuse_cycles
+  criteria:
+  - recovery_rate
+  - material_purity
+  - economic_viability
+  research_goals:
+  - Taux de récupération
+  - Pureté du matériau recyclé
+  - Énergie consommée
+  - Quantité de résidus
+  - Coût de séparation
+  - Nombre de cycles de réutilisation
+  - Impact environnemental
+  validation_method: Comparer le rendement de récupération, la pureté et les consommations
+    aux procédés industriels existants.
+  distinctions_required:
+  - procedes_industriels_existants
+- id: '24'
+  slug: resistant_materials
+  name: Nouveaux matériaux résistants
+  category: Agriculture, Environnement et Matériaux
+  description: Données sur les matériaux, dureté, élasticité, corrosion
+  sources:
+  - nist_materials
+  - materials_project
+  - nomad
+  - cod
+  - nist_srd
+  parameters:
+  - hardness
+  - elasticity
+  - conductivity
+  - mechanical_strength
+  - fatigue
+  - corrosion
+  - structure
+  - defects
+  - thermal_stability
+  - mass
+  - element_availability
+  criteria:
+  - mechanical_strength
+  - corrosion_resistance
+  - weight_ratio
+  research_goals:
+  - Résistance mécanique
+  - Résistance à la fatigue
+  - Résistance thermique
+  - Résistance chimique
+  - Masse
+  - Durabilité
+  - Disponibilité des matières premières
+  - Synthétisabilité
+  validation_method: Comparer les propriétés prédites aux mesures expérimentales et
+    vérifier la faisabilité de synthèse.
+  distinctions_required:
+  - proprietes_predites
+  - mesures_experimentales
+- id: '25'
+  slug: cybersecurity
+  name: Cybersécurité
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur la cybersécurité, CVE, vulnérabilités (défensif)
+  sources:
+  - nist_nvd
+  - cve
+  - unb_cic
+  - mitre_attack
+  - cisa_kev
+  - virustotal
+  parameters:
+  - CVE
+  - CVSS
+  - configurations
+  - software_dependencies
+  - events
+  - network_logs
+  - anomalies
+  - detection_rate
+  - false_positives
+  - detection_delays
+  criteria:
+  - detection_accuracy
+  - false_positive_rate
+  - response_time
+  research_goals:
+  - Taux de détection
+  - Faux positifs
+  - Temps de détection
+  - Robustesse face aux nouvelles attaques
+  - Capacité de généralisation
+  - Réduction de la surface d'exposition
+  validation_method: Séparation chronologique des données d Entraînement et de test,
+    tests sur des attaques inconnues et évaluation défensive uniquement.
+  distinctions_required:
+  - evaluation_defensive_uniquement
+  - separation_chronologique
+- id: '26'
+  slug: financial_portfolios
+  name: Optimisation de portefeuilles financiers
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur les marchés financiers, prix, volatilité
+  sources:
+  - fred
+  - ecb_data
+  - bis_statistics
+  - world_bank
+  - alpha_vantage
+  parameters:
+  - prices
+  - returns
+  - volatility
+  - interest_rates
+  - correlations
+  - liquidity
+  - volumes
+  - inflation
+  - macroeconomic_indicators
+  - transaction_costs
+  - drawdown
+  criteria:
+  - sharpe_ratio
+  - max_drawdown
+  - volatility
+  research_goals:
+  - Rendement ajusté au risque
+  - Drawdown maximal
+  - Volatilité
+  - Corrélation entre actifs
+  - Liquidité
+  - Résistance aux crises
+  - Coûts de transaction
+  - Stabilité hors échantillon
+  validation_method: Backtests chronologiques, prise en compte des frais, du slippage
+    et du biais de survivance. Éviter toute fuite d'information future.
+  distinctions_required:
+  - biais_de_survivance
+  - fuite_information_future
+- id: '27'
+  slug: formula1
+  name: Formule 1 et stratégie de course
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur la F1, vitesse, pneus, stratégie
+  sources:
+  - fastf1
+  - jolpica_f1
+  - fia
+  - kaggle
+  parameters:
+  - speed
+  - acceleration
+  - lap_times
+  - sectors
+  - tires
+  - pit_stops
+  - positions
+  - weather
+  - gaps
+  - degradation
+  - pit_windows
+  criteria:
+  - lap_time
+  - tire_degradation
+  - pit_strategy_efficiency
+  research_goals:
+  - Temps total de course
+  - Dégradation des pneus
+  - Fenêtre optimale d'arrêt
+  - Perte de temps dans les stands
+  - Consommation de carburant lorsqu'elle est disponible
+  - Robustesse de la stratégie aux changements météorologiques
+  - Incertitude des prédictions
+  validation_method: Reconstruire des courses passées en n'utilisant que les informations
+    disponibles au moment de chaque décision. Les données publiques ne donnent pas
+    accès à tous les paramètres internes des équipes.
+  distinctions_required:
+  - infos_disponibles_au_moment_de_la_decision
+- id: '28'
+  slug: industrial_production
+  name: Chaînes de production et rendement industriel
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur la production industrielle, rendement, défauts
+  sources:
+  - nist_data
+  - nasa_pcoe
+  - uci_ml
+  - kaggle
+  - european_data_portal
+  parameters:
+  - cycle_time
+  - efficiency
+  - capacity
+  - downtime
+  - defects
+  - inventory
+  - energy
+  - lead_times
+  - material_flow
+  - machine_utilization
+  criteria:
+  - overall_equipment_effectiveness
+  - defect_rate
+  - throughput
+  research_goals:
+  - Unités produites par heure
+  - Taux de défauts
+  - Temps d'arrêt
+  - Rendement matière
+  - Consommation énergétique par unité
+  - Temps de traversée
+  - Taux d'utilisation des machines
+  validation_method: Tester les optimisations sur des périodes ou des lignes de production
+    indépendantes et vérifier qu'elles respectent les contraintes physiques et opérationnelles.
+  distinctions_required:
+  - contraintes_physiques
+  - contraintes_operationnelles
+- id: '29'
+  slug: logistics
+  name: Logistique et optimisation des flux
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur la logistique, itinéraires, coûts, flux
+  sources:
+  - or_library
+  - its_datahub
+  - european_data_portal
+  - openstreetmap
+  - un_comtrade
+  parameters:
+  - distances
+  - routes
+  - capacities
+  - inventory
+  - demands
+  - delays
+  - costs
+  - flows
+  - delivery_constraints
+  - energy_consumption
+  criteria:
+  - cost_efficiency
+  - delivery_time
+  - route_optimization
+  research_goals:
+  - Coût total
+  - Temps de livraison
+  - Kilomètres parcourus
+  - Consommation énergétique
+  - Taux de remplissage
+  - Retards
+  - Robustesse face aux perturbations
+  - Utilisation des ressources
+  validation_method: Comparer les solutions aux méthodes de référence sur des instances
+    non utilisées pendant la recherche.
+  distinctions_required:
+  - methodes_de_reference
+- id: '30'
+  slug: energy_infrastructure
+  name: Systèmes solaires et infrastructures énergétiques
+  category: Informatique, Économie et Systèmes Industriels
+  description: Données sur les infrastructures énergétiques, solaire, réseau
+  sources:
+  - nrel_nsrdb
+  - nrel_solar
+  - open_power_system
+  - entsoe
+  - eia_open_data
+  parameters:
+  - irradiance
+  - photovoltaic_production
+  - weather
+  - storage
+  - demand
+  - price
+  - grid_losses
+  - availability
+  - global_efficiency
+  - emissions
+  criteria:
+  - system_efficiency
+  - grid_reliability
+  - cost_effectiveness
+  research_goals:
+  - Production nette
+  - Rendement global
+  - Pertes de conversion et de transport
+  - Capacité de stockage
+  - Stabilité
+  - Coût par kWh
+  - Émissions
+  - Résilience aux variations météorologiques
+  validation_method: Tester les performances sur des séries temporelles et des conditions
+    météorologiques indépendantes.
+  distinctions_required: []

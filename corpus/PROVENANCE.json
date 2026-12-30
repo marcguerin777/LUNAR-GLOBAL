@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "corpus_status": "partial_extracts",
+  "description": "Cinq fichiers uniques fournis par l'utilisateur, versionnés sans les présenter comme des datasets complets.",
+  "transfer_audit": {
+    "files_received": 6,
+    "unique_files_versioned": 5,
+    "reference_manifest_matches": 5,
+    "duplicate_files_ignored": [
+      {
+        "filename": "AI4I_2020_EXTRACT_FIRST_50_RECORDS.csv",
+        "sha256": "074b70118b731eb49a5d6fada00560f307a089f8963c22560339202353588e63",
+        "reason": "second upload identical to the retained file"
+      }
+    ],
+    "validation_scope": "SHA-256 and CSV structure only; no independent scientific validation"
+  },
+  "files": [
+    {
+      "path": "01_fusion/raw/SPR45_2D_Wall.csv",
+      "original_filename": "SPR45_2D_Wall 2.csv",
+      "domain_id": "01",
+      "domain_slug": "fusion",
+      "source_id": "ukea_open_step",
+      "source_status": "configured",
+      "official_url": "https://github.com/ukaea/OpenSTEP",
+      "evidence_type": "simulated",
+      "evidence_detail": "OpenSTEP simulation output, not an experimental plasma measurement",
+      "dataset_completeness": "single_file_not_full_dataset",
+      "complete_dataset": false,
+      "record_count": 514,
+      "record_count_basis": "data rows after the two CSV header rows",
+      "size_bytes": 11288,
+      "sha256": "fcdd5375dbecfbedc8ab7fb3b18c5d624dee05344793509f1fc0647c76889c1a",
+      "reference_manifest_match": true,
+      "license_or_terms": "CC BY 4.0 (repository README in the supplied register); verify file-level terms",
+      "provenance": "User-supplied file; identical to the OpenSTEP file already extracted in the runtime data directory",
+      "validation_status": "hash_verified_against_supplied_manifest_only"
+    },
+    {
+      "path": "06_superconductors/raw/SuperCon_training_EXTRACT_FIRST_15_ROWS.csv",
+      "original_filename": "SuperCon_training_EXTRACT_FIRST_15_ROWS.csv",
+      "domain_id": "06",
+      "domain_slug": "superconductors",
+      "source_id": "uci_superconductivity",
+      "source_status": "supplemental_candidate_not_in_active_119_sources",
+      "official_url": "https://archive.ics.uci.edu/dataset/464/superconductivty+data",
+      "evidence_type": "literature_reported",
+      "evidence_detail": "Compiled formula and critical-temperature values; not an independent experimental validation",
+      "dataset_completeness": "partial_extract_15_rows",
+      "complete_dataset": false,
+      "record_count": 15,
+      "record_count_basis": "data rows after one CSV header row",
+      "size_bytes": 339,
+      "sha256": "22cb5ece3addab9625b3c0027ad087cfabb0dd24d182005c28788b843001ee03",
+      "reference_manifest_match": true,
+      "license_or_terms": "CC BY 4.0 in the supplied supplemental source register",
+      "provenance": "User-supplied extract; the filename explicitly limits it to the first 15 rows",
+      "validation_status": "hash_verified_against_supplied_manifest_only"
+    },
+    {
+      "path": "24_resistant_materials/raw/ESOL_dataset_EXTRACT_FIRST_15_ROWS.csv",
+      "original_filename": "ESOL_dataset_EXTRACT_FIRST_15_ROWS.csv",
+      "domain_id": "24",
+      "domain_slug": "resistant_materials",
+      "source_id": "esol_dataset",
+      "source_status": "not_in_active_source_register",
+      "official_url": null,
+      "evidence_type": "mixed",
+      "evidence_components": [
+        {
+          "column": "ESOL predicted log solubility in mols per litre",
+          "evidence_type": "predicted"
+        },
+        {
+          "column": "measured log solubility in mols per litre",
+          "evidence_type": "experimental_measured"
+        }
+      ],
+      "dataset_completeness": "partial_extract_15_rows",
+      "complete_dataset": false,
+      "record_count": 15,
+      "record_count_basis": "data rows after one CSV header row",
+      "size_bytes": 1428,
+      "sha256": "4f8079cc381983bec56545b660086657a651f7c4151d8b6413590fed075a0e08",
+      "reference_manifest_match": true,
+      "license_or_terms": "not documented in the supplied lot; verify before reuse",
+      "provenance": "User-supplied extract; predicted and measured columns are kept distinct",
+      "validation_status": "hash_verified_against_supplied_manifest_only"
+    },
+    {
+      "path": "27_formula1/raw/Jolpica_F1_2024_RESULTS_EXTRACT_FIRST_30_RECORDS.csv",
+      "original_filename": "Jolpica_F1_2024_RESULTS_EXTRACT_FIRST_30_RECORDS.csv",
+      "domain_id": "27",
+      "domain_slug": "formula1",
+      "source_id": "jolpica_f1",
+      "source_status": "configured",
+      "official_url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+      "evidence_type": "observational",
+      "evidence_detail": "Historical race results, not telemetry or tire-degradation measurements",
+      "dataset_completeness": "partial_extract_30_records",
+      "complete_dataset": false,
+      "record_count": 30,
+      "record_count_basis": "data rows after one CSV header row",
+      "size_bytes": 3770,
+      "sha256": "f5441d4319c8ae114213c3c8d045baafb068a2ad234e27c2fde251dce98f2637",
+      "reference_manifest_match": true,
+      "license_or_terms": "Per API/data terms in the supplied collection register",
+      "provenance": "User-supplied extract; the filename explicitly limits it to the first 30 records",
+      "validation_status": "hash_verified_against_supplied_manifest_only"
+    },
+    {
+      "path": "28_industrial_production/raw/AI4I_2020_EXTRACT_FIRST_50_RECORDS.csv",
+      "original_filename": "AI4I_2020_EXTRACT_FIRST_50_RECORDS.csv",
+      "domain_id": "28",
+      "domain_slug": "industrial_production",
+      "source_id": "uci_ml",
+      "source_status": "configured",
+      "official_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+      "evidence_type": "synthetic",
+      "evidence_detail": "Synthetic predictive-maintenance records, not proof of real factory generalization",
+      "dataset_completeness": "partial_extract_50_rows",
+      "complete_dataset": false,
+      "record_count": 50,
+      "record_count_basis": "data rows after one CSV header row",
+      "size_bytes": 2577,
+      "sha256": "074b70118b731eb49a5d6fada00560f307a089f8963c22560339202353588e63",
+      "reference_manifest_match": true,
+      "license_or_terms": "CC BY 4.0 in the supplied dataset register",
+      "provenance": "User-supplied extract; two identical uploads were received and one copy was retained",
+      "validation_status": "hash_verified_against_supplied_manifest_only"
+    }
+  ]
+}

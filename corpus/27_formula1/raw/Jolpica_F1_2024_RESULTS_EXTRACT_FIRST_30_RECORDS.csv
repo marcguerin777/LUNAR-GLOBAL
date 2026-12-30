@@ -1,0 +1,31 @@
+season,round,race_name,date,circuit_name,position,points,grid_position,laps,status,driver_number,driver_code,driver_given_name,driver_family_name,constructor_name,constructor_nationality,race_type
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,1,26,1,57,Finished,33,VER,Max,Verstappen,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,2,18,5,57,Finished,11,PER,Sergio,Pérez,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,3,15,4,57,Finished,55,SAI,Carlos,Sainz,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,4,12,2,57,Finished,16,LEC,Charles,Leclerc,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,5,10,3,57,Finished,63,RUS,George,Russell,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,6,8,7,57,Finished,4,NOR,Lando,Norris,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,7,6,9,57,Finished,44,HAM,Lewis,Hamilton,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,8,4,8,57,Finished,81,PIA,Oscar,Piastri,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,9,2,6,57,Finished,14,ALO,Fernando,Alonso,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,10,1,12,57,Finished,18,STR,Lance,Stroll,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,11,0,17,56,Lapped,24,ZHO,Guanyu,Zhou,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,12,0,15,56,Lapped,20,MAG,Kevin,Magnussen,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,13,0,14,56,Lapped,3,RIC,Daniel,Ricciardo,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,14,0,11,56,Lapped,22,TSU,Yuki,Tsunoda,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,15,0,13,56,Lapped,23,ALB,Alexander,Albon,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,16,0,10,56,Lapped,27,HUL,Nico,Hülkenberg,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,17,0,19,56,Lapped,31,OCO,Esteban,Ocon,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,18,0,20,56,Lapped,10,GAS,Pierre,Gasly,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,19,0,16,56,Lapped,77,BOT,Valtteri,Bottas,,,main_race
+2024,1,Bahrain Grand Prix,2024-03-02,Bahrain International Circuit,20,0,18,55,Lapped,2,SAR,Logan,Sargeant,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,1,25,1,50,Finished,33,VER,Max,Verstappen,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,2,18,3,50,Finished,11,PER,Sergio,Pérez,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,3,16,2,50,Finished,16,LEC,Charles,Leclerc,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,4,12,5,50,Finished,81,PIA,Oscar,Piastri,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,5,10,4,50,Finished,14,ALO,Fernando,Alonso,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,6,8,7,50,Finished,63,RUS,George,Russell,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,7,6,11,50,Finished,87,BEA,Oliver,Bearman,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,8,4,6,50,Finished,4,NOR,Lando,Norris,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,9,2,8,50,Finished,44,HAM,Lewis,Hamilton,,,main_race
+2024,2,Saudi Arabian Grand Prix,2024-03-09,Jeddah Corniche Circuit,10,1,15,50,Finished,27,HUL,Nico,Hülkenberg,,,main_race

@@ -1,0 +1,224 @@
+{
+  "domain_id": "21",
+  "slug": "pollution",
+  "generated_at": "2026-12-30T19:51:56.596132+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "21",
+    "slug": "pollution",
+    "name": "Pollution et dépollution",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur la pollution, concentrations, émissions",
+    "sources": [
+      "eea_datahub",
+      "swiss_foen",
+      "unep_data",
+      "openaq",
+      "us_epa"
+    ],
+    "parameters": [
+      "concentrations",
+      "emissions",
+      "particulates",
+      "heavy_metals",
+      "organic_pollutants",
+      "soils",
+      "water",
+      "dispersion",
+      "time_series",
+      "degradation_products"
+    ],
+    "criteria": [
+      "air_quality_index",
+      "emission_reduction",
+      "pollution_level"
+    ],
+    "research_goals": [
+      "Réduction de concentration",
+      "Vitesse de dégradation",
+      "Sélectivité de dépollution",
+      "Toxicité des sous-produits",
+      "Consommation énergétique",
+      "Coût de traitement",
+      "Efficacité à différentes concentrations"
+    ],
+    "validation_method": "Comparer les prédictions à des mesures de terrain ou de laboratoire indépendantes et vérifier les éventuels sous-produits toxiques.",
+    "distinctions_required": [
+      "mesures_terrain",
+      "mesures_laboratoire"
+    ]
+  },
+  "research_goals": [
+    "Réduction de concentration",
+    "Vitesse de dégradation",
+    "Sélectivité de dépollution",
+    "Toxicité des sous-produits",
+    "Consommation énergétique",
+    "Coût de traitement",
+    "Efficacité à différentes concentrations"
+  ],
+  "expected_parameters": [
+    "concentrations",
+    "emissions",
+    "particulates",
+    "heavy_metals",
+    "organic_pollutants",
+    "soils",
+    "water",
+    "dispersion",
+    "time_series",
+    "degradation_products"
+  ],
+  "expected_criteria": [
+    "air_quality_index",
+    "emission_reduction",
+    "pollution_level"
+  ],
+  "validation_method": "Comparer les prédictions à des mesures de terrain ou de laboratoire indépendantes et vérifier les éventuels sous-produits toxiques.",
+  "distinctions_required": [
+    "mesures_terrain",
+    "mesures_laboratoire"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "eea_datahub",
+      "name": "EEA Datahub",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "openaq",
+      "name": "OpenAQ",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "world_bank_forest_area",
+      "name": "World Bank — Superficie forestière (km²)",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "swiss_foen",
+      "name": "Swiss FOEN/BAFU",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "unep_data",
+      "name": "UNEP Data Hubs",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "us_epa",
+      "name": "US EPA Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "air_quality_index",
+      "status": "not_evaluable",
+      "missing": [
+        "concentrations",
+        "emissions",
+        "particulates",
+        "heavy_metals",
+        "organic_pollutants",
+        "soils",
+        "water",
+        "dispersion",
+        "time_series",
+        "degradation_products",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "emission_reduction",
+      "status": "not_evaluable",
+      "missing": [
+        "concentrations",
+        "emissions",
+        "particulates",
+        "heavy_metals",
+        "organic_pollutants",
+        "soils",
+        "water",
+        "dispersion",
+        "time_series",
+        "degradation_products",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "pollution_level",
+      "status": "not_evaluable",
+      "missing": [
+        "concentrations",
+        "emissions",
+        "particulates",
+        "heavy_metals",
+        "organic_pollutants",
+        "soils",
+        "water",
+        "dispersion",
+        "time_series",
+        "degradation_products",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer les prédictions à des mesures de terrain ou de laboratoire indépendantes et vérifier les éventuels sous-produits toxiques.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 6,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

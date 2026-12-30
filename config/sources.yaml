@@ -1,0 +1,2372 @@
+version: '1.0'
+sources:
+- source_id: iaea_fusion_data_lake
+  domain_id: '01'
+  name: IAEA Fusion Data Lake
+  official_url: https://nucleus.iaea.org/sites/ai4atoms/ai4fusion/SitePages/IAEA-Fusion-Data-Lake-Project.aspx
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: IAEA Terms of Use
+  terms_url: https://nucleus.iaea.org/sites/ai4atoms/ai4fusion/SitePages/Terms.aspx
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Portail web, pas d'API publique documentée
+- source_id: iaea_ciclop
+  domain_id: '01'
+  name: IAEA CICLOP
+  official_url: https://nucleus.iaea.org/sites/fusion-portal/ciclop/SitePages/Home.aspx
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: IAEA Terms of Use
+  terms_url: https://nucleus.iaea.org/sites/fusion-portal/SitePages/Terms.aspx
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Codes et données de simulation, accès sur demande
+- source_id: ukea_open_step
+  domain_id: '01'
+  name: UKAEA OpenSTEP
+  official_url: https://github.com/ukaea/OpenSTEP
+  api_url: https://api.github.com/repos/ukaea/OpenSTEP
+  access_type: git_repository
+  authentication_required: false
+  environment_key: null
+  license: BSD-3-Clause
+  terms_url: https://github.com/ukaea/OpenSTEP/blob/master/LICENSE
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - python
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Dépôt GitHub public avec code et données
+- source_id: iaea_ffdb
+  domain_id: '01'
+  name: IAEA Fusion Facility Database
+  official_url: https://nucleus.iaea.org/sites/fusion-portal/SitePages/FFDB.aspx
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: IAEA Terms of Use
+  terms_url: https://nucleus.iaea.org/sites/fusion-portal/SitePages/Terms.aspx
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Base de données des installations de fusion
+- source_id: materials_project
+  domain_id: '02'
+  name: Materials Project
+  official_url: https://materialsproject.org/
+  api_url: https://api.materialsproject.org
+  access_type: rest_api
+  authentication_required: true
+  environment_key: MATERIALS_PROJECT_API_KEY
+  license: CC-BY-4.0
+  terms_url: https://materialsproject.org/terms/
+  rate_limit: 100
+  pagination: true
+  supported_formats:
+  - json
+  connector: materials_project
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: ' Nécessite une clé API gratuite'
+- source_id: nomad
+  domain_id: '02'
+  name: NOMAD
+  official_url: https://nomad-lab.eu/
+  api_url: https://api.nomad-lab.eu
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://nomad-lab.eu/prod/terms/
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Noodl Material Database, API publique | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: nist_materials_data
+  domain_id: '02'
+  name: NIST Materials Data
+  official_url: https://materialsdata.nist.gov/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: Public Domain
+  terms_url: https://www.nist.gov/open
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Données de matériaux NIST, téléchargement manuel
+- source_id: nist_mgi
+  domain_id: '02'
+  name: NIST Materials Genome Initiative
+  official_url: https://www.nist.gov/mgi/materials-data-resources
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: Public Domain
+  terms_url: https://www.nist.gov/open
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Ressources MGI, catalogue uniquement
+- source_id: battery_archive
+  domain_id: '03'
+  name: Battery Archive
+  official_url: https://www.batteryarchive.org/
+  api_url: https://api.batteryarchive.org
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://www.batteryarchive.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Archive ouverte des données de batteries | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: nasa_pcoe
+  domain_id: '03'
+  name: NASA Prognostics Data Repository (PCoE)
+  official_url: https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: NASA Open Data
+  terms_url: https://www.nasa.gov/open"
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - csv
+  - mat
+  - json
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Jeux de données de prognostics NASA | Lot B/C: api_url manquante, repassée
+    en catalog_only (audit réel 2026-12-30)'
+- source_id: digbat
+  domain_id: '03'
+  name: DigBat
+  official_url: https://www.digbat.org/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: ' varied'
+  terms_url: https://www.digbat.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Base de données bateries, accès manuel
+- source_id: phm_society
+  domain_id: '04'
+  name: PHM Society Data Repository
+  official_url: https://data.phmsociety.org/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://data.phmsociety.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - csv
+  - mat
+  - txt
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Datasets PHM pour la maintenance prédictive | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
+- source_id: uci_ml
+  domain_id: '04'
+  name: UCI Machine Learning Repository
+  official_url: https://archive.ics.uci.edu/
+  api_url: https://archive.ics.uci.edu/api/dataset
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://archive.ics.uci.edu/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - csv
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'UCI ML Repository — datasets individuels par id (query: {"id": "9"}). data_url
+    fournit le CSV de données brutes.'
+  response_config:
+    results_path: data
+    id_field: uci_id
+    params:
+      id: 9
+- source_id: nasa_ntrs
+  domain_id: '05'
+  name: NASA NTRS
+  official_url: https://ntrs.nasa.gov/
+  api_url: https://ntrs.nasa.gov/api/citations/search
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: NASA Open Data
+  terms_url: https://www.nasa.gov/open"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - pdf
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: NTRS API validée en réel (HTTP 200, 689666 citations)'
+  response_config:
+    results_path: results
+    id_field: id
+- source_id: nasa_open_data
+  domain_id: '05'
+  name: NASA Open Data
+  official_url: https://data.nasa.gov/
+  api_url: https://api.us.socrata.com
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: NASA Open Data
+  terms_url: https://www.nasa.gov/open"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Portail de données ouvertes NASA (Socrata) | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: nims_supercon
+  domain_id: '06'
+  name: NIMS SuperCon
+  official_url: https://supercon.nims.go.jp/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: NIMS Terms
+  terms_url: https://supercon.nims.go.jp/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Base de données supraconducteurs NIMS
+- source_id: cod
+  domain_id: '06'
+  name: Crystallography Open Database
+  official_url: https://www.crystallography.net/cod/
+  api_url: https://www.crystallography.net/cod/result
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://www.crystallography.net/cod/terms.php
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - csv
+  - cif
+  - json
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Base de cristallographie ouverte | AUDIT: API reachable but response format
+    not compatible. Marked catalog_only.'
+  response_config:
+    results_path: results
+    id_field: cod_id
+- source_id: cmpdc
+  domain_id: '06'
+  name: Condensed Matter Physics Data Center
+  official_url: https://cmpdc.iphy.ac.cn/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://cmpdc.iphy.ac.cn/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Centre de données de physique de la matière condensée
+- source_id: eth_tiqi
+  domain_id: '07'
+  name: ETH Zurich TIQI Public Datasets
+  official_url: https://tiqi.ethz.ch/publications-and-awards/public-datasets.html
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://tiqi.ethz.ch/terms
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - csv
+  - json
+  - npz
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Datasets de l''équipe TIQI ETH Zurich | Lot B/C: api_url manquante, repassée
+    en catalog_only (audit réel 2026-12-30)'
+- source_id: zenodo
+  domain_id: '07'
+  name: Zenodo
+  official_url: https://zenodo.org/
+  api_url: https://zenodo.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: ZENODO_TOKEN
+  license: ' variek (par dataset)'
+  terms_url: https://zenodo.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - zip
+  connector: zenodo
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Répositore de données scientifiques open access
+  response_config:
+    results_path: hits.hits
+    id_field: id
+    metadata_endpoint: https://zenodo.org/api/records/{id}
+    download_url_field: links.self
+    name_field: metadata.title
+    pagination:
+      strategy: page_size
+      page_param: page
+      size_param: size
+      total_path: hits.total
+      page_size: 25
+      max_pages: 10
+    auth_type: bearer
+    expected_format: json
+- source_id: iaea_pris
+  domain_id: 09
+  name: IAEA PRIS
+  official_url: https://pris.iaea.org/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: IAEA Terms
+  terms_url: https://pris.iaea.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Power Reactor Information System
+- source_id: oecd_nea
+  domain_id: 09
+  name: OECD Nuclear Energy Agency
+  official_url: https://www.oecd-nea.org/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: OECD Terms
+  terms_url: https://www.oecd-nea.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Agence de l'énergie nucléaire de l'OCDE
+- source_id: nndc
+  domain_id: 09
+  name: NNDC (National Nuclear Data Center)
+  official_url: https://www.nndc.bnl.gov/
+  api_url: https://www.nndc.bnl.gov/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: Public Domain
+  terms_url: https://www.nndc.bnl.gov/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Centre national de données nucléaires | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: rcsb_pdb
+  domain_id: '10'
+  name: RCSB Protein Data Bank
+  official_url: https://www.rcsb.org/
+  api_url: https://data.rcsb.org
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC0-1.0
+  terms_url: https://www.rcsb.org/terms
+  rate_limit: 100
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - pdb
+  - cif
+  connector: rcsb
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: RCSB Data API validée en réel (HTTP 200)'
+- source_id: uniprot
+  domain_id: '10'
+  name: UniProt
+  official_url: https://www.uniprot.org/
+  api_url: https://rest.uniprot.org/uniprotkb/search
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://www.uniprot.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - fasta
+  - tsv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: UniProt API validée en réel (HTTP 200)'
+  response_config:
+    results_path: results
+    id_field: primaryAccession
+    params:
+      query: organism_id:9606
+      size: 10
+- source_id: embl_ebi
+  domain_id: '10'
+  name: EMBL-EBI
+  official_url: https://www.ebi.ac.uk/
+  api_url: https://www.ebi.ac.uk/ebisearch
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://www.ebi.ac.uk/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Institut européen de bioinformatique | AUDIT: API reachable but response
+    format not compatible. Marked catalog_only.'
+- source_id: ncbi_geo
+  domain_id: '10'
+  name: NCBI GEO
+  official_url: https://www.ncbi.nlm.nih.gov/geo/
+  api_url: https://eutils.ncbi.nlm.nih.gov
+  access_type: rest_api
+  authentication_required: false
+  environment_key: NCBI_API_KEY
+  license: Public Domain
+  terms_url: https://www.ncbi.nlm.nih.gov/About/disclaimer.html
+  rate_limit: 10
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - txt
+  connector: ncbi
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Gene Expression Omnibus, nécessite email
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=gds&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
+    expected_format: json
+- source_id: alphafold_db
+  domain_id: '10'
+  name: AlphaFold Database
+  official_url: https://alphafold.ebi.ac.uk/
+  api_url: https://alphafold.ebi.ac.uk/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://alphafold.ebi.ac.uk/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - pdb
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Structures de protéines prédites par AlphaFold | AUDIT: API endpoint not
+    verified against official documentation or not tested. Marked catalog_only pending
+    verification. Do not claim this connector works.'
+- source_id: nci_gdc
+  domain_id: '11'
+  name: NCI Genomic Data Commons
+  official_url: https://portal.gdc.cancer.gov/
+  api_url: https://api.gdc.cancer.gov/cases
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://gdc.cancer.gov/about-gdc/policies
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - tsv
+  - bam
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: GDC API validée en réel (HTTP 200, cas réels)'
+  response_config:
+    results_path: data.hits
+    id_field: id
+- source_id: depmap
+  domain_id: '11'
+  name: DepMap
+  official_url: https://depmap.org/portal/
+  api_url: https://depmap.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://depmap.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Projet de cartographie des dépendances cellulaires | AUDIT: API endpoint
+    not verified against official documentation or not tested. Marked catalog_only
+    pending verification. Do not claim this connector works.'
+- source_id: tcga
+  domain_id: '11'
+  name: The Cancer Genome Atlas
+  official_url: https://www.cancer.gov/ccg/research/genome-sequencing/tcga
+  api_url: https://api.gdc.cancer.gov
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://cancergenome.nih.gov/abouttcga/policies"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - tsv
+  connector: generic_rest
+  status: restricted
+  last_checked: null
+  retrieval_method: api
+  data_role: discovery
+  notes: Certaines données nécessitent un certificat DAC
+- source_id: immport
+  domain_id: '12'
+  name: ImmPort
+  official_url: https://www.immport.org/
+  api_url: https://www.immport.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://www.immport.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Dataset de la recherche en immunologie | AUDIT: API reachable but response
+    format not compatible. Marked catalog_only.'
+- source_id: iedb
+  domain_id: '12'
+  name: IEDB (Immune Epitope Database)
+  official_url: https://www.iedb.org/
+  api_url: https://www.iedb.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC0-1.0
+  terms_url: https://www.iedb.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  - xml
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Base de données des épitopes immunitaires | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: clinical_trials
+  domain_id: '12'
+  name: ClinicalTrials.gov
+  official_url: https://clinicaltrials.gov/
+  api_url: https://clinicaltrials.gov/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: Public Domain
+  terms_url: https://clinicaltrials.gov/about-site/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  connector: clinical_trials
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Registre public des essais cliniques
+  response_config:
+    results_path: studies
+    id_field: protocolSection.identificationModule.nctId
+    metadata_endpoint: https://clinicaltrials.gov/api/v2/studies/{id}
+    metadata_path: null
+    download_url_field: protocolSection.identificationModule.nctId
+    name_field: protocolSection.identificationModule.briefTitle
+    pagination:
+      strategy: next_page_token
+      token_param: pageToken
+      next_token_path: nextPageToken
+      page_size: 10
+      max_pages: 5
+    auth_type: none
+    expected_format: json
+- source_id: genbank
+  domain_id: '13'
+  name: GenBank
+  official_url: https://www.ncbi.nlm.nih.gov/genbank/
+  api_url: https://eutils.ncbi.nlm.nih.gov
+  access_type: rest_api
+  authentication_required: false
+  environment_key: NCBI_API_KEY
+  license: Public Domain
+  terms_url: https://www.ncbi.nlm.nih.gov/About/disclaimer.html
+  rate_limit: 10
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - fasta
+  - genbank
+  connector: ncbi
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Base de séquences nucléotidiques
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
+- source_id: ncbi_sra
+  domain_id: '13'
+  name: NCBI SRA
+  official_url: https://www.ncbi.nlm.nih.gov/sra
+  api_url: https://eutils.ncbi.nlm.nih.gov
+  access_type: rest_api
+  authentication_required: false
+  environment_key: NCBI_API_KEY
+  license: Public Domain
+  terms_url: https://www.ncbi.nlm.nih.gov/About/disclaimer.html
+  rate_limit: 10
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - sra
+  connector: ncbi
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Sequence Read Archive
+  response_config:
+    results_path: esearchresult.idlist
+    id_field: '0'
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=sra&id={id}&retmode=json
+    pagination:
+      strategy: offset_limit
+      offset_param: retstart
+      limit_param: retmax
+      page_size: 20
+      max_pages: 5
+    auth_type: api_key_param
+    auth_param_name: api_key
+- source_id: ena
+  domain_id: '13'
+  name: ENA (European Nucleotide Archive)
+  official_url: https://www.ebi.ac.uk/ena/browser/home
+  api_url: https://www.ebi.ac.uk/ena/browser/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC0-1.0
+  terms_url: https://www.ebi.ac.uk/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - fasta
+  - sam
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Archive de séquences nucléotidiques européenne | AUDIT: API endpoint not
+    verified against official documentation or not tested. Marked catalog_only pending
+    verification. Do not claim this connector works.'
+- source_id: gisaid
+  domain_id: '13'
+  name: GISAID
+  official_url: https://www.gisaid.org/
+  api_url: null
+  access_type: restricted
+  authentication_required: true
+  environment_key: null
+  license: GISAID EULA
+  terms_url: https://www.gisaid.org/terms-of-use/"
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: restricted
+  last_checked: null
+  retrieval_method: manual
+  data_role: catalog_only
+  notes: Nécessite un accord d'utilisateur et une autorisation
+- source_id: openneuro
+  domain_id: '14'
+  name: OpenNeuro
+  official_url: https://openneuro.org/
+  api_url: https://openneuro.org/crn/graphql
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://openneuro.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - nii
+  - bids
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Repository de données de neuroimagerie ouverte | AUDIT: API endpoint not
+    verified against official documentation or not tested. Marked catalog_only pending
+    verification. Do not claim this connector works.'
+- source_id: allen_brain_atlas
+  domain_id: '14'
+  name: Allen Brain Atlas
+  official_url: https://portal.brain-map.org/
+  api_url: https://api.brain-map.org/api/v2/data/Query
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://help.brain-map.org/display/public/AllenAPI"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Atlas du cerveau Allen Institute | AUDIT: API endpoint not verified against
+    official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+  response_config:
+    results_path: success
+    id_field: id
+- source_id: gtex
+  domain_id: '15'
+  name: GTEx Portal
+  official_url: https://gtexportal.org/
+  api_url: https://gtexportal.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://gtexportal.org/home/guidelines"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - tsv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Genotype-Tissue Expression project | AUDIT: API endpoint not verified against
+    official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: who_data
+  domain_id: '16'
+  name: WHO Data
+  official_url: https://www.who.int/data
+  api_url: https://ghoapi.azureedge.net/api/Indicator
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-NC-SA-3.0-IGO
+  terms_url: https://www.who.int/about/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Données de l''Organisation Mondiale de la Santé | Lot C: response_config
+    OData (value/IndicatorCode) | Lot C: api_url corrigée vers /api/Indicator (EntitySet
+    OData)'
+  response_config:
+    results_path: value
+    id_field: IndicatorCode
+- source_id: world_bank
+  domain_id: '16'
+  name: World Bank Data
+  official_url: https://data.worldbank.org/
+  api_url: https://api.worldbank.org/v2/country
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://data.worldbank.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: World Bank API validée en réel (HTTP 200)'
+  response_config:
+    results_path: '1'
+    id_field: id
+    params:
+      format: json
+      per_page: 2
+- source_id: faostat
+  domain_id: '17'
+  name: FAOSTAT
+  official_url: https://www.fao.org/faostat/"
+  api_url: https://fenixservices.fao.org/faostat/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-NC-SA-3.0-IGO
+  terms_url: https://www.fao.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  - xml
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Statistiques FAO sur l''alimentation et l''agriculture | AUDIT: API endpoint
+    not verified against official documentation or not tested. Marked catalog_only
+    pending verification. Do not claim this connector works.'
+- source_id: genesys_pgr
+  domain_id: '17'
+  name: Genesys PGR
+  official_url: https://www.genesys-pgr.org/
+  api_url: https://api.genesys-pgr.org
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://www.genesys-pgr.org/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Ressources phytogénétiques mondiales | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: nrel_pv
+  domain_id: '19'
+  name: NREL PV
+  official_url: https://www.nrel.gov/pv/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: US Government Work
+  terms_url: https://www.nrel.gov/about/terms"
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: Laboratoire national des energies renouvelables
+- source_id: nsrdb
+  domain_id: '19'
+  name: NREL NSRDB
+  official_url: https://nsrdb.nrel.gov/
+  api_url: https://developer.nrel.gov/api/solar/nsrdb
+  access_type: rest_api
+  authentication_required: true
+  environment_key: NREL_API_KEY
+  license: US Government Work
+  terms_url: https://developer.nrel.gov/docs/
+  rate_limit: 1000
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  - epw
+  connector: generic_rest
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: National Solar Radiation Database, nécessite clé API
+- source_id: eia_open_data
+  domain_id: '20'
+  name: EIA Open Data
+  official_url: https://www.eia.gov/opendata/
+  api_url: https://api.eia.gov
+  access_type: rest_api
+  authentication_required: true
+  environment_key: EIA_API_KEY
+  license: US Government Work
+  terms_url: https://www.eia.gov/about/copyrights_reuse.php"
+  rate_limit: 5000
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - csv
+  connector: generic_rest
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: U.S. Energy Information Administration, clé API requise
+- source_id: entsoe
+  domain_id: '20'
+  name: ENTSO-E Transparency
+  official_url: https://transparency.entsoe.eu/
+  api_url: https://transparency.entsoe.eu/api
+  access_type: rest_api
+  authentication_required: true
+  environment_key: ENTSOE_API_KEY
+  license: ' variek'
+  terms_url: https://transparency.entsoe.eu/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - xml
+  - json
+  connector: generic_rest
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Réseau européen des gestionnaires de réseau de transport
+- source_id: open_power_system
+  domain_id: '20'
+  name: Open Power System Data
+  official_url: https://open-power-system-data.org/
+  api_url: https://data.open-power-system-data.org
+  access_type: direct_download
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://open-power-system-data.org/terms/"
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - csv
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: direct_download
+  data_role: both
+  notes: Données ouvertes sur les systèmes électriques
+  response_config:
+    download_url: https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv
+    expected_format: csv
+- source_id: eea_datahub
+  domain_id: '21'
+  name: EEA Datahub
+  official_url: https://www.eea.europa.eu/en/datahub
+  api_url: https://www.eea.europa.eu/data-and-maps
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://www.eea.europa.eu/legal/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  - xml
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Agence européenne pour l''environnement | AUDIT: API endpoint not verified
+    against official documentation or not tested. Marked catalog_only pending verification.
+    Do not claim this connector works.'
+- source_id: openaq
+  domain_id: '21'
+  name: OpenAQ
+  official_url: https://openaq.org/
+  api_url: https://api.openaq.org
+  access_type: rest_api
+  authentication_required: true
+  environment_key: OPENAQ_API_KEY
+  license: CC-BY-4.0
+  terms_url: https://openaq.org/terms/"
+  rate_limit: 1000
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Plateforme mondiale de données sur la qualité de l'air
+- source_id: gemstat
+  domain_id: '22'
+  name: GEMStat
+  official_url: https://gemstat.org/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: UN Environment
+  terms_url: https://gemstat.org/terms/"
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: ' Système mondial d''information sur la qualité de l''eau'
+- source_id: usgs_water
+  domain_id: '22'
+  name: USGS Water Resources
+  official_url: https://www.usgs.gov/mission-areas/water-resources
+  api_url: https://waterservices.usgs.gov/nwis/iv/
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: US Government Work
+  terms_url: https://www.usgs.gov/terms"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Survey géologique des États-Unis - données hydrologiques | AUDIT: API endpoint
+    not verified against official documentation or not tested. Marked catalog_only
+    pending verification. Do not claim this connector works.'
+  response_config:
+    results_path: value.timeSeries
+    id_field: name
+    params:
+      format: json
+      sites: "01646500"
+      parameterCd: "00060"
+      period: P1D
+- source_id: nist_nvd
+  domain_id: '25'
+  name: NIST NVD
+  official_url: https://nvd.nist.gov/
+  api_url: https://services.nvd.nist.gov/rest/json/cves/2.0
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: US Government Work
+  terms_url: https://nvd.nist.gov/general/terms-of-use/"
+  rate_limit: 50
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: API NVD 2.0 validée en réel (HTTP 200, CVSS réels)'
+  response_config:
+    results_path: vulnerabilities
+    id_field: cve.id
+- source_id: cve
+  domain_id: '25'
+  name: CVE Program
+  official_url: https://cve.org/
+  api_url: https://cveawg.mitre.org/api/cve/
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://www.cve.org/TermsOfUse"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Activée Lot C: API CVE Record MITRE validée en réel (HTTP 200)'
+  response_config:
+    id_field: cveMetadata.cveId
+    search_url: https://cveawg.mitre.org/api/cve/CVE-2024-0001
+- source_id: mitre_attack
+  domain_id: '25'
+  name: MITRE ATT&CK
+  official_url: https://attack.mitre.org/
+  api_url: https://attack.mitre.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: CC-BY-4.0
+  terms_url: https://attack.mitre.org/terms/"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - stix
+  - pdf
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Base de connaissances des tactiques et techniques d''attaque | AUDIT: API
+    endpoint not verified against official documentation or not tested. Marked catalog_only
+    pending verification. Do not claim this connector works.'
+- source_id: cisa_kev
+  domain_id: '25'
+  name: CISA KEV
+  official_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  api_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  access_type: direct_download
+  authentication_required: false
+  environment_key: null
+  license: US Government Work
+  terms_url: https://www.cisa.gov/terms/"
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: direct_download
+  data_role: both
+  notes: Catalogue des vulnérabilités exploitées connues
+  response_config:
+    download_url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    expected_format: json
+- source_id: fred
+  domain_id: '26'
+  name: FRED (Federal Reserve Economic Data)
+  official_url: https://fred.stlouisfed.org/
+  api_url: https://api.stlouisfed.org/fred
+  access_type: rest_api
+  authentication_required: true
+  environment_key: FRED_API_KEY
+  license: ' variek'
+  terms_url: https://fred.stlouisfed.org/terms/"
+  rate_limit: 120
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  - xml
+  connector: fred
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: Données économiques de la Réserve Fédérale
+- source_id: ecb_data
+  domain_id: '26'
+  name: ECB Data Portal
+  official_url: https://data.ecb.europa.eu/
+  api_url: https://data-api.ecb.europa.eu
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://www.ecb.europa.eu/home/disclaimer/html/index.fr.html"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  - csv
+  connector: generic_rest
+  status: catalog_only
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Banque Centrale Européenne - portail de données | AUDIT: API endpoint not
+    verified against official documentation or not tested. Marked catalog_only pending
+    verification. Do not claim this connector works.'
+- source_id: alpha_vantage
+  domain_id: '26'
+  name: Alpha Vantage
+  official_url: https://www.alphavantage.co/
+  api_url: https://www.alphavantage.co/query
+  access_type: rest_api
+  authentication_required: true
+  environment_key: ALPHAVANTAGE_API_KEY
+  license: ' variek'
+  terms_url: https://www.alphavantage.co/terms/"
+  rate_limit: 5
+  pagination: false
+  supported_formats:
+  - json
+  connector: generic_rest
+  status: authentication_required
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: API de données financières en temps réel
+- source_id: jolpica_f1
+  domain_id: '27'
+  name: Jolpica F1 API
+  official_url: https://api.jolpi.ca/ergast/f1/
+  api_url: https://api.jolpi.ca/ergast/f1/2024/drivers/
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: ' variek'
+  terms_url: https://api.jolpi.ca/terms/"
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - xml
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'API F1 compatible Ergast | AUDIT: API endpoint not verified against official
+    documentation or not tested. Marked catalog_only pending verification. Do not
+    claim this connector works.'
+  response_config:
+    results_path: MRData.DriverTable.Drivers
+    id_field: driverId
+    pagination:
+      strategy: offset_limit
+      offset_param: offset
+      limit_param: limit
+      page_size: 30
+      total_path: MRData.total
+      max_pages: 5
+- source_id: or_library
+  domain_id: '29'
+  name: OR-Library
+  official_url: https://www.brunel.ac.uk/~mastjjb/jeb/orlib/
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: Academic Use
+  terms_url: https://www.brunel.ac.uk/~mastjjb/jeb/orlib/info.html"
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - txt
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Bibliothèque de problèmes d''optimisation | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
+- source_id: un_comtrade
+  domain_id: '29'
+  name: UN Comtrade
+  official_url: https://comtradeplus.un.org/
+  api_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: UN Terms
+  terms_url: https://comtradeplus.un.org/terms/"
+  rate_limit: 100
+  pagination: true
+  supported_formats:
+  - json
+  - csv
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Base de données du commerce international des Nations Unies | AUDIT: API
+    endpoint not verified against official documentation or not tested. Marked catalog_only
+    pending verification. Do not claim this connector works.'
+  response_config:
+    results_path: data
+    id_field: reporterCode|cmdCode|partnerCode|refPeriodId
+- source_id: nrel_solar
+  domain_id: '30'
+  name: NREL Solar Power Data
+  official_url: https://www.nrel.gov/grid/solar-power-data.html
+  api_url: null
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: US Government Work
+  terms_url: https://www.nrel.gov/terms/"
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - csv
+  - json
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: both
+  notes: 'Données de production d''énergie solaire NREL | Lot B/C: api_url manquante,
+    repassée en catalog_only (audit réel 2026-12-30)'
+- source_id: zenodo_decoherence
+  domain_id: 08
+  name: Zenodo (décohérence quantique)
+  official_url: https://zenodo.org/
+  api_url: https://zenodo.org/api
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: varie (par dataset)
+  terms_url: https://zenodo.org/terms
+  rate_limit: 60
+  pagination: true
+  supported_formats:
+  - json
+  - zip
+  connector: zenodo
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Ajoutée Lot C: recherche décohérence validée en réel (HTTP 200)'
+  response_config:
+    results_path: hits.hits
+    id_field: id
+- source_id: eurostat_wasmun
+  domain_id: '23'
+  name: Eurostat — déchets municipaux (env_wasmun)
+  official_url: https://ec.europa.eu/eurostat
+  api_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: Eurostat open data
+  terms_url: https://ec.europa.eu/eurostat/about/policies/content/copyright_en
+  rate_limit: null
+  pagination: false
+  supported_formats:
+  - json
+  connector: eurostat
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: both
+  notes: 'Ajoutée Lot C: env_wasmun validé en réel (HTTP 200, JSON dataset)'
+  response_config: {}
+- source_id: un_comtrade_recycling
+  domain_id: '23'
+  name: UN Comtrade — flux de déchets
+  official_url: https://comtradeplus.un.org/
+  api_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: UN Comtrade terms
+  terms_url: https://comtradeplus.un.org/terms
+  rate_limit: 100
+  pagination: true
+  supported_formats:
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: discovery
+  notes: 'Ajoutée Lot C: validée en réel (HTTP 200), rate limit à surveiller'
+  response_config:
+    results_path: data
+    id_field: period
+- source_id: oqmd_materials
+  domain_id: '24'
+  name: OQMD — Open Quantum Material Database
+  official_url: http://oqmd.org/
+  api_url: http://oqmd.org
+  access_type: catalog_only
+  authentication_required: false
+  environment_key: null
+  license: OQMD license
+  terms_url: http://oqmd.org/terms
+  rate_limit: null
+  pagination: false
+  supported_formats: []
+  connector: null
+  status: catalog_only
+  last_checked: null
+  retrieval_method: manual
+  data_role: discovery
+  notes: 'Ajoutée Lot C: site validé en réel (HTTP 200), endpoint API à explorer'
+- source_id: world_bank_supply
+  domain_id: '28'
+  name: World Bank — indicateurs chaînes de production
+  official_url: https://data.worldbank.org/
+  api_url: https://api.worldbank.org/v2/indicator
+  access_type: rest_api
+  authentication_required: false
+  environment_key: null
+  license: World Bank open data
+  terms_url: https://data.worldbank.org/terms
+  rate_limit: null
+  pagination: true
+  supported_formats:
+  - json
+  connector: generic_rest
+  status: available
+  last_checked: null
+  retrieval_method: api
+  data_role: discovery
+  notes: 'Ajoutée Lot C: API World Bank validée en réel (HTTP 200)'
+  response_config:
+    results_path: '1'
+    id_field: id
+- source_id: world_bank_nuclear
+  domain_id: 09
+  name: World Bank — Production nucléaire (% total)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.ELC.NUCL.ZS
+  official_url: https://data.worldbank.org/indicator/EG.ELC.NUCL.ZS
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.ELC.NUCL.ZS — électricité nucléaire % du total
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_cereal_yield
+  domain_id: '17'
+  name: World Bank — Rendement céréales (kg/ha)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/AG.YLD.CREL.KG
+  official_url: https://data.worldbank.org/indicator/AG.YLD.CREL.KG
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank AG.YLD.CREL.KG — rendement céréales
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_electricity_access
+  domain_id: '20'
+  name: World Bank — Accès à l’électricité (%)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS
+  official_url: https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.ELC.ACCS.ZS — accès électricité
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_forest_area
+  domain_id: '21'
+  name: World Bank — Superficie forestière (km²)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2
+  official_url: https://data.worldbank.org/indicator/AG.LND.FRST.K2
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank AG.LND.FRST.K2 — superficie forestière
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: world_bank_energy_use
+  domain_id: '30'
+  name: World Bank — Consommation d’énergie (kg éq. pétrole/hab)
+  api_url: https://api.worldbank.org/v2/country/all/indicator/EG.USE.PCAP.KG.OE
+  official_url: https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE
+  access_type: rest_api
+  authentication_required: false
+  license: CC BY 4.0
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: both
+  response_config:
+    results_path: '1'
+    id_field: countryiso3code|date
+  notes: Indicateur World Bank EG.USE.PCAP.KG.OE — consommation énergie
+  terms_url: https://data.worldbank.org/about/terms-of-use
+- source_id: openalex
+  domain_id: '00'
+  name: OpenAlex — métadonnées scientifiques ouvertes
+  api_url: https://api.openalex.org/works
+  official_url: https://openalex.org
+  access_type: rest_api
+  authentication_required: false
+  license: CC0
+  terms_url: https://openalex.org/terms
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: metadata
+  response_config:
+    results_path: results
+    id_field: id
+    pagination:
+      strategy: page_size
+      page_param: page
+      size_param: per-page
+      page_size: 10
+      total_path: meta.count
+      max_pages: 3
+  notes: OpenAlex API — oeuvres scientifiques (articles, DOI, citations). Gratuit
+    sans clé.
+- source_id: pubchem
+  domain_id: '00'
+  name: PubChem — propriétés moléculaires de référence
+  api_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name
+  official_url: https://pubchem.ncbi.nlm.nih.gov
+  access_type: rest_api
+  authentication_required: false
+  license: Public Domain
+  terms_url: https://pubchem.ncbi.nlm.nih.gov/about/disclaimer.html
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: reference
+  response_config:
+    results_path: PropertyTable.Properties
+    id_field: CID
+    search_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/water/property/MolecularFormula,MolecularWeight/JSON
+  notes: 'PubChem PUG REST — propriétés moléculaires de référence officiels (formule,
+    masse, SMILES, XLogP...). Requête: /name/{nom}/property/{props}/JSON'
+- source_id: nist_data
+  domain_id: '04'
+  name: NIST Data
+  official_url: https://www.nist.gov/data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.nist.gov/data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 04, 07, 08,
+    09, 28'
+- source_id: esa
+  domain_id: '05'
+  name: European Space Agency
+  official_url: https://www.esa.int/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.esa.int/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 05'
+- source_id: eth_research
+  domain_id: '07'
+  name: ETH Research Collection
+  official_url: https://www.research-collection.ethz.ch/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.research-collection.ethz.ch/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 07, 08'
+- source_id: proteomic_datacommons
+  domain_id: '11'
+  name: Proteomic Data Commons
+  official_url: https://proteomic.datacommons.cancer.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://proteomic.datacommons.cancer.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: imaging_datacommons
+  domain_id: '11'
+  name: Imaging Data Commons
+  official_url: https://imaging.datacommons.cancer.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://imaging.datacommons.cancer.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: cbioportal
+  domain_id: '11'
+  name: cBioPortal
+  official_url: https://www.cbioportal.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cbioportal.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 11'
+- source_id: niaid
+  domain_id: '13'
+  name: NIAID Data Discovery Portal
+  official_url: https://data.niaid.nih.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.niaid.nih.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 13'
+- source_id: brainlife
+  domain_id: '14'
+  name: BrainLife
+  official_url: https://brainlife.io/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://brainlife.io/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: neurodata
+  domain_id: '14'
+  name: NeuroData
+  official_url: https://neurodata.io/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://neurodata.io/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: dandi
+  domain_id: '14'
+  name: DANDI Archive
+  official_url: https://dandiarchive.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://dandiarchive.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 14'
+- source_id: ageing_research
+  domain_id: '15'
+  name: Ageing Research Repository
+  official_url: https://ageing-research.group/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://ageing-research.group/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: human_ageing_genomic
+  domain_id: '15'
+  name: Human Ageing Genomic Resources
+  official_url: https://genomics.senescence.info/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://genomics.senescence.info/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: allen_aging
+  domain_id: '15'
+  name: Allen Aging Study
+  official_url: https://aging.brain-map.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://aging.brain-map.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 15'
+- source_id: fao_agris
+  domain_id: '17'
+  name: FAO AGRIS
+  official_url: https://www.fao.org/agris/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/agris/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: crop_trust
+  domain_id: '17'
+  name: Crop Trust
+  official_url: https://www.crop-diversity.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.crop-diversity.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: cip
+  domain_id: '17'
+  name: CIP — International Potato Center
+  official_url: https://www.cipotato.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cipotato.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: cgiar
+  domain_id: '17'
+  name: CGIAR
+  official_url: https://www.cgiar.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.cgiar.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 17'
+- source_id: fao_food_loss
+  domain_id: '18'
+  name: FAO Food Loss and Waste
+  official_url: https://www.fao.org/platform-food-loss-waste/flw-data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/platform-food-loss-waste/flw-data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18, 23'
+- source_id: fao_aquastat
+  domain_id: '18'
+  name: FAO AQUASTAT
+  official_url: https://www.fao.org/aquastat/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/aquastat/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18, 22'
+- source_id: fao_land_water
+  domain_id: '18'
+  name: FAO Land, Soil and Water
+  official_url: https://www.fao.org/land-water/databases-and-software/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fao.org/land-water/databases-and-software/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 18'
+- source_id: nrel_pvdaq
+  domain_id: '19'
+  name: NREL PVDAQ
+  official_url: https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 19'
+- source_id: ember_data
+  domain_id: '20'
+  name: Ember Energy Data
+  official_url: https://ember-energy.org/data/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://ember-energy.org/data/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 20'
+- source_id: iea_data
+  domain_id: '20'
+  name: IEA Data
+  official_url: https://www.iea.org/data-and-statistics
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.iea.org/data-and-statistics
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 20'
+- source_id: swiss_foen
+  domain_id: '21'
+  name: Swiss FOEN/BAFU
+  official_url: https://www.bafu.admin.ch/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.bafu.admin.ch/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: unep_data
+  domain_id: '21'
+  name: UNEP Data Hubs
+  official_url: https://www.unep.org/en/who-we-are/data-hubs
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.unep.org/en/who-we-are/data-hubs
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: us_epa
+  domain_id: '21'
+  name: US EPA Data
+  official_url: https://www.epa.gov/data
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/data
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 21'
+- source_id: ofev_data
+  domain_id: '22'
+  name: OFEV Environmental Data
+  official_url: https://data.bafu.admin.ch/en/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.bafu.admin.ch/en/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 22'
+- source_id: epa_water
+  domain_id: '22'
+  name: EPA Water Data
+  official_url: https://www.epa.gov/waterdata
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/waterdata
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 22'
+- source_id: us_epa_recycling
+  domain_id: '23'
+  name: US EPA Recycling
+  official_url: https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 23'
+- source_id: usgs_minerals
+  domain_id: '23'
+  name: USGS National Minerals
+  official_url: https://www.usgs.gov/centers/national-minerals-information-center
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.usgs.gov/centers/national-minerals-information-center
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 23'
+- source_id: nist_materials
+  domain_id: '24'
+  name: NIST Materials Data Repository
+  official_url: https://materialsdata.nist.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://materialsdata.nist.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 24'
+- source_id: nist_srd
+  domain_id: '24'
+  name: NIST Standard Reference Materials
+  official_url: https://www.nist.gov/srd/materials-0
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.nist.gov/srd/materials-0
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 24'
+- source_id: unb_cic
+  domain_id: '25'
+  name: UNB Canadian Institute for Cybersecurity
+  official_url: https://www.unb.ca/cic/datasets/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.unb.ca/cic/datasets/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 25'
+- source_id: virustotal
+  domain_id: '25'
+  name: VirusTotal
+  official_url: https://www.virustotal.com/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.virustotal.com/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 25'
+- source_id: bis_statistics
+  domain_id: '26'
+  name: BIS Statistics
+  official_url: https://www.bis.org/statistics/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.bis.org/statistics/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 26'
+- source_id: fastf1
+  domain_id: '27'
+  name: FastF1
+  official_url: https://github.com/theOehrly/Fast-F1
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://github.com/theOehrly/Fast-F1
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27'
+- source_id: fia
+  domain_id: '27'
+  name: FIA
+  official_url: https://www.fia.com/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.fia.com/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27'
+- source_id: kaggle
+  domain_id: '27'
+  name: Kaggle Datasets
+  official_url: https://www.kaggle.com/datasets
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.kaggle.com/datasets
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 27, 28'
+- source_id: european_data_portal
+  domain_id: '28'
+  name: European Data Portal
+  official_url: https://data.europa.eu/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://data.europa.eu/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 28, 29'
+- source_id: its_datahub
+  domain_id: '29'
+  name: ITS DataHub
+  official_url: https://its.dot.gov/data/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://its.dot.gov/data/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 29'
+- source_id: openstreetmap
+  domain_id: '29'
+  name: OpenStreetMap
+  official_url: https://www.openstreetmap.org/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://www.openstreetmap.org/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 29'
+- source_id: nrel_nsrdb
+  domain_id: '30'
+  name: NREL NSRDB
+  official_url: https://nsrdb.nrel.gov/
+  api_url: null
+  access_type: web_portal
+  authentication_required: false
+  license: Various
+  terms_url: https://nsrdb.nrel.gov/
+  connector: null
+  status: catalog_only
+  retrieval_method: manual
+  data_role: both
+  notes: 'Source de la spec non encore collectable par API. Domaines: 30'

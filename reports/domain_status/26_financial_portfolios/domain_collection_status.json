@@ -1,0 +1,215 @@
+{
+  "domain_id": "26",
+  "slug": "financial_portfolios",
+  "generated_at": "2026-12-30T19:51:56.641002+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "26",
+    "slug": "financial_portfolios",
+    "name": "Optimisation de portefeuilles financiers",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur les marchés financiers, prix, volatilité",
+    "sources": [
+      "fred",
+      "ecb_data",
+      "bis_statistics",
+      "world_bank",
+      "alpha_vantage"
+    ],
+    "parameters": [
+      "prices",
+      "returns",
+      "volatility",
+      "interest_rates",
+      "correlations",
+      "liquidity",
+      "volumes",
+      "inflation",
+      "macroeconomic_indicators",
+      "transaction_costs",
+      "drawdown"
+    ],
+    "criteria": [
+      "sharpe_ratio",
+      "max_drawdown",
+      "volatility"
+    ],
+    "research_goals": [
+      "Rendement ajusté au risque",
+      "Drawdown maximal",
+      "Volatilité",
+      "Corrélation entre actifs",
+      "Liquidité",
+      "Résistance aux crises",
+      "Coûts de transaction",
+      "Stabilité hors échantillon"
+    ],
+    "validation_method": "Backtests chronologiques, prise en compte des frais, du slippage et du biais de survivance. Éviter toute fuite d'information future.",
+    "distinctions_required": [
+      "biais_de_survivance",
+      "fuite_information_future"
+    ]
+  },
+  "research_goals": [
+    "Rendement ajusté au risque",
+    "Drawdown maximal",
+    "Volatilité",
+    "Corrélation entre actifs",
+    "Liquidité",
+    "Résistance aux crises",
+    "Coûts de transaction",
+    "Stabilité hors échantillon"
+  ],
+  "expected_parameters": [
+    "prices",
+    "returns",
+    "volatility",
+    "interest_rates",
+    "correlations",
+    "liquidity",
+    "volumes",
+    "inflation",
+    "macroeconomic_indicators",
+    "transaction_costs",
+    "drawdown"
+  ],
+  "expected_criteria": [
+    "sharpe_ratio",
+    "max_drawdown",
+    "volatility"
+  ],
+  "validation_method": "Backtests chronologiques, prise en compte des frais, du slippage et du biais de survivance. Éviter toute fuite d'information future.",
+  "distinctions_required": [
+    "biais_de_survivance",
+    "fuite_information_future"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "fred",
+      "name": "FRED (Federal Reserve Economic Data)",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "ecb_data",
+      "name": "ECB Data Portal",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "alpha_vantage",
+      "name": "Alpha Vantage",
+      "configured_status": "authentication_required",
+      "capability_status": "auth_required",
+      "access_type": "rest_api",
+      "authentication_required": true
+    },
+    {
+      "source_id": "bis_statistics",
+      "name": "BIS Statistics",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "sharpe_ratio",
+      "status": "not_evaluable",
+      "missing": [
+        "prices",
+        "returns",
+        "volatility",
+        "interest_rates",
+        "correlations",
+        "liquidity",
+        "volumes",
+        "inflation",
+        "macroeconomic_indicators",
+        "transaction_costs",
+        "drawdown",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "max_drawdown",
+      "status": "not_evaluable",
+      "missing": [
+        "prices",
+        "returns",
+        "volatility",
+        "interest_rates",
+        "correlations",
+        "liquidity",
+        "volumes",
+        "inflation",
+        "macroeconomic_indicators",
+        "transaction_costs",
+        "drawdown",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "volatility",
+      "status": "not_evaluable",
+      "missing": [
+        "prices",
+        "returns",
+        "volatility",
+        "interest_rates",
+        "correlations",
+        "liquidity",
+        "volumes",
+        "inflation",
+        "macroeconomic_indicators",
+        "transaction_costs",
+        "drawdown",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Backtests chronologiques, prise en compte des frais, du slippage et du biais de survivance. Éviter toute fuite d'information future.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

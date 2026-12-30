@@ -1,0 +1,14 @@
+{
+  "file_path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/ec-hd/ftop/imasdb/equilibrium.h5",
+  "domain_id": "01",
+  "source_id": "ukea_open_step",
+  "status": "no_parameters",
+  "parameters": [],
+  "parameter_count": 0,
+  "error": "Install h5py to read this format",
+  "scientific_metadata": {
+    "format": "h5",
+    "status": "unsupported",
+    "reason": "Install h5py to read this format"
+  }
+}

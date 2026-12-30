@@ -1,0 +1,201 @@
+{
+  "domain_id": "23",
+  "slug": "recycling",
+  "generated_at": "2026-12-30T19:51:56.597455+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "23",
+    "slug": "recycling",
+    "name": "Recyclage et économie circulaire",
+    "category": "Agriculture, Environnement et Matériaux",
+    "description": "Données sur le recyclage, déchets, matériaux récupérables",
+    "sources": [
+      "eea_datahub",
+      "us_epa_recycling",
+      "usgs_minerals",
+      "materials_project",
+      "fao_food_loss"
+    ],
+    "parameters": [
+      "waste_composition",
+      "recoverable_materials",
+      "purity",
+      "separation",
+      "energy",
+      "recovery_rate",
+      "residues",
+      "costs",
+      "reuse_cycles"
+    ],
+    "criteria": [
+      "recovery_rate",
+      "material_purity",
+      "economic_viability"
+    ],
+    "research_goals": [
+      "Taux de récupération",
+      "Pureté du matériau recyclé",
+      "Énergie consommée",
+      "Quantité de résidus",
+      "Coût de séparation",
+      "Nombre de cycles de réutilisation",
+      "Impact environnemental"
+    ],
+    "validation_method": "Comparer le rendement de récupération, la pureté et les consommations aux procédés industriels existants.",
+    "distinctions_required": [
+      "procedes_industriels_existants"
+    ]
+  },
+  "research_goals": [
+    "Taux de récupération",
+    "Pureté du matériau recyclé",
+    "Énergie consommée",
+    "Quantité de résidus",
+    "Coût de séparation",
+    "Nombre de cycles de réutilisation",
+    "Impact environnemental"
+  ],
+  "expected_parameters": [
+    "waste_composition",
+    "recoverable_materials",
+    "purity",
+    "separation",
+    "energy",
+    "recovery_rate",
+    "residues",
+    "costs",
+    "reuse_cycles"
+  ],
+  "expected_criteria": [
+    "recovery_rate",
+    "material_purity",
+    "economic_viability"
+  ],
+  "validation_method": "Comparer le rendement de récupération, la pureté et les consommations aux procédés industriels existants.",
+  "distinctions_required": [
+    "procedes_industriels_existants"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "eurostat_wasmun",
+      "name": "Eurostat — déchets municipaux (env_wasmun)",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "un_comtrade_recycling",
+      "name": "UN Comtrade — flux de déchets",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "us_epa_recycling",
+      "name": "US EPA Recycling",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "usgs_minerals",
+      "name": "USGS National Minerals",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "recovery_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "waste_composition",
+        "recoverable_materials",
+        "purity",
+        "separation",
+        "energy",
+        "recovery_rate",
+        "residues",
+        "costs",
+        "reuse_cycles",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "material_purity",
+      "status": "not_evaluable",
+      "missing": [
+        "waste_composition",
+        "recoverable_materials",
+        "purity",
+        "separation",
+        "energy",
+        "recovery_rate",
+        "residues",
+        "costs",
+        "reuse_cycles",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "economic_viability",
+      "status": "not_evaluable",
+      "missing": [
+        "waste_composition",
+        "recoverable_materials",
+        "purity",
+        "separation",
+        "energy",
+        "recovery_rate",
+        "residues",
+        "costs",
+        "reuse_cycles",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer le rendement de récupération, la pureté et les consommations aux procédés industriels existants.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

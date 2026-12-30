@@ -1,0 +1,198 @@
+{
+  "domain_id": "05",
+  "slug": "rocket_propulsion",
+  "generated_at": "2026-12-30T19:51:56.498293+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "05",
+    "slug": "rocket_propulsion",
+    "name": "Moteurs-fusées et propulsion aérospatiale",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur la propulsion, poussée, tuyères, matériaux",
+    "sources": [
+      "nasa_ntrs",
+      "nasa_open_data",
+      "nasa_pcoe",
+      "esa"
+    ],
+    "parameters": [
+      "thrust",
+      "flow_rate",
+      "pressure",
+      "temperature",
+      "efficiency",
+      "thermal_constraints",
+      "vibration",
+      "nozzle_geometry",
+      "materials",
+      "mass",
+      "stability"
+    ],
+    "criteria": [
+      "specific_impulse",
+      "thrust_to_weight",
+      "reliability"
+    ],
+    "research_goals": [
+      "Rendement de conversion",
+      "Stabilité thermique",
+      "Résistance des matériaux",
+      "Réduction de masse",
+      "Fiabilité",
+      "Durée de fonctionnement"
+    ],
+    "validation_method": "Reproduire les résultats d'essais publiés et tester les prédictions sur des données indépendantes. Les rapports techniques ne sont pas tous accompagnés de données brutes.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Rendement de conversion",
+    "Stabilité thermique",
+    "Résistance des matériaux",
+    "Réduction de masse",
+    "Fiabilité",
+    "Durée de fonctionnement"
+  ],
+  "expected_parameters": [
+    "thrust",
+    "flow_rate",
+    "pressure",
+    "temperature",
+    "efficiency",
+    "thermal_constraints",
+    "vibration",
+    "nozzle_geometry",
+    "materials",
+    "mass",
+    "stability"
+  ],
+  "expected_criteria": [
+    "specific_impulse",
+    "thrust_to_weight",
+    "reliability"
+  ],
+  "validation_method": "Reproduire les résultats d'essais publiés et tester les prédictions sur des données indépendantes. Les rapports techniques ne sont pas tous accompagnés de données brutes.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "nasa_ntrs",
+      "name": "NASA NTRS",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nasa_open_data",
+      "name": "NASA Open Data",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "esa",
+      "name": "European Space Agency",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "nasa_ntrs"
+  ],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "specific_impulse",
+      "status": "not_evaluable",
+      "missing": [
+        "thrust",
+        "flow_rate",
+        "pressure",
+        "temperature",
+        "efficiency",
+        "thermal_constraints",
+        "vibration",
+        "nozzle_geometry",
+        "materials",
+        "mass",
+        "stability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "thrust_to_weight",
+      "status": "not_evaluable",
+      "missing": [
+        "thrust",
+        "flow_rate",
+        "pressure",
+        "temperature",
+        "efficiency",
+        "thermal_constraints",
+        "vibration",
+        "nozzle_geometry",
+        "materials",
+        "mass",
+        "stability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "reliability",
+      "status": "not_evaluable",
+      "missing": [
+        "thrust",
+        "flow_rate",
+        "pressure",
+        "temperature",
+        "efficiency",
+        "thermal_constraints",
+        "vibration",
+        "nozzle_geometry",
+        "materials",
+        "mass",
+        "stability",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Reproduire les résultats d'essais publiés et tester les prédictions sur des données indépendantes. Les rapports techniques ne sont pas tous accompagnés de données brutes.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 1,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

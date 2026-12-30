@@ -1,0 +1,300 @@
+{
+  "domain_id": "12",
+  "slug": "vaccines_immunology",
+  "generated_at": "2026-12-30T19:51:56.515319+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "12",
+    "slug": "vaccines_immunology",
+    "name": "Vaccins et immunologie",
+    "category": "Biologie, Santé et Sciences du Vivant",
+    "description": "Données sur les vaccins, antigènes, réponses immunitaires",
+    "sources": [
+      "immport",
+      "iedb",
+      "ncbi_geo",
+      "clinical_trials",
+      "rcsb_pdb"
+    ],
+    "parameters": [
+      "antigens",
+      "epitopes",
+      "antibodies",
+      "cytokines",
+      "lymphocytes",
+      "immune_responses",
+      "immunogenicity",
+      "specificity",
+      "response_duration",
+      "clinical_trials"
+    ],
+    "criteria": [
+      "immunogenicity_score",
+      "antibody_titer",
+      "protection_duration"
+    ],
+    "research_goals": [
+      "Reconnaissance antigénique",
+      "Immunogénicité mesurée",
+      "Spécificité",
+      "Durée de réponse",
+      "Tolérance",
+      "Reproductibilité"
+    ],
+    "validation_method": "Comparer les résultats à des observations immunologiques indépendantes et aux résultats cliniques disponibles.",
+    "distinctions_required": [
+      "resultats_precliniques",
+      "resultats_cliniques"
+    ]
+  },
+  "research_goals": [
+    "Reconnaissance antigénique",
+    "Immunogénicité mesurée",
+    "Spécificité",
+    "Durée de réponse",
+    "Tolérance",
+    "Reproductibilité"
+  ],
+  "expected_parameters": [
+    "antigens",
+    "epitopes",
+    "antibodies",
+    "cytokines",
+    "lymphocytes",
+    "immune_responses",
+    "immunogenicity",
+    "specificity",
+    "response_duration",
+    "clinical_trials"
+  ],
+  "expected_criteria": [
+    "immunogenicity_score",
+    "antibody_titer",
+    "protection_duration"
+  ],
+  "validation_method": "Comparer les résultats à des observations immunologiques indépendantes et aux résultats cliniques disponibles.",
+  "distinctions_required": [
+    "resultats_precliniques",
+    "resultats_cliniques"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "immport",
+      "name": "ImmPort",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "iedb",
+      "name": "IEDB (Immune Epitope Database)",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "clinical_trials",
+      "name": "ClinicalTrials.gov",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "clinical_trials"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "12",
+      "source_id": "clinical_trials",
+      "dataset": "ClinicalTrials.gov API v2",
+      "requested_url": "https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=100&query.cond=immunization",
+      "landing_url": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+      "access": "public_api",
+      "evidence": "clinical_registry_observational",
+      "evidence_type": "observational",
+      "fit": "clinical trial registry, not raw immunological assay data",
+      "attempted_at": "2026-12-30T19:39:48.446472+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/json",
+      "final_url": "https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=100&query.cond=immunization",
+      "retrieved_at": "2026-12-30T19:39:49.220740+00:00",
+      "path": "data/raw/12/clinical_trials/clinicaltrials_gov_api_v2/studies",
+      "sha256": "35bd62065c9431ff5f0e523c8272c7cb36c1b1255424330da889545abd3e416d",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 2517229,
+      "files": [
+        {
+          "path": "data/raw/12/clinical_trials/clinicaltrials_gov_api_v2/studies",
+          "sha256": "35bd62065c9431ff5f0e523c8272c7cb36c1b1255424330da889545abd3e416d",
+          "size_bytes": 2517229,
+          "role": "original_download"
+        }
+      ],
+      "extracted_files": 0
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "clinicaltrials_gov_api_v2",
+      "source_id": "clinical_trials",
+      "domain_id": "12",
+      "name": "ClinicalTrials.gov API v2",
+      "url": "https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=100&query.cond=immunization",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:39:49.231879",
+      "file_size": 2517229,
+      "sha256": "35bd62065c9431ff5f0e523c8272c7cb36c1b1255424330da889545abd3e416d",
+      "license": "Public Domain",
+      "files": [
+        {
+          "file_id": "clinicaltrials_gov_api_v2_0_studies__clinicaltrials_gov_api_v2__clinical_trials",
+          "original_name": "studies",
+          "stored_path": "12/clinical_trials/clinicaltrials_gov_api_v2/studies",
+          "size_bytes": 2517229,
+          "recorded_sha256": "35bd62065c9431ff5f0e523c8272c7cb36c1b1255424330da889545abd3e416d",
+          "actual_sha256": "35bd62065c9431ff5f0e523c8272c7cb36c1b1255424330da889545abd3e416d",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": {
+    "validator": "ClinicalTrialsValidator",
+    "domain_id": "12",
+    "studies_count": 100,
+    "checks": {
+      "non_empty": {
+        "passed": true,
+        "details": "100 études"
+      },
+      "nct_format": {
+        "passed": true,
+        "details": "0 NCTId invalides",
+        "examples": []
+      },
+      "nct_uniqueness": {
+        "passed": true,
+        "details": "0 doublons"
+      },
+      "phases_reference": {
+        "passed": true,
+        "details": "0 phases hors référence",
+        "examples": []
+      },
+      "status_reference": {
+        "passed": true,
+        "details": "0 statuts hors référence",
+        "examples": []
+      },
+      "date_coherence": {
+        "passed": true,
+        "details": "0 études avec dates incohérentes",
+        "examples": []
+      },
+      "enrollment_valid": {
+        "passed": true,
+        "details": "0 enrollments invalides",
+        "examples": []
+      }
+    },
+    "status": "passed",
+    "failed_checks": []
+  },
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "immunogenicity_score",
+      "status": "not_evaluable",
+      "missing": [
+        "antigens",
+        "epitopes",
+        "antibodies",
+        "cytokines",
+        "lymphocytes",
+        "immune_responses",
+        "immunogenicity",
+        "specificity",
+        "response_duration",
+        "clinical_trials",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "antibody_titer",
+      "status": "not_evaluable",
+      "missing": [
+        "antigens",
+        "epitopes",
+        "antibodies",
+        "cytokines",
+        "lymphocytes",
+        "immune_responses",
+        "immunogenicity",
+        "specificity",
+        "response_duration",
+        "clinical_trials",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "protection_duration",
+      "status": "not_evaluable",
+      "missing": [
+        "antigens",
+        "epitopes",
+        "antibodies",
+        "cytokines",
+        "lymphocytes",
+        "immune_responses",
+        "immunogenicity",
+        "specificity",
+        "response_duration",
+        "clinical_trials",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer les résultats à des observations immunologiques indépendantes et aux résultats cliniques disponibles.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 1,
+    "datasets_discovered": 1,
+    "datasets_downloaded": 1,
+    "files_indexed": 1,
+    "files_with_matching_recorded_hash": 1,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}
