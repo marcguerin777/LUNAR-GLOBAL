@@ -452,51 +452,84 @@ class TestDatasetIdCollision:
 # === 3. NCBI : niveaux et honnêteté ===
 
 class TestNcbiDataLevels:
-    def test_geo_extract_data_urls_from_metadata(self, config, db, provenance):
-        """L'extraction des URLs de données GEO ne retourne que des liens
-        NCBI vers des fichiers de données réels."""
+    def test_geo_extract_ftp_directory_from_efetch_text(self, config, db, provenance):
+        """L'extraction du répertoire FTP se fait depuis le TEXTE EFetch
+        (validé en réel : ESummary ne contient AUCUNE URL)."""
         source = make_source(source_id="ncbi_geo", connector="ncbi")
         collector = NCBICollector(config, db, provenance, source)
-        metadata = {
-            "summary": {
-                "links": {
-                    "ftp": "https://ftp.ncbi.nlm.nih.gov/geo/datasets/GDSnnn/GDSnnn_soft.txt.gz",
-                    "web": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GDS123",
-                }
-            },
-            "other": "https://example.com/not-ncbi.txt",
-        }
-        urls = collector._extract_geo_data_urls(metadata)
-        assert "https://ftp.ncbi.nlm.nih.gov/geo/datasets/GDSnnn/GDSnnn_soft.txt.gz" in urls
-        # L'URL web sans extension de fichier de données est exclue
-        assert not any("acc.cgi" in u for u in urls)
-        # Une URL non-NCBI est exclue
-        assert not any("example.com" in u for u in urls)
+        efetch_text = (
+            "1. NHGRI_Melanoma_class\n"
+            "Organism:\tHomo sapiens\n"
+            "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/\n"
+        )
+        url = collector._extract_geo_ftp_directory(efetch_text)
+        assert url == "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/"
+
+    def test_geo_extract_ftp_directory_absent(self, config, db, provenance):
+        source = make_source(source_id="ncbi_geo", connector="ncbi")
+        collector = NCBICollector(config, db, provenance, source)
+        assert collector._extract_geo_ftp_directory("pas de lien ici") is None
+
+    def test_geo_list_directory(self, config, db, provenance):
+        """Le listing retourne les URLs absolues des fichiers, pas les
+        sous-répertoires ni les liens externes."""
+        source = make_source(source_id="ncbi_geo", connector="ncbi")
+        collector = NCBICollector(config, db, provenance, source)
+        html = (
+            '<a href="/geo/series/GSEnnn/">Parent</a>'
+            '<a href="GSE1_series_matrix.txt.gz">fichier</a>'
+            '<a href="subdir/">sous-répertoire</a>'
+            '<a href="https://www.hhs.gov/x">externe</a>'
+        )
+        with patch.object(collector, "_make_request") as mock_req:
+            request = httpx.Request("GET", "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/matrix/")
+            mock_req.return_value = httpx.Response(200, text=html, request=request)
+            files = collector._list_geo_directory(
+                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/matrix/"
+            )
+        assert files == [
+            "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/matrix/GSE1_series_matrix.txt.gz"
+        ]
 
     def test_geo_download_level_with_ftp_files(self, config, db, provenance, tmp_path):
-        """GEO avec liens FTP dans les métadonnées : raw_data_downloaded
-        seulement si les fichiers sont RÉELLEMENT téléchargés."""
+        """GEO avec lien FTP dans le EFetch : raw_data_downloaded seulement
+        si les fichiers matrix/soft sont RÉELLEMENT téléchargés."""
         source = make_source(source_id="ncbi_geo", connector="ncbi")
         collector = NCBICollector(config, db, provenance, source)
-        metadata = {
-            "links": {
-                "ftp": "https://ftp.ncbi.nlm.nih.gov/geo/datasets/GDS1/GDS1_soft.txt.gz"
-            }
-        }
 
         with patch.object(collector, "_stream_efetch_to_file") as mock_efetch, \
+             patch.object(collector, "_list_geo_directory") as mock_list, \
              patch.object(collector, "_download_file") as mock_dl:
-            mock_efetch.return_value = {
-                "file_path": str(tmp_path / "rec.txt"), "file_size": 10, "sha256": "abc"
-            }
+
+            def mock_stream(url, params, file_path):
+                # Écrire le vrai contenu EFetch au chemin demandé (comme le
+                # fait la vraie méthode _stream_efetch_to_file)
+                file_path.parent.mkdir(parents=True, exist_ok=True)
+                file_path.write_text(
+                    "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/"
+                )
+                return {
+                    "file_path": str(file_path), "file_size": 60, "sha256": "abc"
+                }
+
+            mock_efetch.side_effect = mock_stream
+
+            def fake_list(url):
+                if url.endswith("matrix/"):
+                    return [
+                        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/matrix/GSE1_series_matrix.txt.gz"
+                    ]
+                return []  # soft/ : aucun fichier dans ce test
+
+            mock_list.side_effect = fake_list
 
             def mock_download(url, file_path, **kwargs):
                 file_path.parent.mkdir(parents=True, exist_ok=True)
-                file_path.write_bytes(b"GEO data")
-                return {"file_path": str(file_path), "file_size": 8, "sha256": "def"}
+                file_path.write_bytes(b"GEO matrix data")
+                return {"file_path": str(file_path), "file_size": 15, "sha256": "def"}
 
             mock_dl.side_effect = mock_download
-            result = collector.download("GDS123", str(tmp_path), metadata=metadata)
+            result = collector.download("GDS123", str(tmp_path), metadata={"t": "x"})
 
         assert result.success
         assert result.data["download_level"] == "raw_data_downloaded"
@@ -510,13 +543,17 @@ class TestNcbiDataLevels:
         JAMAIS raw_data_downloaded."""
         source = make_source(source_id="ncbi_geo", connector="ncbi")
         collector = NCBICollector(config, db, provenance, source)
-        metadata = {"title": "No ftp links here"}
 
         with patch.object(collector, "_stream_efetch_to_file") as mock_efetch:
-            mock_efetch.return_value = {
-                "file_path": str(tmp_path / "rec.txt"), "file_size": 10, "sha256": "abc"
-            }
-            result = collector.download("GDS123", str(tmp_path), metadata=metadata)
+            def mock_stream(url, params, file_path):
+                file_path.parent.mkdir(parents=True, exist_ok=True)
+                file_path.write_text("Aucun lien FTP ici")
+                return {
+                    "file_path": str(file_path), "file_size": 18, "sha256": "abc"
+                }
+
+            mock_efetch.side_effect = mock_stream
+            result = collector.download("GDS123", str(tmp_path), metadata={"t": "x"})
 
         assert result.success
         assert result.data["download_level"] == "record_downloaded"

@@ -357,18 +357,35 @@ class NCBICollector(BaseCollector):
             })
 
             # --- Niveau 3 : données expérimentales réelles ---
-            if self.ncbi_db == "gds" and metadata is not None:
-                # GEO : extraire les liens FTP/HTTPS des fichiers de données
-                # depuis les métadonnées et les télécharger réellement
-                raw_files = self._download_geo_data_files(dataset_id, metadata,
-                                                          source_dir)
-                if raw_files:
-                    levels.append("raw_data_downloaded")
+            if self.ncbi_db == "gds":
+                # GEO : le EFetch TEXTE contient le lien vers le RÉPERTOIRE
+                # FTP de la série (ex: ftp://ftp.ncbi.nlm.nih.gov/geo/series/
+                # GSEnnn/GSE1/). ESummary ne contient AUCUNE URL (validé en
+                # réel). On extrait ce lien du fichier EFetch déjà sauvé,
+                # on liste matrix/ et soft/, puis on télécharge les fichiers
+                # de données RÉELLEMENT.
+                try:
+                    efetch_text = file_path.read_text(encoding="utf-8",
+                                                      errors="replace")
+                except Exception:
+                    efetch_text = ""
+                dir_url = self._extract_geo_ftp_directory(efetch_text)
+                if dir_url:
+                    raw_files = self._download_geo_data_files(
+                        dataset_id, dir_url, source_dir
+                    )
+                    if raw_files:
+                        levels.append("raw_data_downloaded")
+                    else:
+                        notes.append(
+                            f"GEO : répertoire FTP trouvé ({dir_url}) mais aucun "
+                            f"fichier de données téléchargeable (matrix/soft/)."
+                        )
                 else:
                     notes.append(
-                        "GEO : aucun lien de fichier de données trouvé dans les "
-                        "métadonnées. Résolution manuelle requise via le "
-                        "répertoire FTP GEO du record (full_data_required=ftp_directory)."
+                        "GEO : aucun lien de répertoire FTP trouvé dans le "
+                        "ENregistrement EFetch. Résolution manuelle requise "
+                        "(full_data_required=ftp_directory)."
                     )
             elif self.ncbi_db == "sra":
                 # SRA : les reads nécessitent SRA Toolkit, JAMAIS le XML EFetch
@@ -438,84 +455,88 @@ class NCBICollector(BaseCollector):
                 error=e,
             )
 
-    def _extract_geo_data_urls(self, metadata: Any) -> list[str]:
-        """Extrait récursivement les URLs de fichiers de données GEO
-        des métadonnées (liens FTP/HTTPS NCBI vers les fichiers GEO).
-
-        Ne retourne QUE des URLs https://ftp.ncbi.nlm.nih.gov ou
-        https://www.ncbi.nlm.nih.gov/geo avec une extension de fichier
-        de données reconnue. Jamais d'URL inventée.
+    def _extract_geo_ftp_directory(self, efetch_text: str) -> str | None:
+        """Extrait le lien vers le RÉPERTOIRE FTP d'une série GEO depuis
+        le texte EFetch (validé en réel : ESummary ne contient AUCUNE URL,
+        EFetch texte contient ex: ftp://ftp.ncbi.nlm.nih.gov/geo/series/
+        GSEnnn/GSE1/). Convertit en HTTPS pour le listing et le download.
         """
         import re
 
-        DATA_EXTENSIONS = (
-            ".soft", ".soft.gz", ".txt", ".txt.gz", ".tsv", ".tsv.gz",
-            ".gz", ".cel", ".idat", ".pdf", ".doc", ".xls", ".xlsx",
+        match = re.search(
+            r"ftp://ftp\.ncbi\.nlm\.nih\.gov/geo/(?:series|datasets)/[^\s\"'<>]+",
+            efetch_text,
         )
-        url_pattern = re.compile(r"https?://[^\s\"'<>]+")
-        found: list[str] = []
+        if not match:
+            return None
+        return match.group(0).replace("ftp://", "https://", 1)
 
-        def walk(obj: Any) -> None:
-            if isinstance(obj, dict):
-                for value in obj.values():
-                    walk(value)
-            elif isinstance(obj, list):
-                for value in obj:
-                    walk(value)
-            elif isinstance(obj, str):
-                for match in url_pattern.findall(obj):
-                    url = match.rstrip(".,);")
-                    is_ncbi = (
-                        "ftp.ncbi.nlm.nih.gov" in url
-                        or "ncbi.nlm.nih.gov/geo" in url
-                    )
-                    has_data_ext = any(
-                        url.lower().endswith(ext) or f"{ext}?" in url.lower()
-                        for ext in DATA_EXTENSIONS
-                    )
-                    if is_ncbi and has_data_ext and url not in found:
-                        found.append(url)
+    def _list_geo_directory(self, url: str) -> list[str]:
+        """Liste les FICHIERS d'un répertoire GEO via le listing HTTPS.
 
-        walk(metadata)
-        return found
+        Retourne les URLs absolues des fichiers (pas les sous-répertoires,
+        pas les liens externes). Validé en réel sur
+        https://ftp.ncbi.nlm.nih.gov/geo/series/GSEnnn/GSE1/.
+        """
+        import re
 
-    def _download_geo_data_files(self, dataset_id: str, metadata: Any,
-                                 source_dir: Path) -> list[dict[str, Any]]:
-        """Télécharge RÉELLEMENT les fichiers de données GEO via les liens
-        FTP/HTTPS extraits des métadonnées. Retourne la liste des fichiers
-        téléchargés (vide si aucun lien exploitable)."""
-        urls = self._extract_geo_data_urls(metadata)
-        if not urls:
+        try:
+            response = self._make_request("GET", url)
+        except Exception as e:
+            self.logger.warning("GEO directory listing failed", url=url,
+                                error=str(e))
             return []
 
+        files: list[str] = []
+        base = url if url.endswith("/") else url + "/"
+        for link in re.findall(r'href="([^"]+)"', response.text):
+            if link.startswith("/") or "hhs.gov" in link or link.endswith("/"):
+                continue  # sous-répertoire ou lien externe
+            files.append(base + link)
+        return files
+
+    def _download_geo_data_files(self, dataset_id: str, dir_url: str,
+                                 source_dir: Path) -> list[dict[str, Any]]:
+        """Télécharge RÉELLEMENT les fichiers de données GEO depuis le
+        répertoire de la série : sous-répertoires matrix/ (matrices
+        d'expression) et soft/ (fichiers SOFT familiaux).
+
+        Retourne la liste des fichiers téléchargés (vide si échec).
+        """
+        DATA_EXTENSIONS = (".txt.gz", ".soft.gz", ".txt", ".soft", ".tsv.gz")
+
         downloaded: list[dict[str, Any]] = []
-        for url in urls:
-            try:
-                filename = self.security.sanitize_filename(
-                    url.rsplit("/", 1)[-1] or f"geo_{dataset_id}_data"
-                )
-                file_path = source_dir / filename
-                file_metadata = self._download_file(url, file_path)
-                downloaded.append({
-                    "file_path": file_metadata["file_path"],
-                    "file_size": file_metadata["file_size"],
-                    "sha256": file_metadata["sha256"],
-                    "url": url,
-                })
-                self.db.register_file({
-                    "file_id": f"GEO-{dataset_id}-{file_metadata['sha256'][:12]}",
-                    "dataset_id": dataset_id,
-                    "source_id": self.source.source_id,
-                    "original_name": filename,
-                    "stored_path": file_metadata["file_path"],
-                    "file_size": file_metadata["file_size"],
-                    "mime_type": "application/octet-stream",
-                    "sha256": file_metadata["sha256"],
-                    "integrity_status": "hashed",
-                })
-            except Exception as e:
-                self.logger.warning("GEO file download failed", url=url,
-                                    error=str(e))
+        for subdir in ("matrix/", "soft/"):
+            listing_url = dir_url.rstrip("/") + "/" + subdir
+            for file_url in self._list_geo_directory(listing_url):
+                if not file_url.lower().endswith(DATA_EXTENSIONS):
+                    continue
+                try:
+                    filename = self.security.sanitize_filename(
+                        file_url.rsplit("/", 1)[-1]
+                    )
+                    file_path = source_dir / filename
+                    file_metadata = self._download_file(file_url, file_path)
+                    downloaded.append({
+                        "file_path": file_metadata["file_path"],
+                        "file_size": file_metadata["file_size"],
+                        "sha256": file_metadata["sha256"],
+                        "url": file_url,
+                    })
+                    self.db.register_file({
+                        "file_id": f"GEO-{dataset_id}-{file_metadata['sha256'][:12]}",
+                        "dataset_id": dataset_id,
+                        "source_id": self.source.source_id,
+                        "original_name": filename,
+                        "stored_path": file_metadata["file_path"],
+                        "file_size": file_metadata["file_size"],
+                        "mime_type": "application/gzip",
+                        "sha256": file_metadata["sha256"],
+                        "integrity_status": "hashed",
+                    })
+                except Exception as e:
+                    self.logger.warning("GEO file download failed",
+                                        url=file_url, error=str(e))
         return downloaded
 
     def _download_sra_with_toolkit(self, dataset_id: str,
