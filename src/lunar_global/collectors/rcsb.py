@@ -11,14 +11,23 @@ from ..configuration import Configuration, Source
 from ..database import Database
 from ..provenance import ProvenanceManager
 from .base import BaseCollector, CollectionResult
+from ..validation.security import SharedVolumeTracker
 
 logger = structlog.get_logger()
 
 
 class RCSBCollector(BaseCollector):
-    """Collecteur pour la RCSB Protein Data Bank."""
+    """Collecteur pour la RCSB Protein Data Bank.
 
-    BASE_URL = "https://data.rcsb.org"
+    RCSB distingue deux API (revue point 1) :
+    - Search API : https://search.rcsb.org/rcsbsearch/v2/query (POST)
+      sert à trouver les identifiants PDB
+    - Data API : https://data.rcsb.org/rest/v1/core/entry/{id} (GET)
+      sert à récupérer les enregistrements
+    """
+
+    SEARCH_API_URL = "https://search.rcsb.org/rcsbsearch/v2/query"
+    DATA_API_URL = "https://data.rcsb.org/rest/v1/core"
 
     def __init__(
         self,
@@ -26,8 +35,10 @@ class RCSBCollector(BaseCollector):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
-        super().__init__(config, database, provenance, source)
+        super().__init__(config, database, provenance, source,
+                         volume_tracker=volume_tracker)
         self.logger = logger.bind(collector="RCSBCollector", source_id=source.source_id)
 
     @staticmethod
@@ -75,7 +86,7 @@ class RCSBCollector(BaseCollector):
                     },
                 }
 
-                url = f"{self.BASE_URL}/search"
+                url = self.SEARCH_API_URL
                 response = self._make_request("POST", url, json=search_query)
                 data = response.json()
                 pages_fetched += 1
@@ -106,7 +117,7 @@ class RCSBCollector(BaseCollector):
             normalized["total"] = total_count
 
             self.db.register_source({
-                "source_id": self.source.source_id,
+            "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": self.source.name,
                 "status": "available",
@@ -146,7 +157,7 @@ class RCSBCollector(BaseCollector):
             Résultat avec les métadonnées
         """
         try:
-            url = f"{self.BASE_URL}/core/entry/{dataset_id.upper()}"
+            url = f"{self.DATA_API_URL}/entry/{dataset_id.upper()}"
             response = self._make_request("GET", url)
             metadata = response.json()
 
@@ -202,6 +213,7 @@ class RCSBCollector(BaseCollector):
             self.db.register_file({
                 "file_id": f"FILE-{file_metadata['sha256'][:12]}",
                 "dataset_id": dataset_id,
+                "source_id": self.source.source_id,
                 "original_name": f"{dataset_id.upper()}.pdb",
                 "stored_path": str(file_path),
                 "file_size": file_metadata["file_size"],

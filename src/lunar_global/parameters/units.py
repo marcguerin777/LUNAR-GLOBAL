@@ -23,9 +23,10 @@ CUSTOM_DEFINITIONS = """
 # Mobilité électronique : cm²/(V·s)
 cm2_per_Vs = centimeter**2 / volt / second
 m2_per_Vs = meter**2 / volt / second
-# Concentration moléculaire : m⁻³ et cm⁻³
-m_3 = meter**3
-cm_3 = centimeter**3
+# Concentration inverse : m⁻³ et cm⁻³ (PAR mètre cube, PAS volume)
+# Corrected (revue point 6) : concentration = quantity per volume
+m_3 = 1 / meter**3
+cm_3 = 1 / centimeter**3
 # Résistivité : Ω·m et Ω·cm
 ohm_meter = ohm * meter
 ohm_cm = ohm * centimeter

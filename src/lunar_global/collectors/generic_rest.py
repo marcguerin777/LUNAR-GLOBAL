@@ -23,6 +23,7 @@ from ..configuration import Configuration, Source
 from ..database import Database
 from ..provenance import ProvenanceManager
 from .base import BaseCollector, CollectionResult, HTTPError
+from ..validation.security import SharedVolumeTracker
 
 logger = structlog.get_logger()
 
@@ -71,8 +72,10 @@ class GenericRestCollector(BaseCollector):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
-        super().__init__(config, database, provenance, source)
+        super().__init__(config, database, provenance, source,
+                         volume_tracker=volume_tracker)
         self.logger = logger.bind(collector="GenericRestCollector",
                                   source_id=source.source_id)
         self.response_config = source.response_config or {}
@@ -300,7 +303,7 @@ class GenericRestCollector(BaseCollector):
 
             # Enregistrer la source
             self.db.register_source({
-                "source_id": self.source.source_id,
+            "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": self.source.name,
                 "status": "available",
@@ -477,6 +480,7 @@ class GenericRestCollector(BaseCollector):
             self.db.register_file({
                 "file_id": f"FILE-{file_metadata['sha256'][:12]}",
                 "dataset_id": dataset_id,
+                "source_id": self.source.source_id,
                 "original_name": filename,
                 "stored_path": file_metadata["file_path"],
                 "file_size": file_metadata["file_size"],

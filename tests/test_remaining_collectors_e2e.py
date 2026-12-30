@@ -318,16 +318,11 @@ class TestBaseCollectorAbstractSignature:
 
 class TestOrchestratorEndToEnd:
     """Scénarios bout en bout : Orchestrator → search → IDs → metadata
-    → download → intégrité → SQLite (point 9 de la revue)."""
+    → download → intégrité → SQLite (points 7 et 9 de la revue)."""
 
-    def test_full_cycle_zenodo_mocked(self, isolated_orch, tmp_path):
-        """Cycle complet _run_collector_cycle sur Zenodo avec HTTP mocké."""
-        orch = isolated_orch
-
-        from lunar_global.collectors.zenodo import ZenodoCollector
+    def _make_zenodo_source(self):
         from lunar_global.configuration import Source as SourceModel
-
-        source = SourceModel(
+        return SourceModel(
             source_id="zenodo", domain_id="01", name="Zenodo",
             official_url="https://zenodo.org", api_url="https://zenodo.org/api/records",
             access_type="rest_api", license="CC0-1.0",
@@ -335,9 +330,28 @@ class TestOrchestratorEndToEnd:
             status="available", retrieval_method="api", data_role="discovery",
         )
 
+    def test_full_cycle_zenodo_mocked(self, isolated_orch, tmp_path):
+        """Cycle complet STRICT : le checksum source est le VRAI sha256 du
+        fichier, le statut final DOIT être integrity_verified, et les
+        fichiers doivent être enregistrés en SQLite (point 7 de la revue).
+        """
+        import hashlib
+
+        orch = isolated_orch
+        from lunar_global.collectors.zenodo import ZenodoCollector
+
+        source = self._make_zenodo_source()
         collector = ZenodoCollector(orch.config, orch.db, orch.provenance, source)
         raw_dir = Path(orch.config.settings.raw_dir)
         raw_dir.mkdir(parents=True, exist_ok=True)
+
+        # Écrire le fichier AVANT de définir le payload pour utiliser le
+        # VRAI checksum source (pas de valeur fictive)
+        target = raw_dir / "01" / "zenodo" / "data.csv"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = b"a,b,c\n1,2,3\n"
+        target.write_bytes(content)
+        real_sha256 = hashlib.sha256(content).hexdigest()
 
         search_payload = {
             "hits": {
@@ -345,39 +359,147 @@ class TestOrchestratorEndToEnd:
                 "total": 1,
             }
         }
+        meta_payload = {
+            "id": 12345,
+            "metadata": {"title": "Test dataset"},
+            "files": [{
+                "key": "data.csv", "size": len(content),
+                # VRAI checksum fourni par la source Zenodo
+                "checksum": f"sha256:{real_sha256}",
+                "links": {"self": "https://zenodo.org/api/records/12345/files/data.csv/content"},
+            }],
+        }
 
         def mock_make_request(method, url, **kwargs):
             if "/records" in url and "12345" not in url:
                 return make_response(200, url, search_payload)
-            return make_response(200, url, {
-                "id": 12345,
-                "metadata": {"title": "Test dataset"},
-                "files": [{
-                    "key": "data.csv", "size": 11,
-                    "checksum": "sha256:PENDING",
-                    "links": {"self": "https://zenodo.org/api/records/12345/files/data.csv/content"},
-                }],
-            })
+            return make_response(200, url, meta_payload)
 
         with patch.object(collector, "_make_request", side_effect=mock_make_request), \
              patch.object(collector, "_download_file") as mock_dl:
-            target = raw_dir / "01" / "zenodo" / "data.csv"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text("a,b,c\n1,2,3\n")
-            import hashlib
-            real_sha = hashlib.sha256(target.read_bytes()).hexdigest()
             mock_dl.return_value = {
-                "file_path": str(target), "file_size": target.stat().st_size,
-                "sha256": real_sha,
+                "file_path": str(target), "file_size": len(content),
+                "sha256": real_sha256,
             }
 
             cycle = orch._run_collector_cycle(collector, source, "sample", raw_dir)
 
-            # Le cycle doit avoir découvert et téléchargé le dataset
-            assert cycle["datasets_discovered"] >= 1
-            assert cycle["final_status"] in (
-                "integrity_verified", "downloaded", "metadata_fetched"
-            )
-            # Les IDs doivent avoir été extraits (normalisation)
-            id_steps = [s for s in cycle["steps"] if s["step"] == "id_extraction"]
-            assert id_steps and id_steps[0]["ids_extracted"] == 1
+        # IDs extraits via la normalisation
+        id_steps = [s for s in cycle["steps"] if s["step"] == "id_extraction"]
+        assert id_steps and id_steps[0]["ids_extracted"] == 1
+        assert cycle["datasets_discovered"] >= 1
+
+        # STRICT : le statut final DOIT être integrity_verified
+        assert cycle["final_status"] == "integrity_verified"
+
+        # La vérification source a RÉELLEMENT été faite et a réussi
+        integrity_steps = [s for s in cycle["steps"] if s["step"] == "integrity"]
+        assert integrity_steps
+        assert all(s["status"] == "completed" for s in integrity_steps)
+        assert all(s.get("source_verified") is True for s in integrity_steps)
+        assert all(s.get("source_comparison_done") is True for s in integrity_steps)
+
+        # Les fichiers sont bien enregistrés en SQLite
+        db_paths = orch.db.get_all_file_paths()
+        assert str(target) in db_paths
+
+    def test_zenodo_md5_source_checksum_verified(self, isolated_orch, tmp_path):
+        """Point 4 de la revue : un checksum source en MD5 doit être
+        RÉELLEMENT comparé en MD5 (pas ignoré avec source_verified=True
+        falsifié)."""
+        import hashlib
+
+        orch = isolated_orch
+        from lunar_global.collectors.zenodo import ZenodoCollector
+
+        source = self._make_zenodo_source()
+        collector = ZenodoCollector(orch.config, orch.db, orch.provenance, source)
+        raw_dir = Path(orch.config.settings.raw_dir)
+        raw_dir.mkdir(parents=True, exist_ok=True)
+
+        target = raw_dir / "01" / "zenodo" / "data.csv"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = b"a,b,c\n1,2,3\n"
+        target.write_bytes(content)
+        real_md5 = hashlib.md5(content).hexdigest()
+        real_sha256 = hashlib.sha256(content).hexdigest()
+
+        meta_payload = {
+            "id": 12345,
+            "metadata": {"title": "Test"},
+            "files": [{
+                "key": "data.csv", "size": len(content),
+                "checksum": f"md5:{real_md5}",  # checksum source en MD5
+                "links": {"self": "https://zenodo.org/api/records/12345/files/data.csv/content"},
+            }],
+        }
+        search_payload = {"hits": {"hits": [{"id": 12345}], "total": 1}}
+
+        def mock_make_request(method, url, **kwargs):
+            if "/records" in url and "12345" not in url:
+                return make_response(200, url, search_payload)
+            return make_response(200, url, meta_payload)
+
+        with patch.object(collector, "_make_request", side_effect=mock_make_request), \
+             patch.object(collector, "_download_file") as mock_dl:
+            mock_dl.return_value = {
+                "file_path": str(target), "file_size": len(content),
+                "sha256": real_sha256,
+            }
+            cycle = orch._run_collector_cycle(collector, source, "sample", raw_dir)
+
+        assert cycle["final_status"] == "integrity_verified"
+        integrity_steps = [s for s in cycle["steps"] if s["step"] == "integrity"]
+        assert integrity_steps[0]["source_verified"] is True
+        assert integrity_steps[0]["source_comparison_done"] is True
+
+    def test_zenodo_bad_source_checksum_fails(self, isolated_orch, tmp_path):
+        """Un checksum source FAUX doit faire ÉCHOUER la vérification
+        (pas de faux positif)."""
+        import hashlib
+
+        orch = isolated_orch
+        from lunar_global.collectors.zenodo import ZenodoCollector
+
+        source = self._make_zenodo_source()
+        collector = ZenodoCollector(orch.config, orch.db, orch.provenance, source)
+        raw_dir = Path(orch.config.settings.raw_dir)
+        raw_dir.mkdir(parents=True, exist_ok=True)
+
+        target = raw_dir / "01" / "zenodo" / "data.csv"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = b"a,b,c\n1,2,3\n"
+        target.write_bytes(content)
+        real_sha256 = hashlib.sha256(content).hexdigest()
+        fake_sha256 = "0" * 64  # checksum source intentionnellement faux
+
+        meta_payload = {
+            "id": 12345,
+            "metadata": {"title": "Test"},
+            "files": [{
+                "key": "data.csv", "size": len(content),
+                "checksum": f"sha256:{fake_sha256}",
+                "links": {"self": "https://zenodo.org/api/records/12345/files/data.csv/content"},
+            }],
+        }
+        search_payload = {"hits": {"hits": [{"id": 12345}], "total": 1}}
+
+        def mock_make_request(method, url, **kwargs):
+            if "/records" in url and "12345" not in url:
+                return make_response(200, url, search_payload)
+            return make_response(200, url, meta_payload)
+
+        with patch.object(collector, "_make_request", side_effect=mock_make_request), \
+             patch.object(collector, "_download_file") as mock_dl:
+            mock_dl.return_value = {
+                "file_path": str(target), "file_size": len(content),
+                "sha256": real_sha256,
+            }
+            cycle = orch._run_collector_cycle(collector, source, "sample", raw_dir)
+
+        # La vérification source a ÉCHOUÉ : le dataset ne doit PAS être
+        # compté comme integrity_verified
+        assert cycle["final_status"] != "integrity_verified"
+        assert cycle["files_integrity_verified"] == 0
+        integrity_steps = [s for s in cycle["steps"] if s["step"] == "integrity"]
+        assert any(s["status"] == "failed" for s in integrity_steps)

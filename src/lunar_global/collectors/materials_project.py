@@ -13,12 +13,19 @@ from ..database import Database
 from ..hashing import calculate_sha256
 from ..provenance import ProvenanceManager
 from .base import BaseCollector, CollectionResult
+from ..validation.security import SharedVolumeTracker
 
 logger = structlog.get_logger()
 
 
 class MaterialsProjectCollector(BaseCollector):
-    """Collecteur pour the Materials Project."""
+    """Collecteur pour the Materials Project.
+
+    Routes API actuelles (revue point 2) :
+    - Recherche : GET /materials/summary avec _limit/_skip
+      (réponse : {"data": [...], "meta": {...}})
+    - Métadonnées : GET /materials/summary/{material_id}
+    """
 
     BASE_URL = "https://api.materialsproject.org"
 
@@ -28,8 +35,10 @@ class MaterialsProjectCollector(BaseCollector):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
-        super().__init__(config, database, provenance, source)
+        super().__init__(config, database, provenance, source,
+                         volume_tracker=volume_tracker)
         self.logger = logger.bind(collector="MaterialsProjectCollector", source_id=source.source_id)
         self.api_key = config.get_env_key(type("obj", (), {"environment_key": "MATERIALS_PROJECT_API_KEY"})())
 
@@ -67,18 +76,23 @@ class MaterialsProjectCollector(BaseCollector):
                 skip = page * limit
                 params = {
                     "API_KEY": self.api_key,
-                    "properties": query.get("properties", "material_id,formula,structure"),
+                    "fields": query.get("fields", "material_id,formula_pretty"),
                     "criteria": query.get("criteria", "{}"),
-                    "limit": limit,
-                    "skip": skip,
+                    "_limit": limit,
+                    "_skip": skip,
                 }
 
-                url = f"{self.BASE_URL}/materials"
+                url = f"{self.BASE_URL}/materials/summary"
                 response = self._make_request("GET", url, params=params)
                 data = response.json()
                 pages_fetched += 1
 
-                materials = data if isinstance(data, list) else data.get("response", {}).get("documents", [])
+                # Réponse API actuelle : {"data": [...], "meta": {...}}
+                # Compatibilité avec l'ancien format liste
+                if isinstance(data, list):
+                    materials = data
+                else:
+                    materials = data.get("data", [])
                 if not materials:
                     break
 
@@ -102,7 +116,7 @@ class MaterialsProjectCollector(BaseCollector):
             normalized["total"] = len(all_materials)
 
             self.db.register_source({
-                "source_id": self.source.source_id,
+            "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": self.source.name,
                 "status": "available",
@@ -147,7 +161,7 @@ class MaterialsProjectCollector(BaseCollector):
             )
 
         try:
-            url = f"{self.BASE_URL}/materials/{dataset_id}"
+            url = f"{self.BASE_URL}/materials/summary/{dataset_id}"
             params = {"API_KEY": self.api_key}
             response = self._make_request("GET", url, params=params)
             metadata = response.json()
@@ -216,7 +230,7 @@ class MaterialsProjectCollector(BaseCollector):
                 "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": f"Materials Project {dataset_id}",
-                "url": f"{self.BASE_URL}/materials/{dataset_id}",
+                "url": f"{self.BASE_URL}/materials/summary/{dataset_id}",
                 "status": "downloaded",
                 "file_path": str(file_path),
                 "file_size": file_size,
@@ -227,6 +241,7 @@ class MaterialsProjectCollector(BaseCollector):
             self.db.register_file({
                 "file_id": f"FILE-{sha256_hash[:12]}",
                 "dataset_id": dataset_id,
+                "source_id": self.source.source_id,
                 "original_name": filename,
                 "stored_path": str(file_path),
                 "file_size": file_size,

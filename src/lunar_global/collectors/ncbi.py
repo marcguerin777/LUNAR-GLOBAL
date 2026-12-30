@@ -25,6 +25,7 @@ from ..database import Database
 from ..hashing import calculate_sha256
 from ..provenance import ProvenanceManager
 from .base import BaseCollector, CollectionResult
+from ..validation.security import SharedVolumeTracker
 
 logger = structlog.get_logger()
 
@@ -45,11 +46,48 @@ EFETCH_RETMODE_MAP = {
     "pubmed": "xml",    # PubMed : XML
 }
 
-# Extension de fichier selon le format EFetch
+#Extension de fichier selon le format EFetch
 RETMODE_EXTENSION = {
     "text": ".txt",
     "xml": ".xml",
     "json": ".json",
+}
+
+# Ce que EFetch RETOURNE RÉELLEMENT par base (revue point 3).
+# Honnêteté scientifique : on ne prétend JAMAIS télécharger des données
+# expérimentales que EFetch ne fournit pas.
+NCBI_DATA_SCOPE = {
+    "pubmed": {
+        "scope": "entrez_record",
+        "experimental_data_included": False,
+        "full_data_required": None,
+        "note": "EFetch pubmed retourne l'enregistrement bibliographique "
+                "(métadonnées), pas de données expérimentales.",
+    },
+    "nuccore": {
+        "scope": "entrez_record_with_sequence",
+        "experimental_data_included": True,
+        "full_data_required": None,
+        "note": "EFetch nuccore (GenBank XML/texte) inclut l'enregistrement "
+                "complet avec la séquence nucléotidique.",
+    },
+    "gds": {
+        "scope": "entrez_summary_only",
+        "experimental_data_included": False,
+        "full_data_required": "ftp_directory",
+        "note": "EFetch gds retourne les MÉTADONNÉES Entrez du DataSet GEO, "
+                "PAS les matrices d'expression. Pour les données complètes, "
+                "NCBI impose une seconde étape via les répertoires FTP du "
+                "record GEO (non automatisée ici).",
+    },
+    "sra": {
+        "scope": "entrez_xml_metadata_only",
+        "experimental_data_included": False,
+        "full_data_required": "sra_toolkit",
+        "note": "EFetch sra retourne le XML de métadonnées (study/run), PAS "
+                "les lectures de séquençage. Pour les reads, NCBI requiert "
+                "SRA Toolkit (prefetch / fasterq-dump), non automatisé ici.",
+    },
 }
 
 
@@ -64,8 +102,10 @@ class NCBICollector(BaseCollector):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
-        super().__init__(config, database, provenance, source)
+        super().__init__(config, database, provenance, source,
+                         volume_tracker=volume_tracker)
         self.logger = logger.bind(collector="NCBICollector", source_id=source.source_id)
         self.email = config.get_env_key(
             type("obj", (), {"environment_key": "NCBI_EMAIL"})()
@@ -146,7 +186,7 @@ class NCBICollector(BaseCollector):
             normalized["total"] = len(all_ids)
 
             self.db.register_source({
-                "source_id": self.source.source_id,
+            "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": self.source.name,
                 "status": "available",
@@ -212,23 +252,31 @@ class NCBICollector(BaseCollector):
 
     def download(self, dataset_id: str, output_dir: str | Path,
                  metadata: dict[str, Any] | None = None) -> CollectionResult:
-        """Télécharge les DONNÉES d'un dataset NCBI via EFetch.
+        """Télécharge les éléments NCBI en distinguant les NIVEAUX réels.
 
-        Utilise le format EFetch officiel de la base (gds→text,
-        nuccore/sra/pubmed→xml). Stream vers disque (pas de mémoire).
-        Si metadata est fournie, elle est réutilisée pour les métadonnées
-        sans nouvelle requête ESummary.
+        Niveaux (revue point 3) :
+        - metadata_downloaded : métadonnées ESummary persistées en JSON
+        - record_downloaded   : enregistrement Entrez EFetch (format par base)
+        - raw_data_downloaded : DONNÉES EXPÉRIMENTALES réellement téléchargées
+          (GEO : fichiers via les liens FTP des métadonnées ;
+           SRA : reads via SRA Toolkit prefetch/fasterq-dump)
 
-        Distingue :
-        - fichier de métadonnées (JSON, si metadata fournie)
-        - fichier de données (EFetch, format adapté à la base)
+        Honnêteté : un XML EFetch SRA n'est JAMAIS présenté comme un
+        fichier de séquences. Si les données brutes ne peuvent pas être
+        téléchargées, le niveau reste record_downloaded avec
+        full_data_required explicite.
         """
         output_path = Path(output_dir)
         source_dir = output_path / self.source.domain_id / self.source.source_id
         source_dir.mkdir(parents=True, exist_ok=True)
 
+        data_scope = NCBI_DATA_SCOPE.get(self.ncbi_db, NCBI_DATA_SCOPE["pubmed"])
+        levels: list[str] = []
+        raw_files: list[dict[str, Any]] = []
+        notes: list[str] = []
+
         try:
-            # Si metadata fournies, les sauvegarder comme fichier de métadonnées
+            # --- Niveau 1 : métadonnées persistées ---
             if metadata is not None:
                 import json as _json
                 meta_filename = self.security.sanitize_filename(
@@ -238,8 +286,9 @@ class NCBICollector(BaseCollector):
                 with open(meta_path, "w", encoding="utf-8") as f:
                     _json.dump(metadata, f, indent=2, ensure_ascii=False)
                 self.db.register_file({
-                    "file_id": f"META-{dataset_id}",
+                    "file_id": f"META-{self.source.source_id}-{dataset_id}",
                     "dataset_id": dataset_id,
+                    "source_id": self.source.source_id,
                     "original_name": meta_filename,
                     "stored_path": str(meta_path),
                     "file_size": meta_path.stat().st_size,
@@ -247,8 +296,34 @@ class NCBICollector(BaseCollector):
                     "sha256": calculate_sha256(meta_path),
                     "integrity_status": "hashed",
                 })
+                levels.append("metadata_downloaded")
+            else:
+                # Récupérer les métadonnées pour les persister et, pour GEO,
+                # extraire les liens FTP des données
+                meta_result = self.fetch_metadata(dataset_id)
+                if meta_result.success:
+                    metadata = meta_result.data.get("metadata", {})
+                    import json as _json
+                    meta_filename = self.security.sanitize_filename(
+                        f"ncbi_{self.ncbi_db}_{dataset_id}_metadata.json"
+                    )
+                    meta_path = source_dir / meta_filename
+                    with open(meta_path, "w", encoding="utf-8") as f:
+                        _json.dump(metadata, f, indent=2, ensure_ascii=False)
+                    self.db.register_file({
+                        "file_id": f"META-{self.source.source_id}-{dataset_id}",
+                        "dataset_id": dataset_id,
+                        "source_id": self.source.source_id,
+                        "original_name": meta_filename,
+                        "stored_path": str(meta_path),
+                        "file_size": meta_path.stat().st_size,
+                        "mime_type": "application/json",
+                        "sha256": calculate_sha256(meta_path),
+                        "integrity_status": "hashed",
+                    })
+                    levels.append("metadata_downloaded")
 
-            # EFetch avec le format ADAPTÉ à la base (jamais json)
+            # --- Niveau 2 : enregistrement Entrez via EFetch ---
             params = self._base_params()
             params.update({
                 "db": self.ncbi_db,
@@ -263,25 +338,13 @@ class NCBICollector(BaseCollector):
             )
             file_path = source_dir / filename
 
-            # Streaming EFetch vers fichier sécurisé (pas de content en mémoire)
             file_metadata = self._stream_efetch_to_file(url, params, file_path)
-
-            self.db.register_dataset({
-                "dataset_id": dataset_id,
-                "source_id": self.source.source_id,
-                "domain_id": self.source.domain_id,
-                "name": f"NCBI {self.ncbi_db} {dataset_id}",
-                "url": url,
-                "status": "downloaded",
-                "file_path": str(file_path),
-                "file_size": file_metadata["file_size"],
-                "sha256": file_metadata["sha256"],
-                "license": self.source.license,
-            })
+            levels.append("record_downloaded")
 
             self.db.register_file({
                 "file_id": f"FILE-{file_metadata['sha256'][:12]}",
                 "dataset_id": dataset_id,
+                "source_id": self.source.source_id,
                 "original_name": filename,
                 "stored_path": str(file_path),
                 "file_size": file_metadata["file_size"],
@@ -293,17 +356,78 @@ class NCBICollector(BaseCollector):
                 "integrity_status": "hashed",
             })
 
+            # --- Niveau 3 : données expérimentales réelles ---
+            if self.ncbi_db == "gds" and metadata is not None:
+                # GEO : extraire les liens FTP/HTTPS des fichiers de données
+                # depuis les métadonnées et les télécharger réellement
+                raw_files = self._download_geo_data_files(dataset_id, metadata,
+                                                          source_dir)
+                if raw_files:
+                    levels.append("raw_data_downloaded")
+                else:
+                    notes.append(
+                        "GEO : aucun lien de fichier de données trouvé dans les "
+                        "métadonnées. Résolution manuelle requise via le "
+                        "répertoire FTP GEO du record (full_data_required=ftp_directory)."
+                    )
+            elif self.ncbi_db == "sra":
+                # SRA : les reads nécessitent SRA Toolkit, JAMAIS le XML EFetch
+                toolkit = self._download_sra_with_toolkit(dataset_id, source_dir)
+                if toolkit.get("raw_data_downloaded"):
+                    raw_files = toolkit.get("files", [])
+                    levels.append("raw_data_downloaded")
+                else:
+                    notes.append(toolkit.get("note", ""))
+            elif self.ncbi_db == "nuccore":
+                notes.append(
+                    "GenBank (nuccore) : l'enregistrement EFetch XML/texte "
+                    "inclut la séquence nucléotidique."
+                )
+
+            # Statut DB = niveau le plus haut atteint
+            if "raw_data_downloaded" in levels:
+                dataset_status = "raw_data_downloaded"
+            elif "record_downloaded" in levels:
+                dataset_status = "record_downloaded"
+            else:
+                dataset_status = "metadata_downloaded"
+
+            primary_file = raw_files[0] if raw_files else {
+                "file_path": str(file_path),
+                "file_size": file_metadata["file_size"],
+                "sha256": file_metadata["sha256"],
+            }
+
+            self.db.register_dataset({
+                "dataset_id": dataset_id,
+                "source_id": self.source.source_id,
+                "domain_id": self.source.domain_id,
+                "name": f"NCBI {self.ncbi_db} {dataset_id}",
+                "url": url,
+                "status": dataset_status,
+                "file_path": primary_file["file_path"],
+                "file_size": primary_file["file_size"],
+                "sha256": primary_file["sha256"],
+                "license": self.source.license,
+            })
+
             normalized = self._normalize_download_result(
-                file_path, file_metadata["file_size"],
-                file_metadata["sha256"], dataset_id,
+                primary_file["file_path"], primary_file["file_size"],
+                primary_file["sha256"], dataset_id,
             )
             normalized["efetch_retmode"] = self.efetch_retmode
             normalized["ncbi_db"] = self.ncbi_db
+            normalized["data_scope"] = data_scope["scope"]
+            normalized["download_level"] = dataset_status
+            normalized["levels_achieved"] = levels
+            normalized["raw_data_files"] = raw_files
+            normalized["full_data_required"] = data_scope["full_data_required"]
+            normalized["note"] = " ".join(notes) or data_scope["note"]
 
             return CollectionResult(
                 success=True,
-                message=f"NCBI dataset {dataset_id} downloaded "
-                        f"(db={self.ncbi_db}, retmode={self.efetch_retmode})",
+                message=f"NCBI {self.ncbi_db} {dataset_id} : niveau "
+                        f"'{dataset_status}', niveaux={levels}",
                 data=normalized,
             )
         except Exception as e:
@@ -313,6 +437,146 @@ class NCBICollector(BaseCollector):
                 message=f"Download failed: {str(e)}",
                 error=e,
             )
+
+    def _extract_geo_data_urls(self, metadata: Any) -> list[str]:
+        """Extrait récursivement les URLs de fichiers de données GEO
+        des métadonnées (liens FTP/HTTPS NCBI vers les fichiers GEO).
+
+        Ne retourne QUE des URLs https://ftp.ncbi.nlm.nih.gov ou
+        https://www.ncbi.nlm.nih.gov/geo avec une extension de fichier
+        de données reconnue. Jamais d'URL inventée.
+        """
+        import re
+
+        DATA_EXTENSIONS = (
+            ".soft", ".soft.gz", ".txt", ".txt.gz", ".tsv", ".tsv.gz",
+            ".gz", ".cel", ".idat", ".pdf", ".doc", ".xls", ".xlsx",
+        )
+        url_pattern = re.compile(r"https?://[^\s\"'<>]+")
+        found: list[str] = []
+
+        def walk(obj: Any) -> None:
+            if isinstance(obj, dict):
+                for value in obj.values():
+                    walk(value)
+            elif isinstance(obj, list):
+                for value in obj:
+                    walk(value)
+            elif isinstance(obj, str):
+                for match in url_pattern.findall(obj):
+                    url = match.rstrip(".,);")
+                    is_ncbi = (
+                        "ftp.ncbi.nlm.nih.gov" in url
+                        or "ncbi.nlm.nih.gov/geo" in url
+                    )
+                    has_data_ext = any(
+                        url.lower().endswith(ext) or f"{ext}?" in url.lower()
+                        for ext in DATA_EXTENSIONS
+                    )
+                    if is_ncbi and has_data_ext and url not in found:
+                        found.append(url)
+
+        walk(metadata)
+        return found
+
+    def _download_geo_data_files(self, dataset_id: str, metadata: Any,
+                                 source_dir: Path) -> list[dict[str, Any]]:
+        """Télécharge RÉELLEMENT les fichiers de données GEO via les liens
+        FTP/HTTPS extraits des métadonnées. Retourne la liste des fichiers
+        téléchargés (vide si aucun lien exploitable)."""
+        urls = self._extract_geo_data_urls(metadata)
+        if not urls:
+            return []
+
+        downloaded: list[dict[str, Any]] = []
+        for url in urls:
+            try:
+                filename = self.security.sanitize_filename(
+                    url.rsplit("/", 1)[-1] or f"geo_{dataset_id}_data"
+                )
+                file_path = source_dir / filename
+                file_metadata = self._download_file(url, file_path)
+                downloaded.append({
+                    "file_path": file_metadata["file_path"],
+                    "file_size": file_metadata["file_size"],
+                    "sha256": file_metadata["sha256"],
+                    "url": url,
+                })
+                self.db.register_file({
+                    "file_id": f"GEO-{dataset_id}-{file_metadata['sha256'][:12]}",
+                    "dataset_id": dataset_id,
+                    "source_id": self.source.source_id,
+                    "original_name": filename,
+                    "stored_path": file_metadata["file_path"],
+                    "file_size": file_metadata["file_size"],
+                    "mime_type": "application/octet-stream",
+                    "sha256": file_metadata["sha256"],
+                    "integrity_status": "hashed",
+                })
+            except Exception as e:
+                self.logger.warning("GEO file download failed", url=url,
+                                    error=str(e))
+        return downloaded
+
+    def _download_sra_with_toolkit(self, dataset_id: str,
+                                   source_dir: Path) -> dict[str, Any]:
+        """Télécharge les reads SRA via SRA Toolkit (prefetch puis
+        fasterq-dump) SI les exécutables sont disponibles.
+
+        Honnêteté : si SRA Toolkit n'est pas installé, on NE Télécharge
+        RIEN et on retourne une note avec les commandes exactes à
+        exécuter. Le XML EFetch n'est JAMAIS compté comme données de
+        séquences.
+        """
+        import shutil
+        import subprocess
+
+        prefetch = shutil.which("prefetch")
+        fasterq_dump = shutil.which("fasterq-dump")
+
+        if not prefetch or not fasterq_dump:
+            return {
+                "raw_data_downloaded": False,
+                "note": (
+                    f"SRA {dataset_id} : SRA Toolkit non disponible "
+                    f"(prefetch={bool(prefetch)}, fasterq-dump={bool(fasterq_dump)}). "
+                    f"Pour télécharger les reads, exécuter : "
+                    f"prefetch {dataset_id} --output-directory {source_dir} puis "
+                    f"fasterq-dump {dataset_id} --outdir {source_dir}. "
+                    f"Le XML EFetch est uniquement les métadonnées de l'étude."
+                ),
+            }
+
+        try:
+            subprocess.run(
+                [prefetch, dataset_id, "--output-directory", str(source_dir)],
+                check=True, capture_output=True, timeout=3600,
+            )
+            subprocess.run(
+                [fasterq_dump, dataset_id, "--outdir", str(source_dir)],
+                check=True, capture_output=True, timeout=3600,
+            )
+            # Collecter les fichiers .fastq produits
+            files = []
+            for f in source_dir.rglob("*.fastq*"):
+                files.append({
+                    "file_path": str(f),
+                    "file_size": f.stat().st_size,
+                    "sha256": calculate_sha256(f),
+                })
+            if not files:
+                return {
+                    "raw_data_downloaded": False,
+                    "note": f"SRA {dataset_id} : SRA Toolkit exécuté mais "
+                            f"aucun fichier .fastq produit.",
+                }
+            return {"raw_data_downloaded": True, "files": files,
+                    "note": f"SRA {dataset_id} : reads téléchargés via SRA Toolkit."}
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            return {
+                "raw_data_downloaded": False,
+                "note": f"SRA {dataset_id} : échec SRA Toolkit: {e}",
+            }
 
     def _stream_efetch_to_file(self, url: str, params: dict[str, Any],
                                file_path: Path) -> dict[str, Any]:

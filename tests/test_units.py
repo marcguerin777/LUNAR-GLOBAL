@@ -64,3 +64,16 @@ def test_normalize_parameter_unit(converter):
     result = converter.normalize_parameter_unit(1000.0, "watt", "power")
     assert result["success"] is True
     assert result["converted_unit"] == "watt"
+
+
+def test_concentration_inverse_units(converter):
+    """m_3 et cm_3 sont des CONCENTRATIONS inverses (1/m³), pas des volumes.
+
+    Non-régression (revue point 6) : 1000 m⁻³ = 0.001 cm⁻³.
+    """
+    # La dimension de m_3 doit être l'inverse d'un volume
+    assert "1 / [length] ** 3" in converter.get_dimension("m_3")
+    assert "[length] ** 3" == converter.get_dimension("meter**3")
+    result = converter.convert(1000.0, "m_3", "cm_3")
+    assert result["success"] is True
+    assert result["converted_value"] == pytest.approx(0.001)

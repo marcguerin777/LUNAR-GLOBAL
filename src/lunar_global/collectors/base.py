@@ -29,7 +29,7 @@ from ..configuration import Configuration, Source
 from ..database import Database
 from ..hashing import calculate_sha256
 from ..provenance import ProvenanceManager
-from ..validation.security import DownloadSecurityManager
+from ..validation.security import DownloadSecurityManager, SharedVolumeTracker
 
 logger = structlog.get_logger()
 
@@ -84,6 +84,7 @@ class BaseCollector(ABC):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
         self.config = config
         self.db = database
@@ -92,12 +93,25 @@ class BaseCollector(ABC):
         self.settings = config.settings
         self.logger = logger.bind(source_id=source.source_id, domain_id=source.domain_id)
 
-        # Sécurité réseau (section 5.4)
+        # Volume GLOBAL partagé entre collecteurs (point 5 de la revue).
+        # Si aucun tracker n'est fourni, on en crée un local (comportement
+        # dégriffé) ; le registry en fournit un UNIQUE pour toute la collecte.
+        if volume_tracker is None:
+            volume_tracker = SharedVolumeTracker(
+                max_total_volume_bytes=self.settings.max_total_volume_mb * 1024 * 1024,
+                max_domain_volume_bytes=self.settings.max_volume_per_domain_mb * 1024 * 1024,
+            )
+        self.volume_tracker = volume_tracker
+
+        # Sécurité réseau (section 5.4) avec volume partagé et limite par domaine
         self.security = DownloadSecurityManager(
             max_file_size_mb=self.settings.max_file_size_mb,
             max_total_volume_mb=self.settings.max_total_volume_mb,
+            max_domain_volume_mb=self.settings.max_volume_per_domain_mb,
             allowed_domains=self.settings.security_allowed_domains or None,
             blocked_domains=self.settings.security_blocked_domains or None,
+            volume_tracker=volume_tracker,
+            domain_id=source.domain_id,
         )
 
         # Client HTTP avec configuration

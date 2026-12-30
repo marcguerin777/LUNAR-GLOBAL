@@ -17,6 +17,7 @@ from ..configuration import Configuration, Source
 from ..database import Database
 from ..provenance import ProvenanceManager
 from .base import BaseCollector, CollectionResult
+from ..validation.security import SharedVolumeTracker
 
 logger = structlog.get_logger()
 
@@ -32,8 +33,10 @@ class ZenodoCollector(BaseCollector):
         database: Database,
         provenance: ProvenanceManager,
         source: Source,
+        volume_tracker: SharedVolumeTracker | None = None,
     ):
-        super().__init__(config, database, provenance, source)
+        super().__init__(config, database, provenance, source,
+                         volume_tracker=volume_tracker)
         self.logger = logger.bind(collector="ZenodoCollector",
                                   source_id=source.source_id)
         self.token = config.get_env_key(type("obj", (), {"environment_key": "ZENODO_TOKEN"})())
@@ -102,7 +105,7 @@ class ZenodoCollector(BaseCollector):
             dataset_ids = [i for i in dataset_ids if i]
 
             self.db.register_source({
-                "source_id": self.source.source_id,
+            "source_id": self.source.source_id,
                 "domain_id": self.source.domain_id,
                 "name": self.source.name,
                 "status": "available",
@@ -247,6 +250,7 @@ class ZenodoCollector(BaseCollector):
                 self.db.register_file({
                     "file_id": f"FILE-{f['sha256'][:12]}",
                     "dataset_id": dataset_id,
+                    "source_id": self.source.source_id,
                     "original_name": f["filename"],
                     "stored_path": f["file_path"],
                     "file_size": f["file_size"],

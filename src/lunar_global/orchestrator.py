@@ -408,22 +408,24 @@ class Orchestrator:
                         })
                         continue
 
-                    # Comparer avec la empreinte FOURNIE PAR LA SOURCE si disponible
+                    # Point 4 de la revue : si un checksum EST FOURNI PAR LA
+                    # SOURCE (format "algo:hash"), on la VÉRIFIE RÉELLEMENT
+                    # avec l'algorithme indiqué (md5 ou sha256). source_verified
+                    # ne vaut True QUE si la comparaison a été faite et réussie.
                     source_checksum = file_info.get("source_checksum")
-                    expected_hash = file_info.get("sha256")
                     if source_checksum:
-                        # Zenodo : checksum au format "algo:hash"
-                        if ":" in source_checksum:
-                            algo, ref_hash = source_checksum.split(":", 1)
-                            if algo.lower() == "sha256":
-                                expected_hash = ref_hash
-                            elif algo.lower() == "md5":
-                                # MD5 non supporté par check_file (SHA-256 only)
-                                expected_hash = None
+                        integrity = self.integrity_checker.check_file_with_source_checksum(
+                            fp, source_checksum
+                        )
+                        source_verified = integrity.get("source_verified", False)
+                        comparison_done = integrity.get("verified", False)
+                    else:
+                        # Pas de checksum source : intégrité locale uniquement
+                        # (hash calculé, PAS une validation contre la source)
+                        integrity = self.integrity_checker.check_file(fp)
+                        source_verified = False
+                        comparison_done = False
 
-                    integrity = self.integrity_checker.check_file(
-                        fp, expected_hash=expected_hash
-                    )
                     if not integrity["valid"] or integrity.get("file_size", 0) == 0:
                         all_files_valid = False
                         cycle["steps"].append({
@@ -431,6 +433,7 @@ class Orchestrator:
                             "status": "failed",
                             "error": integrity.get("error", "Invalid file"),
                             "file": file_info.get("filename", fp),
+                            "source_verified": source_verified,
                         })
                         continue
 
@@ -438,9 +441,11 @@ class Orchestrator:
                     cycle["steps"].append({
                         "step": "integrity", "dataset_id": dataset_id,
                         "status": "completed",
-                        "sha256": integrity["actual_hash"],
+                        "sha256": integrity.get("actual_hash"),
                         "file": file_info.get("filename", fp),
-                        "source_verified": bool(source_checksum),
+                        # True UNIQUEMENT si comparaison source réellement faite
+                        "source_verified": source_verified,
+                        "source_comparison_done": comparison_done,
                     })
 
                 if not all_files_valid or verified_count == 0:
@@ -492,6 +497,10 @@ class Orchestrator:
 
         checkpoint_id = f"collect-{profile}-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
         self.checkpoint.create_checkpoint(checkpoint_id, "collect", {"profile": profile})
+
+        # Point 5 de la revue : réinitialiser le volume GLOBAL partagé
+        # au début de chaque collecte
+        self.collector_registry.reset_volume_tracker()
 
         try:
             sources = self.config.sources
