@@ -177,6 +177,144 @@ DOMAIN_VALIDATORS = {
 }
 
 
+# --- Validateur ClinicalTrials (domaine 12 Vaccins et immunologie) ---
+
+NCT_PATTERN = re.compile(r"^NCT\d{8}$")  # Norme ClinicalTrials.gov
+
+
+def _parse_ct_date(value: Any) -> tuple[int, int, int] | None:
+    """Parse une date ClinicalTrials, qui peut être PARTIELLE :
+    '2014' (année), '2014-03' (année-mois), '2014-03-15' (date complète).
+    Retourne un tuple comparable (année, mois, jour) avec 0 pour les
+    composantes absentes, ou None si le format est invalide.
+    """
+    if not isinstance(value, str) or not value:
+        return None
+    parts = value.split("-")
+    if not (1 <= len(parts) <= 3):
+        return None
+    try:
+        nums = [int(p) for p in parts]
+    except ValueError:
+        return None
+    year = nums[0]
+    month = nums[1] if len(nums) > 1 else 0
+    day = nums[2] if len(nums) > 2 else 0
+    if not (1 <= year <= 9999 and 0 <= month <= 12 and 0 <= day <= 31):
+        return None
+    return (year, month, day)
+
+CT_PHASES = {
+    "NA", "EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4",
+}
+CT_STATUSES = {
+    "RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING",
+    "COMPLETED", "SUSPENDED", "TERMINATED", "WITHDRAWN", "ENROLLING_BY_INVITATION",
+    "AVAILABLE", "NO_LONGER_AVAILABLE", "APPROVED_FOR_MARKETING",
+    "TEMPORARILY_NOT_AVAILABLE", "UNKNOWN",
+}
+
+
+class ClinicalTrialsValidator:
+    """Validateur des données d'essais ClinicalTrials.gov (domaine 12).
+
+    Critères appliqués aux DONNÉES RÉELLES collectées :
+    - format NCTId conforme (NCT + 8 chiffres)
+    - unicité des NCTId
+    - phases dans l'ensemble de référence ClinicalTrials
+    - overallStatus dans l'ensemble de référence
+    - cohérence des dates (startDate <= completionDate)
+    - enrollment count positif ou nul
+    """
+
+    def validate(self, studies: list[dict[str, Any]]) -> dict[str, Any]:
+        checks: dict[str, dict[str, Any]] = {}
+
+        checks["non_empty"] = {
+            "passed": len(studies) > 0,
+            "details": f"{len(studies)} études",
+        }
+        if not studies:
+            return {
+                "validator": "ClinicalTrialsValidator", "domain_id": "12",
+                "studies_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune étude extraite — validation impossible",
+            }
+
+        nct_ids = []
+        bad_nct, bad_phase, bad_status, bad_dates, bad_enrollment = [], [], [], [], []
+        for s in studies:
+            ps = s.get("protocolSection", {})
+            idm = ps.get("identificationModule", {})
+            nct = idm.get("nctId", "")
+            nct_ids.append(nct)
+            if not NCT_PATTERN.match(nct):
+                bad_nct.append(nct or "?")
+
+            des = ps.get("designModule", {})
+            for phase in des.get("phases", []):
+                if phase not in CT_PHASES:
+                    bad_phase.append(f"{nct}:{phase}")
+            enroll = des.get("enrollmentInfo", {}).get("count")
+            if enroll is not None and (not isinstance(enroll, int) or enroll < 0):
+                bad_enrollment.append(nct)
+
+            status = ps.get("statusModule", {}).get("overallStatus", "")
+            if status and status not in CT_STATUSES:
+                bad_status.append(f"{nct}:{status}")
+
+            start = ps.get("statusModule", {}).get("startDateStruct", {}).get("date")
+            completion = ps.get("statusModule", {}).get("completionDateStruct", {}).get("date")
+            if start and completion:
+                start_dt = _parse_ct_date(start)
+                completion_dt = _parse_ct_date(completion)
+                if start_dt is None or completion_dt is None:
+                    bad_dates.append(nct)
+                elif start_dt > completion_dt:
+                    bad_dates.append(nct)
+
+        duplicates = len(nct_ids) - len(set(nct_ids))
+        checks["nct_format"] = {
+            "passed": len(bad_nct) == 0,
+            "details": f"{len(bad_nct)} NCTId invalides", "examples": bad_nct[:5],
+        }
+        checks["nct_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["phases_reference"] = {
+            "passed": len(bad_phase) == 0,
+            "details": f"{len(bad_phase)} phases hors référence",
+            "examples": bad_phase[:5],
+        }
+        checks["status_reference"] = {
+            "passed": len(bad_status) == 0,
+            "details": f"{len(bad_status)} statuts hors référence",
+            "examples": bad_status[:5],
+        }
+        checks["date_coherence"] = {
+            "passed": len(bad_dates) == 0,
+            "details": f"{len(bad_dates)} études avec dates incohérentes",
+            "examples": bad_dates[:5],
+        }
+        checks["enrollment_valid"] = {
+            "passed": len(bad_enrollment) == 0,
+            "details": f"{len(bad_enrollment)} enrollments invalides",
+            "examples": bad_enrollment[:5],
+        }
+
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "ClinicalTrialsValidator", "domain_id": "12",
+            "studies_count": len(studies), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+DOMAIN_VALIDATORS["12"] = ClinicalTrialsValidator
+
+
 def get_domain_validator(domain_id: str):
     """Retourne le validateur de données pour un domaine, ou None."""
     cls = DOMAIN_VALIDATORS.get(domain_id)
