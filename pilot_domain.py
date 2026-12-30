@@ -48,6 +48,7 @@ DOMAIN_QUERIES = {
     "18": {"per_page": "10", "format": "json"},
     "26": {"per_page": "10", "format": "json"},
     "28": {"per_page": "10", "format": "json"},
+    "15": {"term": "cellular aging", "retmax": 5},
 }
 
 # Configuration des validateurs génériques par domaine (normes réelles)
@@ -102,6 +103,11 @@ GENERIC_VALIDATORS = {
         # IDs indicators World Bank : ex SP.POP.TOTL
         id_pattern=r"^[A-Za-z0-9._]+$",
         required_fields=("id", "name"),
+    ),
+    "15": GenericRecordsValidator(
+        domain_id="15", records_key="results", id_field="id",
+        # UIDs GEO NCBI : numériques (enregistrements scalaires)
+        id_pattern=r"^\d+$",
     ),
 }
 
@@ -200,7 +206,10 @@ def main() -> None:
     # --- 3. Extraction des paramètres réellement présents ---
     extracted = {
         "records": len(records_data),
-        "with_ids": sum(1 for r in records_data if isinstance(r, dict) and r),
+        "with_ids": sum(
+            1 for r in records_data
+            if (isinstance(r, dict) and r) or isinstance(r, (str, int))
+        ),
     }
     for name in extracted:
         db.register_parameter({
