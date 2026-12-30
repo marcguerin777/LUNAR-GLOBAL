@@ -180,18 +180,69 @@ class TestNCBICompat:
         source = make_source(source_id="pubmed", connector="ncbi")
         collector = NCBICollector(config, db, provenance, source)
         metadata = {"uid": "111", "title": "Test", "records": [{"uid": "111"}]}
-        with patch.object(collector, "_make_request") as mock_req, \
-             patch.object(collector, "_download_file_from_response") as mock_dl:
-            mock_req.return_value = make_response(200, "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi", {
-                "records": [{"uid": "111", "title": "Test"}]
-            })
-            target = tmp_path / "111.json"
-            target.write_text("{\"records\": []}")
-            mock_dl.return_value = {"file_path": str(target), "file_size": 20, "sha256": "abc123"}
+        with patch.object(collector, "_stream_efetch_to_file") as mock_stream:
+            target = tmp_path / "01" / "pubmed" / "ncbi_pubmed_111.xml"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("<PubmedArticle/>")
+            mock_stream.return_value = {
+                "file_path": str(target), "file_size": 20, "sha256": "abc123"
+            }
 
             result = collector.download("111", str(tmp_path), metadata=metadata)
             assert result.success
             assert "file_path" in result.data
+            # Le format EFetch ne doit JAMAIS être json pour ces bases
+            assert result.data["efetch_retmode"] == "xml"
+            assert result.data["ncbi_db"] == "pubmed"
+
+    def test_fetch_metadata_uses_esummary_not_efetch(self, config, db, provenance):
+        """fetch_metadata doit utiliser ESummary (JSON), pas EFetch."""
+        source = make_source(source_id="pubmed", connector="ncbi")
+        collector = NCBICollector(config, db, provenance, source)
+        called_urls = []
+
+        def mock_req(method, url, **kwargs):
+            called_urls.append(url)
+            return make_response(200, url, {"result": {"111": {"title": "Test"}}})
+
+        with patch.object(collector, "_make_request", side_effect=mock_req):
+            result = collector.fetch_metadata("111")
+            assert result.success
+            assert len(called_urls) == 1
+            assert "esummary.fcgi" in called_urls[0]
+            assert "efetch" not in called_urls[0]
+
+    def test_efetch_retmode_mapping(self, config, db, provenance):
+        """Vérifie les formats EFetch officiels par base (point 3 de la revue)."""
+        from lunar_global.collectors.ncbi import EFETCH_RETMODE_MAP
+        # retmode=json n'est PAS un format EFetch valide pour ces bases
+        assert EFETCH_RETMODE_MAP["gds"] == "text"
+        assert EFETCH_RETMODE_MAP["nuccore"] == "xml"
+        assert EFETCH_RETMODE_MAP["sra"] == "xml"
+        assert EFETCH_RETMODE_MAP["pubmed"] == "xml"
+        assert "json" not in EFETCH_RETMODE_MAP.values()
+
+    def test_download_uses_adapted_efetch_format(self, config, db, provenance, tmp_path):
+        """download() doit passer le retmode adapté à la base dans EFetch."""
+        source = make_source(source_id="ncbi_geo", connector="ncbi")
+        collector = NCBICollector(config, db, provenance, source)
+        assert collector.ncbi_db == "gds"
+        assert collector.efetch_retmode == "text"
+
+        captured_params = {}
+
+        def mock_stream(url, params, file_path):
+            captured_params.update(params)
+            file_path.parent.mkdir(parents=True, exist_ok=True)
+            file_path.write_text("GEO summary text")
+            return {"file_path": str(file_path), "file_size": 16, "sha256": "abc"}
+
+        with patch.object(collector, "_stream_efetch_to_file", side_effect=mock_stream):
+            result = collector.download("GEO123", str(tmp_path))
+            assert result.success
+            # EFetch pour gds doit utiliser retmode=text, PAS json
+            assert captured_params["retmode"] == "text"
+            assert captured_params["db"] == "gds"
 
     def test_db_mapping(self):
         """Vérifie que le mapping des bases NCBI est correct (revue point C)."""

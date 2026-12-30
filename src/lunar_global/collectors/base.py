@@ -101,9 +101,12 @@ class BaseCollector(ABC):
         )
 
         # Client HTTP avec configuration
+        # follow_redirects=False : les redirections sont gérées MANUELLEMENT
+        # dans _make_request() avec validation de chaque destination
+        # (point 7 de la revue — validate_redirect() branché).
         self.client = httpx.Client(
             timeout=httpx.Timeout(self.settings.timeout_seconds),
-            follow_redirects=self.settings.security_follow_redirects,
+            follow_redirects=False,
             verify=self.settings.security_verify_ssl,
             limits=httpx.Limits(max_connections=self.settings.max_concurrent_connections),
         )
@@ -170,7 +173,9 @@ class BaseCollector(ABC):
     # --- Interface abstraite ---
 
     @abstractmethod
-    def search(self, query: dict[str, Any] | None = None) -> CollectionResult:
+    def search(self, query: dict[str, Any] | None = None,
+               max_pages: int | None = None) -> CollectionResult:
+        """Recherche des datasets. Doit retourner data avec dataset_ids."""
         ...
 
     @abstractmethod
@@ -180,6 +185,7 @@ class BaseCollector(ABC):
     @abstractmethod
     def download(self, dataset_id: str, output_dir: str | Path,
                  metadata: dict[str, Any] | None = None) -> CollectionResult:
+        """Télécharge un dataset. Doit retourner data avec file_path."""
         ...
 
     # --- Validation des réponses (section 5.1) ---
@@ -259,7 +265,9 @@ class BaseCollector(ABC):
 
         return params, headers
 
-    # --- Requête HTTP avec retry (section 5.1) ---
+    # --- Requête HTTP avec retry et validation des redirections ---
+
+    MAX_REDIRECTS = 5
 
     @retry(
         stop=stop_after_attempt(3),
@@ -269,30 +277,78 @@ class BaseCollector(ABC):
     def _make_request(self, method: str, url: str, **kwargs) -> httpx.Response:
         """Effectue une requête HTTP avec retry sur erreurs réseau.
 
-        Lève HTTPError pour les codes HTTP >= 400 (pas de retry sur
-        les erreurs HTTP client/serveur, uniquement sur les erreurs
-        de transport).
+        Gère les redirections MANUELLEMENT : chaque destination de
+        redirection est revalidée via security.validate_redirect()
+        (point 7 de la revue). Lève HTTPError pour les codes >= 400.
         """
-        # Validation de sécurité de l'URL (section 5.4)
-        url_check = self.security.validate_url(url)
-        if not url_check["valid"]:
-            raise HTTPError(
-                status_code=0,
-                url=url,
-                message=f"URL blocked by security policy: {url_check['error']}",
-                source_id=self.source.source_id,
-            )
+        max_redirects = self.MAX_REDIRECTS
+        current_url = url
 
-        # Authentification explicite
-        params = kwargs.get("params", {})
-        headers = kwargs.get("headers", {})
-        params, headers = self._apply_auth(params, headers)
-        kwargs["params"] = params
-        kwargs["headers"] = headers
+        for _ in range(max_redirects + 1):
+            # Validation de sécurité de l'URL (section 5.4)
+            url_check = self.security.validate_url(current_url)
+            if not url_check["valid"]:
+                raise HTTPError(
+                    status_code=0,
+                    url=current_url,
+                    message=f"URL blocked by security policy: {url_check['error']}",
+                    source_id=self.source.source_id,
+                )
 
-        response = self.client.request(method, url, **kwargs)
-        self.validate_response(response)  # Lève HTTPError si >= 400
-        return response
+            # Authentification explicite
+            params = kwargs.get("params", {})
+            headers = kwargs.get("headers", {})
+            params, headers = self._apply_auth(params, headers)
+            kwargs["params"] = params
+            kwargs["headers"] = headers
+
+            response = self.client.request(method, current_url, **kwargs)
+
+            # Gestion MANUELLE des redirections avec revalidation
+            if response.status_code in (301, 302, 303, 307, 308):
+                location = response.headers.get("location")
+                if not location:
+                    raise HTTPError(
+                        status_code=response.status_code,
+                        url=current_url,
+                        message="Redirect without Location header",
+                        source_id=self.source.source_id,
+                    )
+                if max_redirects <= 0:
+                    raise HTTPError(
+                        status_code=0,
+                        url=current_url,
+                        message="Too many redirects",
+                        source_id=self.source.source_id,
+                    )
+                max_redirects -= 1
+                # Revalider la destination de la redirection (point 7)
+                redirect_check = self.security.validate_redirect(
+                    current_url, location
+                )
+                if not redirect_check["valid"]:
+                    raise HTTPError(
+                        status_code=0,
+                        url=location,
+                        message=f"Redirect target blocked: {redirect_check['error']}",
+                        source_id=self.source.source_id,
+                    )
+                current_url = location
+                # Pour 303, passer à GET
+                if response.status_code == 303:
+                    method = "GET"
+                    kwargs.pop("json", None)
+                continue
+
+            self.validate_response(response)  # Lève HTTPError si >= 400
+            return response
+
+        raise HTTPError(
+            status_code=0,
+            url=url,
+            message="Too many redirects",
+            source_id=self.source.source_id,
+        )
 
     # --- Téléchargement sécurisé (sections 5.3, 5.4) ---
 
@@ -331,35 +387,69 @@ class BaseCollector(ABC):
         tmp_path = Path(tmp_name)
 
         total_size = 0
+        current_url = url
+        redirects_left = self.MAX_REDIRECTS
+
         try:
-            with self.client.stream("GET", url) as response:
-                # Validation de la réponse (lève HTTPError si >= 400)
-                self.validate_response(response)
-
-                # 2. Vérification Content-Length
-                content_length = response.headers.get("content-length")
-                if content_length:
-                    size_check = self.security.check_download_size(int(content_length))
-                    if not size_check["allowed"]:
-                        raise HTTPError(413, url, size_check.get("error", "Too large"),
-                                        source_id=self.source.source_id)
-
-                # 3-4. Streaming vers fichier temporaire avec compteur
-                with open(tmp_path, "wb") as f:
-                    for chunk in response.iter_bytes(
-                        chunk_size=self.settings.chunk_size_bytes
-                    ):
-                        f.write(chunk)
-                        total_size += len(chunk)
-                        # Arrêt IMMÉDIAT si la limite est dépassée
-                        if total_size > self.settings.max_file_size_mb * 1024 * 1024:
+            while True:
+                with self.client.stream("GET", current_url) as response:
+                    # Gestion MANUELLE des redirections avec revalidation
+                    if response.status_code in (301, 302, 303, 307, 308):
+                        location = response.headers.get("location")
+                        if not location or redirects_left <= 0:
                             raise HTTPError(
-                                413, url,
-                                f"Download exceeded max file size during streaming: "
-                                f"{total_size} bytes",
+                                response.status_code, current_url,
+                                "Redirect without Location or too many redirects",
                                 source_id=self.source.source_id,
                             )
-                        self.security.record_download(len(chunk))
+                        redirects_left -= 1
+                        redirect_check = self.security.validate_redirect(
+                            current_url, location
+                        )
+                        if not redirect_check["valid"]:
+                            raise HTTPError(
+                                0, location,
+                                f"Redirect target blocked: {redirect_check['error']}",
+                                source_id=self.source.source_id,
+                            )
+                        current_url = location
+                        continue  # Reboucle avec la nouvelle URL
+
+                    # Validation de la réponse (lève HTTPError si >= 400)
+                    self.validate_response(response)
+
+                    # 2. Vérification Content-Length
+                    content_length = response.headers.get("content-length")
+                    if content_length:
+                        size_check = self.security.check_download_size(int(content_length))
+                        if not size_check["allowed"]:
+                            raise HTTPError(413, current_url, size_check.get("error", "Too large"),
+                                            source_id=self.source.source_id)
+
+                    # 3-4. Streaming vers fichier temporaire avec compteur
+                    with open(tmp_path, "wb") as f:
+                        for chunk in response.iter_bytes(
+                            chunk_size=self.settings.chunk_size_bytes
+                        ):
+                            f.write(chunk)
+                            total_size += len(chunk)
+                            # Arrêt IMMÉDIAT si la limite de fichier est dépassée
+                            if total_size > self.settings.max_file_size_mb * 1024 * 1024:
+                                raise HTTPError(
+                                    413, current_url,
+                                    f"Download exceeded max file size during streaming: "
+                                    f"{total_size} bytes",
+                                    source_id=self.source.source_id,
+                                )
+                            self.security.record_download(len(chunk))
+                            # Point 7 : plafond de volume GLOBAL pendant le streaming
+                            volume_check = self.security.check_total_volume()
+                            if not volume_check["allowed"]:
+                                raise HTTPError(
+                                    413, current_url, volume_check["error"],
+                                    source_id=self.source.source_id,
+                                )
+                    break  # Téléchargement terminé, sortir de la boucle de redirection
 
             # 5. Vérification existence + taille + SHA-256
             if not tmp_path.exists():

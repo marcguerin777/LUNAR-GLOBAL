@@ -273,31 +273,71 @@ class Orchestrator:
                                "results_count": results_count})
 
         # Profil catalog : inventaire ENRICHI avec métadonnées individuelles
-        # (partie E de la revue). Ne télécharge PAS les fichiers, mais
-        # récupère les métadonnées de chaque dataset découvert.
+        # (point 5 de la revue). Ne télécharge PAS les fichiers, mais
+        # récupère et PERSISTE les métadonnées de chaque dataset découvert.
+        # Statuts : catalog_completed / catalog_partial / catalog_failed.
         if profile_cfg["metadata_only"]:
-            if dataset_ids:
-                max_meta = min(len(dataset_ids), 10)  # Limiter le catalog
-                for dataset_id in dataset_ids[:max_meta]:
-                    try:
-                        meta_result = collector.fetch_metadata(dataset_id)
-                        if meta_result.success:
-                            cycle["metadata_fetched"] += 1
-                            cycle["steps"].append({
-                                "step": "catalog_metadata", "dataset_id": dataset_id,
-                                "status": "completed",
-                            })
-                        else:
-                            cycle["steps"].append({
-                                "step": "catalog_metadata", "dataset_id": dataset_id,
-                                "status": "failed", "error": meta_result.message,
-                            })
-                    except Exception as e:
+            meta_dir = Path(self.config.settings.metadata_dir) / source.domain_id / source.source_id
+            meta_dir.mkdir(parents=True, exist_ok=True)
+
+            meta_success = 0
+            meta_failed = 0
+            # Pas de limite arbitraire à 10 : utiliser max_datasets du profile
+            # (catalog : max_datasets=0 = sans limite arbitraire)
+            max_meta = profile_cfg.get("max_datasets", 0)
+            ids_to_fetch = dataset_ids if max_meta <= 0 else dataset_ids[:max_meta]
+
+            for dataset_id in ids_to_fetch:
+                try:
+                    meta_result = collector.fetch_metadata(dataset_id)
+                    if meta_result.success:
+                        meta_success += 1
+                        cycle["metadata_fetched"] += 1
+                        # PERSISTANCE DURABLE des métadonnées (point 5)
+                        meta_payload = meta_result.data.get(
+                            "metadata", meta_result.data
+                        )
+                        meta_file = meta_dir / f"{dataset_id}.json"
+                        with open(meta_file, "w", encoding="utf-8") as f:
+                            json.dump(meta_payload, f, indent=2,
+                                      ensure_ascii=False, default=str)
+                        # Enregistrer le dataset comme catalogué
+                        self.db.register_dataset({
+                            "dataset_id": dataset_id,
+                            "source_id": source.source_id,
+                            "domain_id": source.domain_id,
+                            "name": f"Catalog {source.source_id} {dataset_id}",
+                            "url": "",
+                            "status": "cataloged",
+                            "file_path": str(meta_file),
+                            "file_size": meta_file.stat().st_size,
+                            "sha256": "",
+                            "license": source.license,
+                        })
                         cycle["steps"].append({
                             "step": "catalog_metadata", "dataset_id": dataset_id,
-                            "status": "failed", "error": str(e),
+                            "status": "completed", "persisted": str(meta_file),
                         })
-            cycle["final_status"] = "catalog_completed"
+                    else:
+                        meta_failed += 1
+                        cycle["steps"].append({
+                            "step": "catalog_metadata", "dataset_id": dataset_id,
+                            "status": "failed", "error": meta_result.message,
+                        })
+                except Exception as e:
+                    meta_failed += 1
+                    cycle["steps"].append({
+                        "step": "catalog_metadata", "dataset_id": dataset_id,
+                        "status": "failed", "error": str(e),
+                    })
+
+            # Statut final distinct : completed / partial / failed (point 5)
+            if meta_success == 0:
+                cycle["final_status"] = "catalog_failed"
+            elif meta_failed > 0:
+                cycle["final_status"] = "catalog_partial"
+            else:
+                cycle["final_status"] = "catalog_completed"
             return cycle
 
         if not dataset_ids:
@@ -341,28 +381,77 @@ class Orchestrator:
                     continue
 
                 # VÉRIFIER L'INTÉGRITÉ AVANT de compter comme downloaded (2.7)
-                file_path = dl_result.data.get("file_path")
-                if not file_path or not Path(file_path).exists():
-                    cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
-                                           "status": "failed",
-                                           "error": "File missing after download"})
+                # Point 6 de la revue : vérifier CHAQUE fichier individuellement,
+                # pas seulement file_path principal. Comparer les checksums
+                # fournis par la source lorsque disponibles.
+                files_to_verify = dl_result.data.get("files")
+                if not files_to_verify:
+                    # Fallback : fichier unique
+                    fp = dl_result.data.get("file_path")
+                    files_to_verify = [{
+                        "file_path": fp,
+                        "sha256": dl_result.data.get("sha256"),
+                        "source_checksum": None,
+                    }] if fp else []
+
+                all_files_valid = True
+                verified_count = 0
+                for file_info in files_to_verify:
+                    fp = file_info.get("file_path")
+                    if not fp or not Path(fp).exists():
+                        all_files_valid = False
+                        cycle["steps"].append({
+                            "step": "integrity", "dataset_id": dataset_id,
+                            "status": "failed",
+                            "error": f"File missing: {fp}",
+                            "file": file_info.get("filename", fp),
+                        })
+                        continue
+
+                    # Comparer avec la empreinte FOURNIE PAR LA SOURCE si disponible
+                    source_checksum = file_info.get("source_checksum")
+                    expected_hash = file_info.get("sha256")
+                    if source_checksum:
+                        # Zenodo : checksum au format "algo:hash"
+                        if ":" in source_checksum:
+                            algo, ref_hash = source_checksum.split(":", 1)
+                            if algo.lower() == "sha256":
+                                expected_hash = ref_hash
+                            elif algo.lower() == "md5":
+                                # MD5 non supporté par check_file (SHA-256 only)
+                                expected_hash = None
+
+                    integrity = self.integrity_checker.check_file(
+                        fp, expected_hash=expected_hash
+                    )
+                    if not integrity["valid"] or integrity.get("file_size", 0) == 0:
+                        all_files_valid = False
+                        cycle["steps"].append({
+                            "step": "integrity", "dataset_id": dataset_id,
+                            "status": "failed",
+                            "error": integrity.get("error", "Invalid file"),
+                            "file": file_info.get("filename", fp),
+                        })
+                        continue
+
+                    verified_count += 1
+                    cycle["steps"].append({
+                        "step": "integrity", "dataset_id": dataset_id,
+                        "status": "completed",
+                        "sha256": integrity["actual_hash"],
+                        "file": file_info.get("filename", fp),
+                        "source_verified": bool(source_checksum),
+                    })
+
+                if not all_files_valid or verified_count == 0:
                     continue
 
-                integrity = self.integrity_checker.check_file(file_path)
-                if not integrity["valid"] or integrity.get("file_size", 0) == 0:
-                    cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
-                                           "status": "failed",
-                                           "error": "Empty or invalid file"})
-                    continue
-
-                # Download ET intégrité vérifiés
+                # Download ET intégrité vérifiés (tous les fichiers)
                 cycle["datasets_downloaded"] += 1
-                cycle["files_integrity_verified"] += 1
+                cycle["files_integrity_verified"] += verified_count
                 cycle["steps"].append({"step": "download", "dataset_id": dataset_id,
-                                       "status": "completed"})
-                cycle["steps"].append({"step": "integrity", "dataset_id": dataset_id,
                                        "status": "completed",
-                                       "sha256": integrity["actual_hash"]})
+                                       "files_verified": verified_count})
                 cycle["final_status"] = "integrity_verified"
 
             except Exception as e:
@@ -593,15 +682,32 @@ class Orchestrator:
             stats = self.db.get_statistics()
             raw_dir = Path(self.config.settings.raw_dir)
 
-            # Vérifications réelles du corpus
+            # Point 8 de la revue : comparaison EXACTE des chemins,
+            # pas un comptage. On compare les stored_path enregistrés
+            # en SQLite avec les fichiers RÉELS sur disque (fichiers
+            # uniquement, pas les répertoires).
+            db_file_paths = set(self.db.get_all_file_paths())
+            disk_files = {
+                str(p) for p in raw_dir.rglob("*") if p.is_file()
+            } if raw_dir.exists() else set()
+
+            # Fichiers sur disque mais pas en SQLite
+            on_disk_not_indexed = disk_files - db_file_paths
+            # Fichiers en SQLite mais absents du disque
+            indexed_not_on_disk = db_file_paths - disk_files
+
             total_files = stats.get("total_files", 0)
             downloaded = stats.get("downloaded_datasets", 0)
-            raw_files_on_disk = len(list(raw_dir.rglob("*"))) if raw_dir.exists() else 0
 
             checks = {
                 "sources_registered": stats.get("total_sources", 0) > 0,
                 "datasets_indexed": total_files > 0,
-                "files_on_disk_match_index": raw_files_on_disk >= total_files and total_files > 0,
+                # Comparaison EXACTE par chemin (point 8)
+                "files_on_disk_match_index": (
+                    len(on_disk_not_indexed) == 0
+                    and len(indexed_not_on_disk) == 0
+                    and total_files > 0
+                ),
                 "corpus_not_empty": downloaded > 0 or total_files > 0,
                 "downloaded_datasets_present": downloaded > 0,
             }
@@ -612,6 +718,12 @@ class Orchestrator:
                 "statistics": stats,
                 "status": "completed" if all_passed else "completed_with_warnings",
                 "checks": checks,
+                "path_comparison": {
+                    "db_files_count": len(db_file_paths),
+                    "disk_files_count": len(disk_files),
+                    "on_disk_not_indexed": sorted(on_disk_not_indexed),
+                    "indexed_not_on_disk": sorted(indexed_not_on_disk),
+                },
                 "warnings": [
                     name for name, passed in checks.items() if not passed
                 ],

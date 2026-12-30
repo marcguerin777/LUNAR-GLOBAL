@@ -203,6 +203,9 @@ class ZenodoCollector(BaseCollector):
                 filename = self.security.sanitize_filename(filename)
                 file_path = source_dir / filename
 
+                # Checksum FOURNI PAR LA SOURCE Zenodo (format "algo:hash")
+                source_checksum = file_info.get("checksum")
+
                 if file_url:
                     file_metadata = self._download_file(file_url, file_path)
                     downloaded_files.append({
@@ -210,6 +213,7 @@ class ZenodoCollector(BaseCollector):
                         "file_path": str(file_path),
                         "file_size": file_metadata["file_size"],
                         "sha256": file_metadata["sha256"],
+                        "source_checksum": source_checksum,
                     })
                     # Premier fichier = fichier principal pour l'interface
                     if primary_file_path is None:

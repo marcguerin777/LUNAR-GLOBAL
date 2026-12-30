@@ -4,7 +4,9 @@ on:
   push:
     branches: [main, "vibe/**"]
   pull_request:
-    branches: [main]
+    # La livraison finale cible main (PR #1 déjà fusionnée).
+    # Déclenche aussi sur les branches vibe/ pour la revue en cours.
+    branches: [main, "vibe/**"]
 
 jobs:
   test:

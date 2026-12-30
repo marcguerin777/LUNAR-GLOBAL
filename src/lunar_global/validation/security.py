@@ -61,6 +61,7 @@ class DownloadSecurityManager:
         max_file_size_mb: int = 100,
         max_total_volume_mb: int = 10000,
         max_decompression_ratio: int = 100,
+        max_zip_total_uncompressed_mb: int = 500,
         allowed_domains: list[str] | None = None,
         blocked_domains: list[str] | None = None,
         enforce_https: bool = True,
@@ -68,16 +69,36 @@ class DownloadSecurityManager:
         self.max_file_size_bytes = max_file_size_mb * 1024 * 1024
         self.max_total_volume_bytes = max_total_volume_mb * 1024 * 1024
         self.max_decompression_ratio = max_decompression_ratio
+        # Plafond CUMULATIF de décompression ZIP (point 7 de la revue)
+        self.max_zip_total_uncompressed_bytes = max_zip_total_uncompressed_mb * 1024 * 1024
         self.allowed_domains = set(allowed_domains or [])
         self.blocked_domains = set(blocked_domains or []) | BLOCKED_HOSTS
         self.enforce_https = enforce_https
         self.logger = logger.bind(component="DownloadSecurityManager")
         self._total_downloaded = 0
 
+        # Politique de domaines autorisés (point 7 de la revue) :
+        # - Si allowed_domains est configuré : allowlist STRICTE appliquée
+        # - Si vide : mode permissif avec avertissement explicite au init
+        if not self.allowed_domains:
+            self.logger.warning(
+                "No allowed_domains configured — permissive mode. "
+                "Set security_allowed_domains in settings for a strict allowlist."
+            )
+
     def _resolve_and_check_ip(self, host: str) -> dict[str, Any]:
-        """Résout le DNS et vérifie que l'IP réelle n'est pas privée."""
+        """Résout le DNS et vérifie que l'IP réelle n'est pas privée.
+
+        Point 7 de la revue : un ÉCHEC de résolution DNS est BLOQUANT
+        (pas un simple avertissement permissif).
+        """
         try:
             infos = socket.getaddrinfo(host, None)
+            if not infos:
+                return {
+                    "valid": False,
+                    "error": f"DNS resolution returned no records for {host}",
+                }
             for info in infos:
                 ip = info[4][0]
                 if _is_private_ip(ip):
@@ -86,9 +107,14 @@ class DownloadSecurityManager:
                         "error": f"Host {host} resolves to private IP {ip}",
                     }
             return {"valid": True}
-        except (socket.gaierror, OSError):
-            self.logger.warning("DNS resolution failed", host=host)
-            return {"valid": True, "warning": "DNS resolution failed"}
+        except (socket.gaierror, OSError) as e:
+            # BLOQUER en cas d'échec DNS (comportement non permissif)
+            self.logger.error("DNS resolution failed — blocking host",
+                              host=host, error=str(e))
+            return {
+                "valid": False,
+                "error": f"DNS resolution failed for {host}: {e}",
+            }
 
     def validate_url(self, url: str, is_redirect: bool = False) -> dict[str, Any]:
         """Valide une URL avant téléchargement (section 11, partie F).
@@ -179,6 +205,22 @@ class DownloadSecurityManager:
         """Enregistre un téléchargement pour le suivi du volume global."""
         self._total_downloaded += size
 
+    def check_total_volume(self) -> dict[str, Any]:
+        """Vérifie le volume global CUMULÉ pendant le streaming (point 7).
+
+        À appeler APRÈS record_download() à chaque chunk : bloque
+        immédiatement si le plafond global est dépassé, même si le
+        Content-Length était inconnu ou incorrect.
+        """
+        if self._total_downloaded > self.max_total_volume_bytes:
+            return {
+                "allowed": False,
+                "error": f"Total volume limit exceeded during streaming: "
+                         f"{self._total_downloaded} > "
+                         f"{self.max_total_volume_bytes} bytes",
+            }
+        return {"allowed": True}
+
     def reset_volume_counter(self) -> None:
         """Réinitialise le compteur de volume global."""
         self._total_downloaded = 0
@@ -225,6 +267,14 @@ class DownloadSecurityManager:
                     if info.file_size > self.max_file_size_bytes:
                         self.logger.error("File too large in archive",
                                           filename=info.filename)
+                        continue
+
+                    # Plafond CUMULATIF de décompression (point 7)
+                    if total_uncompressed + info.file_size > self.max_zip_total_uncompressed_bytes:
+                        self.logger.error("Cumulative ZIP decompression limit exceeded",
+                                          filename=info.filename,
+                                          total=total_uncompressed + info.file_size,
+                                          max=self.max_zip_total_uncompressed_bytes)
                         continue
 
                     if info.is_dir():

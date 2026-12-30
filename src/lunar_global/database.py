@@ -252,6 +252,19 @@ class Database:
             cursor = conn.execute("SELECT * FROM datasets WHERE domain_id = ?", (domain_id,))
             return [dict(row) for row in cursor.fetchall()]
 
+    def get_all_file_paths(self) -> list[str]:
+        """Liste tous les stored_path des fichiers enregistrés (point 8).
+
+        Utilisé par validate() pour comparer les chemins SQLite
+        avec les fichiers réellement présents sur disque.
+        """
+        with self.get_connection() as conn:
+            cursor = conn.execute(
+                "SELECT stored_path FROM files WHERE stored_path IS NOT NULL "
+                "AND stored_path != ''"
+            )
+            return [row["stored_path"] for row in cursor.fetchall()]
+
     def get_statistics(self) -> dict[str, Any]:
         """Récupère les statistiques globales."""
         with self.get_connection() as conn:
