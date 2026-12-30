@@ -1,0 +1,14 @@
+{
+  "file_path": "data/raw/01/ukea_open_step/ukaea_openstep_step_spp_001_simulation_outputs/extracted/OpenSTEP-main/eb-cc/freeboundary/_src/equilibrium.mat",
+  "domain_id": "01",
+  "source_id": "ukea_open_step",
+  "status": "no_parameters",
+  "parameters": [],
+  "parameter_count": 0,
+  "error": "Install scipy to read this format",
+  "scientific_metadata": {
+    "format": "mat",
+    "status": "unsupported",
+    "reason": "Install scipy to read this format"
+  }
+}

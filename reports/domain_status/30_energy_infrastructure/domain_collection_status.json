@@ -1,0 +1,196 @@
+{
+  "domain_id": "30",
+  "slug": "energy_infrastructure",
+  "generated_at": "2026-12-30T19:51:56.645153+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "30",
+    "slug": "energy_infrastructure",
+    "name": "Systèmes solaires et infrastructures énergétiques",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur les infrastructures énergétiques, solaire, réseau",
+    "sources": [
+      "nrel_nsrdb",
+      "nrel_solar",
+      "open_power_system",
+      "entsoe",
+      "eia_open_data"
+    ],
+    "parameters": [
+      "irradiance",
+      "photovoltaic_production",
+      "weather",
+      "storage",
+      "demand",
+      "price",
+      "grid_losses",
+      "availability",
+      "global_efficiency",
+      "emissions"
+    ],
+    "criteria": [
+      "system_efficiency",
+      "grid_reliability",
+      "cost_effectiveness"
+    ],
+    "research_goals": [
+      "Production nette",
+      "Rendement global",
+      "Pertes de conversion et de transport",
+      "Capacité de stockage",
+      "Stabilité",
+      "Coût par kWh",
+      "Émissions",
+      "Résilience aux variations météorologiques"
+    ],
+    "validation_method": "Tester les performances sur des séries temporelles et des conditions météorologiques indépendantes.",
+    "distinctions_required": []
+  },
+  "research_goals": [
+    "Production nette",
+    "Rendement global",
+    "Pertes de conversion et de transport",
+    "Capacité de stockage",
+    "Stabilité",
+    "Coût par kWh",
+    "Émissions",
+    "Résilience aux variations météorologiques"
+  ],
+  "expected_parameters": [
+    "irradiance",
+    "photovoltaic_production",
+    "weather",
+    "storage",
+    "demand",
+    "price",
+    "grid_losses",
+    "availability",
+    "global_efficiency",
+    "emissions"
+  ],
+  "expected_criteria": [
+    "system_efficiency",
+    "grid_reliability",
+    "cost_effectiveness"
+  ],
+  "validation_method": "Tester les performances sur des séries temporelles et des conditions météorologiques indépendantes.",
+  "distinctions_required": [],
+  "sources_expected": [
+    {
+      "source_id": "nrel_solar",
+      "name": "NREL Solar Power Data",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "world_bank_energy_use",
+      "name": "World Bank — Consommation d’énergie (kg éq. pétrole/hab)",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nrel_nsrdb",
+      "name": "NREL NSRDB",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "system_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "irradiance",
+        "photovoltaic_production",
+        "weather",
+        "storage",
+        "demand",
+        "price",
+        "grid_losses",
+        "availability",
+        "global_efficiency",
+        "emissions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "grid_reliability",
+      "status": "not_evaluable",
+      "missing": [
+        "irradiance",
+        "photovoltaic_production",
+        "weather",
+        "storage",
+        "demand",
+        "price",
+        "grid_losses",
+        "availability",
+        "global_efficiency",
+        "emissions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "cost_effectiveness",
+      "status": "not_evaluable",
+      "missing": [
+        "irradiance",
+        "photovoltaic_production",
+        "weather",
+        "storage",
+        "demand",
+        "price",
+        "grid_losses",
+        "availability",
+        "global_efficiency",
+        "emissions",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Tester les performances sur des séries temporelles et des conditions météorologiques indépendantes.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 3,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "domain_id": "09",
+  "slug": "nuclear_energy",
+  "generated_at": "2026-12-30T19:51:56.509107+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "09",
+    "slug": "nuclear_energy",
+    "name": "Énergie nucléaire",
+    "category": "Physique, Énergie et Ingénierie",
+    "description": "Données sur l'énergie nucléaire, réacteurs, combustible",
+    "sources": [
+      "iaea_pris",
+      "oecd_nea",
+      "nndc",
+      "nist_data"
+    ],
+    "parameters": [
+      "power",
+      "availability",
+      "efficiency",
+      "fuel",
+      "isotopes",
+      "reactions",
+      "temperature",
+      "material_properties",
+      "operating_conditions",
+      "losses"
+    ],
+    "criteria": [
+      "capacity_factor",
+      "thermal_efficiency",
+      "safety_index"
+    ],
+    "research_goals": [
+      "Rendement",
+      "Sûreté",
+      "Stabilité",
+      "Résistance des matériaux",
+      "Gestion du combustible",
+      "Réduction des pertes et déchets"
+    ],
+    "validation_method": "Benchmarks sur données de référence et résultats expérimentaux publiés. Ne pas confondre statistiques de réacteurs et données physiques détaillées de fonctionnement.",
+    "distinctions_required": [
+      "statistiques_reacteurs",
+      "donnees_physiques_detaillees"
+    ]
+  },
+  "research_goals": [
+    "Rendement",
+    "Sûreté",
+    "Stabilité",
+    "Résistance des matériaux",
+    "Gestion du combustible",
+    "Réduction des pertes et déchets"
+  ],
+  "expected_parameters": [
+    "power",
+    "availability",
+    "efficiency",
+    "fuel",
+    "isotopes",
+    "reactions",
+    "temperature",
+    "material_properties",
+    "operating_conditions",
+    "losses"
+  ],
+  "expected_criteria": [
+    "capacity_factor",
+    "thermal_efficiency",
+    "safety_index"
+  ],
+  "validation_method": "Benchmarks sur données de référence et résultats expérimentaux publiés. Ne pas confondre statistiques de réacteurs et données physiques détaillées de fonctionnement.",
+  "distinctions_required": [
+    "statistiques_reacteurs",
+    "donnees_physiques_detaillees"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "iaea_pris",
+      "name": "IAEA PRIS",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "oecd_nea",
+      "name": "OECD Nuclear Energy Agency",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "nndc",
+      "name": "NNDC (National Nuclear Data Center)",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "world_bank_nuclear",
+      "name": "World Bank — Production nucléaire (% total)",
+      "configured_status": "available",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "capacity_factor",
+      "status": "not_evaluable",
+      "missing": [
+        "power",
+        "availability",
+        "efficiency",
+        "fuel",
+        "isotopes",
+        "reactions",
+        "temperature",
+        "material_properties",
+        "operating_conditions",
+        "losses",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "thermal_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "power",
+        "availability",
+        "efficiency",
+        "fuel",
+        "isotopes",
+        "reactions",
+        "temperature",
+        "material_properties",
+        "operating_conditions",
+        "losses",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "safety_index",
+      "status": "not_evaluable",
+      "missing": [
+        "power",
+        "availability",
+        "efficiency",
+        "fuel",
+        "isotopes",
+        "reactions",
+        "temperature",
+        "material_properties",
+        "operating_conditions",
+        "losses",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Benchmarks sur données de référence et résultats expérimentaux publiés. Ne pas confondre statistiques de réacteurs et données physiques détaillées de fonctionnement.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

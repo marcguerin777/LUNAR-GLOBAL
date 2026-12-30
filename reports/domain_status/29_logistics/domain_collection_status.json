@@ -1,0 +1,210 @@
+{
+  "domain_id": "29",
+  "slug": "logistics",
+  "generated_at": "2026-12-30T19:51:56.644538+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "29",
+    "slug": "logistics",
+    "name": "Logistique et optimisation des flux",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur la logistique, itinéraires, coûts, flux",
+    "sources": [
+      "or_library",
+      "its_datahub",
+      "european_data_portal",
+      "openstreetmap",
+      "un_comtrade"
+    ],
+    "parameters": [
+      "distances",
+      "routes",
+      "capacities",
+      "inventory",
+      "demands",
+      "delays",
+      "costs",
+      "flows",
+      "delivery_constraints",
+      "energy_consumption"
+    ],
+    "criteria": [
+      "cost_efficiency",
+      "delivery_time",
+      "route_optimization"
+    ],
+    "research_goals": [
+      "Coût total",
+      "Temps de livraison",
+      "Kilomètres parcourus",
+      "Consommation énergétique",
+      "Taux de remplissage",
+      "Retards",
+      "Robustesse face aux perturbations",
+      "Utilisation des ressources"
+    ],
+    "validation_method": "Comparer les solutions aux méthodes de référence sur des instances non utilisées pendant la recherche.",
+    "distinctions_required": [
+      "methodes_de_reference"
+    ]
+  },
+  "research_goals": [
+    "Coût total",
+    "Temps de livraison",
+    "Kilomètres parcourus",
+    "Consommation énergétique",
+    "Taux de remplissage",
+    "Retards",
+    "Robustesse face aux perturbations",
+    "Utilisation des ressources"
+  ],
+  "expected_parameters": [
+    "distances",
+    "routes",
+    "capacities",
+    "inventory",
+    "demands",
+    "delays",
+    "costs",
+    "flows",
+    "delivery_constraints",
+    "energy_consumption"
+  ],
+  "expected_criteria": [
+    "cost_efficiency",
+    "delivery_time",
+    "route_optimization"
+  ],
+  "validation_method": "Comparer les solutions aux méthodes de référence sur des instances non utilisées pendant la recherche.",
+  "distinctions_required": [
+    "methodes_de_reference"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "or_library",
+      "name": "OR-Library",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "catalog_only",
+      "authentication_required": false
+    },
+    {
+      "source_id": "un_comtrade",
+      "name": "UN Comtrade",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "its_datahub",
+      "name": "ITS DataHub",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "openstreetmap",
+      "name": "OpenStreetMap",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "un_comtrade"
+  ],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "cost_efficiency",
+      "status": "not_evaluable",
+      "missing": [
+        "distances",
+        "routes",
+        "capacities",
+        "inventory",
+        "demands",
+        "delays",
+        "costs",
+        "flows",
+        "delivery_constraints",
+        "energy_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "delivery_time",
+      "status": "not_evaluable",
+      "missing": [
+        "distances",
+        "routes",
+        "capacities",
+        "inventory",
+        "demands",
+        "delays",
+        "costs",
+        "flows",
+        "delivery_constraints",
+        "energy_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "route_optimization",
+      "status": "not_evaluable",
+      "missing": [
+        "distances",
+        "routes",
+        "capacities",
+        "inventory",
+        "demands",
+        "delays",
+        "costs",
+        "flows",
+        "delivery_constraints",
+        "energy_consumption",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Comparer les solutions aux méthodes de référence sur des instances non utilisées pendant la recherche.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 1,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

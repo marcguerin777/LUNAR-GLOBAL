@@ -1,0 +1,194 @@
+{
+  "domain_id": "15",
+  "slug": "cellular_aging",
+  "generated_at": "2026-12-30T19:51:56.560595+00:00",
+  "status": "no_data_retrieved",
+  "roadmap": {
+    "id": "15",
+    "slug": "cellular_aging",
+    "name": "Vieillissement cellulaire",
+    "category": "Biologie, Santé et Sciences du Vivant",
+    "description": "Données sur le vieillissement, sénescence, mitochondries",
+    "sources": [
+      "ncbi_geo",
+      "gtex",
+      "ageing_research",
+      "human_ageing_genomic",
+      "allen_aging"
+    ],
+    "parameters": [
+      "gene_expression",
+      "senescence",
+      "mitochondria",
+      "inflammation",
+      "metabolism",
+      "cellular_damage",
+      "biological_age",
+      "functional_markers"
+    ],
+    "criteria": [
+      "aging_marker_expression",
+      "senescence_score",
+      "mitochondrial_function"
+    ],
+    "research_goals": [
+      "Distinguer vieillissement chronologique et biologique",
+      "Identifier les marqueurs reproductibles",
+      "Caractériser les mécanismes de sénescence",
+      "Mesurer la perte fonctionnelle",
+      "Tester les relations sur plusieurs tissus et organismes"
+    ],
+    "validation_method": "Vérifier les marqueurs et mécanismes sur plusieurs cohortes, tissus et organismes indépendants.",
+    "distinctions_required": [
+      "vieillissement_chronologique",
+      "vieillissement_biologique"
+    ]
+  },
+  "research_goals": [
+    "Distinguer vieillissement chronologique et biologique",
+    "Identifier les marqueurs reproductibles",
+    "Caractériser les mécanismes de sénescence",
+    "Mesurer la perte fonctionnelle",
+    "Tester les relations sur plusieurs tissus et organismes"
+  ],
+  "expected_parameters": [
+    "gene_expression",
+    "senescence",
+    "mitochondria",
+    "inflammation",
+    "metabolism",
+    "cellular_damage",
+    "biological_age",
+    "functional_markers"
+  ],
+  "expected_criteria": [
+    "aging_marker_expression",
+    "senescence_score",
+    "mitochondrial_function"
+  ],
+  "validation_method": "Vérifier les marqueurs et mécanismes sur plusieurs cohortes, tissus et organismes indépendants.",
+  "distinctions_required": [
+    "vieillissement_chronologique",
+    "vieillissement_biologique"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "gtex",
+      "name": "GTEx Portal",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "ageing_research",
+      "name": "Ageing Research Repository",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "human_ageing_genomic",
+      "name": "Human Ageing Genomic Resources",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "allen_aging",
+      "name": "Allen Aging Study",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [],
+  "acquisition_attempts": [],
+  "datasets": [],
+  "parameters_extracted": [],
+  "scientific_metadata": [],
+  "data_validation": null,
+  "parameter_summary": {
+    "count": 0,
+    "with_missing_values": 0,
+    "units": [],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "aging_marker_expression",
+      "status": "not_evaluable",
+      "missing": [
+        "gene_expression",
+        "senescence",
+        "mitochondria",
+        "inflammation",
+        "metabolism",
+        "cellular_damage",
+        "biological_age",
+        "functional_markers",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "senescence_score",
+      "status": "not_evaluable",
+      "missing": [
+        "gene_expression",
+        "senescence",
+        "mitochondria",
+        "inflammation",
+        "metabolism",
+        "cellular_damage",
+        "biological_age",
+        "functional_markers",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "mitochondrial_function",
+      "status": "not_evaluable",
+      "missing": [
+        "gene_expression",
+        "senescence",
+        "mitochondria",
+        "inflammation",
+        "metabolism",
+        "cellular_damage",
+        "biological_age",
+        "functional_markers",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Vérifier les marqueurs et mécanismes sur plusieurs cohortes, tissus et organismes indépendants.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 4,
+    "tested_sources": 0,
+    "datasets_discovered": 0,
+    "datasets_downloaded": 0,
+    "files_indexed": 0,
+    "files_with_matching_recorded_hash": 0,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

@@ -1,0 +1,297 @@
+# LUNAR GLOBAL DATA ENGINE - Dictionnaire initial des paramètres
+# Les paramètres seront enrichis automatiquement lors de la collecte
+
+version: "1.0"
+
+parameters:
+  # Paramètres physiques généraux
+  - parameter_id: P-TEMP
+    name: temperature
+    aliases:
+      - temp
+      - température
+      - T
+    quantity: temperature
+    original_unit: K
+    normalized_unit: K
+    data_type: numeric
+    description: Température en Kelvin
+    evidence_type: experimental
+
+  - parameter_id: P-PRESS
+    name: pressure
+    aliases:
+      - pression
+      - P
+    quantity: pressure
+    original_unit: Pa
+    normalized_unit: Pa
+    data_type: numeric
+    description: Pression en Pascals
+    evidence_type: experimental
+
+  - parameter_id: P-ENERGY
+    name: energy
+    aliases:
+      - énergie
+      - E
+    quantity: energy
+    original_unit: J
+    normalized_unit: J
+    data_type: numeric
+    description: Énergie en Joules
+    evidence_type: experimental
+
+  - parameter_id: P-POWER
+    name: power
+    aliases:
+      - puissance
+      - P
+    quantity: power
+    original_unit: W
+    normalized_unit: W
+    data_type: numeric
+    description: Puissance en Watts
+    evidence_type: experimental
+
+  - parameter_id: P-MASS
+    name: mass
+    aliases:
+      - masse
+      - m
+    quantity: mass
+    original_unit: kg
+    normalized_unit: kg
+    data_type: numeric
+    description: Masse en kilogrammes
+    evidence_type: experimental
+
+  # Paramètres de fusion
+  - parameter_id: P-PLASMA-TEMP
+    name: plasma_temperature
+    aliases:
+      - température du plasma
+      - Ti
+      - Te
+    domain_id: "01"
+    quantity: temperature
+    original_unit: K
+    normalized_unit: K
+    data_type: numeric
+    description: Température du plasma de fusion
+    evidence_type: experimental
+
+  - parameter_id: P-DENSITY
+    name: plasma_density
+    aliases:
+      - densité du plasma
+      - ne
+    domain_id: "01"
+    quantity: density
+    original_unit: m-3
+    normalized_unit: m-3
+    data_type: numeric
+    description: Densité du plasma
+    evidence_type: experimental
+
+  - parameter_id: P-CONFINEMENT
+    name: confinement_time
+    aliases:
+      - temps de confinement
+      - tau_E
+    domain_id: "01"
+    quantity: time
+    original_unit: s
+    normalized_unit: s
+    data_type: numeric
+    description: Temps de confinement de l'énergie
+    evidence_type: experimental
+
+  # Paramètres de semi-conducteurs
+  - parameter_id: P-BANDGAP
+    name: band_gap
+    aliases:
+      - gap
+      - Eg
+      - bandgap
+    domain_id: "02"
+    quantity: energy
+    original_unit: eV
+    normalized_unit: J
+    data_type: numeric
+    description: Gap d'énergie des semi-conducteurs
+    evidence_type: experimental
+
+  - parameter_id: P-MOBILITY
+    name: electron_mobility
+    aliases:
+      - mobilité électronique
+      - μ
+    domain_id: "02"
+    quantity: mobility
+    original_unit: cm2/Vs
+    normalized_unit: m2/Vs
+    data_type: numeric
+    description: Mobilité des électrons
+    evidence_type: experimental
+
+  # Paramètres de batteries
+  - parameter_id: P-CAPACITY
+    name: battery_capacity
+    aliases:
+      - capacité
+      - Ah
+      - mAh
+    domain_id: "03"
+    quantity: charge
+    original_unit: Ah
+    normalized_unit: C
+    data_type: numeric
+    description: Capacité de la batterie
+    evidence_type: experimental
+
+  - parameter_id: P-VOLTAGE
+    name: voltage
+    aliases:
+      - tension
+      - V
+    domain_id: "03"
+    quantity: voltage
+    original_unit: V
+    normalized_unit: V
+    data_type: numeric
+    description: Tension de la batterie
+    evidence_type: experimental
+
+  - parameter_id: P-CYCLES
+    name: cycle_count
+    aliases:
+      - cycles
+      - nombre de cycles
+    domain_id: "03"
+    quantity: count
+    original_unit: dimensionless
+    normalized_unit: dimensionless
+    data_type: integer
+    description: Nombre de cycles de charge/décharge
+    evidence_type: experimental
+
+  # Paramètres supraconducteurs
+  - parameter_id: P-TC
+    name: critical_temperature
+    aliases:
+      - Tc
+      - température critique
+    domain_id: "06"
+    quantity: temperature
+    original_unit: K
+    normalized_unit: K
+    data_type: numeric
+    description: Température critique de supraconductivité
+    evidence_type: experimental
+
+  # Paramètres quantiques
+  - parameter_id: P-T1
+    name: T1_time
+    aliases:
+      - temps de relaxation T1
+      - longitudinal relaxation
+    domain_id: "08"
+    quantity: time
+    original_unit: s
+    normalized_unit: s
+    data_type: numeric
+    description: Temps de relaxation longitudinal (T1)
+    evidence_type: experimental
+
+  - parameter_id: P-T2
+    name: T2_time
+    aliases:
+      - temps de déphasage T2
+      - transverse relaxation
+    domain_id: "08"
+    quantity: time
+    original_unit: s
+    normalized_unit: s
+    data_type: numeric
+    description: Temps de relaxation transversal (T2)
+    evidence_type: experimental
+
+  # Paramètres biologiques
+  - parameter_id: P-SEQUENCE
+    name: sequence
+    aliases:
+      - séquence
+      - séquence d'acides aminés
+    domain_id: "10"
+    quantity: sequence
+    original_unit: text
+    normalized_unit: text
+    data_type: string
+    description: Séquence de protéines ou d'acide nucléique
+    evidence_type: experimental
+
+  - parameter_id: P-STRUCTURE
+    name: structure_3d
+    aliases:
+      - structure tridimensionnelle
+      - structure 3D
+    domain_id: "10"
+    quantity: structure
+    original_unit: pdb
+    normalized_unit: pdb
+    data_type: structure
+    description: Structure tridimensionnelle d'une molécule
+    evidence_type: experimental
+
+  # Paramètres climatiques/environnementaux
+  - parameter_id: P-IRRADIANCE
+    name: irradiance
+    aliases:
+      - irradiance solaire
+      - GHI
+    domain_id: "19"
+    quantity: irradiance
+    original_unit: W/m2
+    normalized_unit: W/m2
+    data_type: numeric
+    description: Irradiance solaire
+    evidence_type: experimental
+
+  - parameter_id: P-EFFICIENCY
+    name: efficiency
+    aliases:
+      - rendement
+      - efficiency
+    quantity: efficiency
+    original_unit: percent
+    normalized_unit: dimensionless
+    data_type: numeric
+    description: Rendement d'un système
+    evidence_type: experimental
+
+  # Paramètres économiques
+  - parameter_id: P-PRICE
+    name: price
+    aliases:
+      - prix
+      - coût
+    domain_id: "26"
+    quantity: price
+    original_unit: currency
+    normalized_unit: currency
+    data_type: numeric
+    description: Prix d'un actif ou d'un bien
+    evidence_type: observed
+
+  - parameter_id: P-VOLATILITY
+    name: volatility
+    aliases:
+      - volatilité
+    domain_id: "26"
+    quantity: volatility
+    original_unit: percent
+    normalized_unit: dimensionless
+    data_type: numeric
+    description: Volatilité d'un actif financier
+    evidence_type: calculated

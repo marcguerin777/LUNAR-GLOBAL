@@ -1,0 +1,515 @@
+{
+  "domain_id": "25",
+  "slug": "cybersecurity",
+  "generated_at": "2026-12-30T19:51:56.600886+00:00",
+  "status": "incomplete",
+  "roadmap": {
+    "id": "25",
+    "slug": "cybersecurity",
+    "name": "Cybersécurité",
+    "category": "Informatique, Économie et Systèmes Industriels",
+    "description": "Données sur la cybersécurité, CVE, vulnérabilités (défensif)",
+    "sources": [
+      "nist_nvd",
+      "cve",
+      "unb_cic",
+      "mitre_attack",
+      "cisa_kev",
+      "virustotal"
+    ],
+    "parameters": [
+      "CVE",
+      "CVSS",
+      "configurations",
+      "software_dependencies",
+      "events",
+      "network_logs",
+      "anomalies",
+      "detection_rate",
+      "false_positives",
+      "detection_delays"
+    ],
+    "criteria": [
+      "detection_accuracy",
+      "false_positive_rate",
+      "response_time"
+    ],
+    "research_goals": [
+      "Taux de détection",
+      "Faux positifs",
+      "Temps de détection",
+      "Robustesse face aux nouvelles attaques",
+      "Capacité de généralisation",
+      "Réduction de la surface d'exposition"
+    ],
+    "validation_method": "Séparation chronologique des données d Entraînement et de test, tests sur des attaques inconnues et évaluation défensive uniquement.",
+    "distinctions_required": [
+      "evaluation_defensive_uniquement",
+      "separation_chronologique"
+    ]
+  },
+  "research_goals": [
+    "Taux de détection",
+    "Faux positifs",
+    "Temps de détection",
+    "Robustesse face aux nouvelles attaques",
+    "Capacité de généralisation",
+    "Réduction de la surface d'exposition"
+  ],
+  "expected_parameters": [
+    "CVE",
+    "CVSS",
+    "configurations",
+    "software_dependencies",
+    "events",
+    "network_logs",
+    "anomalies",
+    "detection_rate",
+    "false_positives",
+    "detection_delays"
+  ],
+  "expected_criteria": [
+    "detection_accuracy",
+    "false_positive_rate",
+    "response_time"
+  ],
+  "validation_method": "Séparation chronologique des données d Entraînement et de test, tests sur des attaques inconnues et évaluation défensive uniquement.",
+  "distinctions_required": [
+    "evaluation_defensive_uniquement",
+    "separation_chronologique"
+  ],
+  "sources_expected": [
+    {
+      "source_id": "nist_nvd",
+      "name": "NIST NVD",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "cve",
+      "name": "CVE Program",
+      "configured_status": "available",
+      "capability_status": "verified_api",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "mitre_attack",
+      "name": "MITRE ATT&CK",
+      "configured_status": "catalog_only",
+      "capability_status": "endpoint_unverified",
+      "access_type": "rest_api",
+      "authentication_required": false
+    },
+    {
+      "source_id": "cisa_kev",
+      "name": "CISA KEV",
+      "configured_status": "available",
+      "capability_status": "verified_download",
+      "access_type": "direct_download",
+      "authentication_required": false
+    },
+    {
+      "source_id": "unb_cic",
+      "name": "UNB Canadian Institute for Cybersecurity",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    },
+    {
+      "source_id": "virustotal",
+      "name": "VirusTotal",
+      "configured_status": "catalog_only",
+      "capability_status": "manual_download",
+      "access_type": "web_portal",
+      "authentication_required": false
+    }
+  ],
+  "sources_tested": [
+    "cisa_kev",
+    "cve",
+    "nist_nvd"
+  ],
+  "acquisition_attempts": [
+    {
+      "domain_id": "25",
+      "source_id": "cisa_kev",
+      "dataset": "CISA Known Exploited Vulnerabilities catalogue",
+      "requested_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "landing_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "access": "public_download",
+      "evidence": "observational_catalogue",
+      "evidence_type": "observational",
+      "fit": "useful for defensive exposure prioritisation; not network traffic or malware samples",
+      "attempted_at": "2026-12-30T19:39:46.897586+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/json",
+      "final_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "retrieved_at": "2026-12-30T19:39:47.347447+00:00",
+      "path": "data/raw/25/cisa_kev/cisa_known_exploited_vulnerabilities_catalogue/known_exploited_vulnerabilities.json",
+      "sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe",
+      "reference_checksum": "unknown",
+      "integrity_status": "sha256_recorded_reference_unknown",
+      "size_bytes": 2039865,
+      "files": [
+        {
+          "path": "data/raw/25/cisa_kev/cisa_known_exploited_vulnerabilities_catalogue/known_exploited_vulnerabilities.json",
+          "sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe",
+          "size_bytes": 2039865,
+          "role": "original_download"
+        }
+      ],
+      "extracted_files": 0
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "cisa_known_exploited_vulnerabilities_catalogue",
+      "source_id": "cisa_kev",
+      "domain_id": "25",
+      "name": "CISA Known Exploited Vulnerabilities catalogue",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "status": "downloaded",
+      "downloaded_at": "2026-12-30T19:39:47.446067",
+      "file_size": 2039865,
+      "sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe",
+      "license": "US Government Work",
+      "files": [
+        {
+          "file_id": "cisa_known_exploited_vulnerabilities_catalogue_0_known_exploited_vulnerabilities.json__cisa_known_exploited_vulnerabilities_catalogue__cisa_kev",
+          "original_name": "known_exploited_vulnerabilities.json",
+          "stored_path": "25/cisa_kev/cisa_known_exploited_vulnerabilities_catalogue/known_exploited_vulnerabilities.json",
+          "size_bytes": 2039865,
+          "recorded_sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe",
+          "actual_sha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe",
+          "exists": true,
+          "hash_matches_record": true,
+          "reference_checksum_status": "recorded_hash_compared",
+          "integrity_status": "sha256_recorded_reference_unknown"
+        }
+      ]
+    }
+  ],
+  "parameters_extracted": [
+    {
+      "parameter_id": "25:catalogversion",
+      "domain_id": "25",
+      "name": "catalogversion",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.129662"
+    },
+    {
+      "parameter_id": "25:count",
+      "domain_id": "25",
+      "name": "count",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "numeric",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.159235"
+    },
+    {
+      "parameter_id": "25:cveid",
+      "domain_id": "25",
+      "name": "cveid",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.174313"
+    },
+    {
+      "parameter_id": "25:cwes",
+      "domain_id": "25",
+      "name": "cwes",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.329043"
+    },
+    {
+      "parameter_id": "25:dateadded",
+      "domain_id": "25",
+      "name": "dateadded",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.227745"
+    },
+    {
+      "parameter_id": "25:datereleased",
+      "domain_id": "25",
+      "name": "datereleased",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.144106"
+    },
+    {
+      "parameter_id": "25:duedate",
+      "domain_id": "25",
+      "name": "duedate",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.265849"
+    },
+    {
+      "parameter_id": "25:forensictriage",
+      "domain_id": "25",
+      "name": "forensictriage",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.303042"
+    },
+    {
+      "parameter_id": "25:knownransomwarecampaignuse",
+      "domain_id": "25",
+      "name": "knownransomwarecampaignuse",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.289722"
+    },
+    {
+      "parameter_id": "25:notes",
+      "domain_id": "25",
+      "name": "notes",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.316498"
+    },
+    {
+      "parameter_id": "25:product",
+      "domain_id": "25",
+      "name": "product",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.201314"
+    },
+    {
+      "parameter_id": "25:requiredaction",
+      "domain_id": "25",
+      "name": "requiredaction",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.253134"
+    },
+    {
+      "parameter_id": "25:shortdescription",
+      "domain_id": "25",
+      "name": "shortdescription",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.240512"
+    },
+    {
+      "parameter_id": "25:title",
+      "domain_id": "25",
+      "name": "title",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.114387"
+    },
+    {
+      "parameter_id": "25:vendorproject",
+      "domain_id": "25",
+      "name": "vendorproject",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.188374"
+    },
+    {
+      "parameter_id": "25:vulnerabilityname",
+      "domain_id": "25",
+      "name": "vulnerabilityname",
+      "quantity": "unknown",
+      "original_unit": "unknown",
+      "normalized_unit": "unknown",
+      "data_type": "string",
+      "source_ids": null,
+      "extracted_at": "2026-12-30T19:48:35.215035"
+    }
+  ],
+  "scientific_metadata": [
+    {
+      "file": "reports/extractions/25/cisa_kev/cisa_known_exploited_vulnerabilities_catalogue/known_exploited_vulnerabilities.json.json",
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "data_validation": {
+    "validator": "CisaKevValidator",
+    "domain_id": "25",
+    "vulnerabilities_count": 1882,
+    "checks": {
+      "non_empty": {
+        "passed": true,
+        "details": "1882 vulnérabilités"
+      },
+      "count_consistency": {
+        "passed": true,
+        "details": "count déclaré=1882, liste réelle=1882"
+      },
+      "cve_format_mitre": {
+        "passed": true,
+        "details": "0 CVE au format invalide",
+        "invalid_examples": []
+      },
+      "cve_uniqueness": {
+        "passed": true,
+        "details": "0 doublons"
+      },
+      "required_fields_present": {
+        "passed": true,
+        "details": "0 champs obligatoires manquants",
+        "examples": []
+      },
+      "date_coherence": {
+        "passed": true,
+        "details": "0 CVE avec dates invalides/incohérentes",
+        "examples": []
+      },
+      "ransomware_reference_values": {
+        "passed": true,
+        "details": "0 valeurs hors référence CISA",
+        "examples": []
+      },
+      "catalog_version_date": {
+        "passed": true,
+        "details": "catalogVersion='2026.12.30'"
+      }
+    },
+    "status": "passed",
+    "failed_checks": []
+  },
+  "parameter_summary": {
+    "count": 16,
+    "with_missing_values": 0,
+    "units": [
+      "unknown"
+    ],
+    "evidence_types": []
+  },
+  "criteria_evaluation": [
+    {
+      "criterion": "detection_accuracy",
+      "status": "not_evaluable",
+      "missing": [
+        "CVE",
+        "CVSS",
+        "configurations",
+        "software_dependencies",
+        "events",
+        "network_logs",
+        "anomalies",
+        "detection_rate",
+        "false_positives",
+        "detection_delays",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "false_positive_rate",
+      "status": "not_evaluable",
+      "missing": [
+        "CVE",
+        "CVSS",
+        "configurations",
+        "software_dependencies",
+        "events",
+        "network_logs",
+        "anomalies",
+        "detection_rate",
+        "false_positives",
+        "detection_delays",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    },
+    {
+      "criterion": "response_time",
+      "status": "not_evaluable",
+      "missing": [
+        "CVE",
+        "CVSS",
+        "configurations",
+        "software_dependencies",
+        "events",
+        "network_logs",
+        "anomalies",
+        "detection_rate",
+        "false_positives",
+        "detection_delays",
+        "unités explicitement documentées",
+        "conditions expérimentales",
+        "référence ou holdout indépendant"
+      ],
+      "reason": "Les variables, unités, conditions et références nécessaires ne sont pas tous disponibles et vérifiés."
+    }
+  ],
+  "validation": {
+    "method": "Séparation chronologique des données d Entraînement et de test, tests sur des attaques inconnues et évaluation défensive uniquement.",
+    "split_used": [],
+    "holdout_available": false,
+    "leakage_risk": "not_assessed_without_independent_holdout"
+  },
+  "coverage": {
+    "expected_sources": 6,
+    "tested_sources": 3,
+    "datasets_discovered": 1,
+    "datasets_downloaded": 1,
+    "files_indexed": 1,
+    "files_with_matching_recorded_hash": 1,
+    "files_source_verified": 0,
+    "criteria_evaluated": 0,
+    "criteria_not_evaluable": 3,
+    "denominator": "30 domains; a domain is complete only when all required data and criteria are verified"
+  }
+}

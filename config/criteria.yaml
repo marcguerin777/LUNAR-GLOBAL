@@ -1,0 +1,186 @@
+# LUNAR GLOBAL DATA ENGINE - Critères de performance et validation
+
+version: "1.0"
+
+criteria:
+  # Critères généraux
+  - criterion_id: C-GEN-001
+    name: data_quality
+    description: Qualité globale des données collectées
+    unit: percent
+    optimization: maximize
+    acceptable_range:
+      min: 80.0
+      max: 100.0
+    source: internal
+    measurement_method: automated_check
+    evidence_level: internal
+
+  # Critères domaine 01 - Fusion
+  - criterion_id: C-01-001
+    name: plasma_stability
+    description: Stabilité du plasma de fusion
+    unit: percent
+    optimization: maximize
+    acceptable_range: null
+    source: IAEA
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "01"
+
+  - criterion_id: C-01-002
+    name: energy_gain
+    description: Gain énergétique Q = fusion power / input power
+    unit: dimensionless
+    optimization: maximize
+    acceptable_range:
+      min: 1.0
+      max: null
+    source: IAEA
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "01"
+
+  # Critères domaine 02 - Semi-conducteurs
+  - criterion_id: C-02-001
+    name: carrier_mobility
+    description: Mobilité des porteurs de charge
+    unit: cm2/Vs
+    optimization: maximize
+    acceptable_range: null
+    source: Materials Project
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "02"
+
+  # Critères domaine 03 - Batteries
+  - criterion_id: C-03-001
+    name: capacity_retention
+    description: Rétention de capacité après N cycles
+    unit: percent
+    optimization: maximize
+    acceptable_range:
+      min: 80.0
+      max: 100.0
+    source: Battery Archive
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "03"
+
+  - criterion_id: C-03-002
+    name: cycle_life
+    description: Nombre de cycles avant défaillance
+    unit: count
+    optimization: maximize
+    acceptable_range: null
+    source: Battery Archive
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "03"
+
+  # Critères domaine 06 - Supraconducteurs
+  - criterion_id: C-06-001
+    name: critical_temperature
+    description: Température critique Tc
+    unit: K
+    optimization: maximize
+    acceptable_range: null
+    source: NIMS SuperCon
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "06"
+
+  # Critères domaine 19 - Photovoltaïque
+  - criterion_id: C-19-001
+    name: conversion_efficiency
+    description: Rendement de conversion photovoltaïque
+    unit: percent
+    optimization: maximize
+    acceptable_range:
+      min: 20.0
+      max: 47.0
+    source: NREL
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "19"
+
+  # Critères domaine 22 - Dessalement
+  - criterion_id: C-22-001
+    name: energy_efficiency
+    description: Énergie consommée par mètre cube d'eau dessalée
+    unit: kWh/m3
+    optimization: minimize
+    acceptable_range:
+      min: 2.0
+      max: 10.0
+    source: GEMStat
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "22"
+
+  # Critères domaine 25 - Cybersécurité
+  - criterion_id: C-25-001
+    name: detection_accuracy
+    description: Précision de la détection des menaces
+    unit: percent
+    optimization: maximize
+    acceptable_range:
+      min: 95.0
+      max: 100.0
+    source: internal
+    measurement_method: evaluation
+    evidence_level: internal
+    domain_id: "25"
+
+  - criterion_id: C-25-002
+    name: false_positive_rate
+    description: Taux de faux positifs
+    unit: percent
+    optimization: minimize
+    acceptable_range:
+      min: 0.0
+      max: 5.0
+    source: internal
+    measurement_method: evaluation
+    evidence_level: internal
+    domain_id: "25"
+
+  # Critères domaine 26 - Finance
+  - criterion_id: C-26-001
+    name: sharpe_ratio
+    description: Ratio de Sharpe du portefeuille
+    unit: dimensionless
+    optimization: maximize
+    acceptable_range:
+      min: 1.0
+      max: null
+    source: FRED
+    measurement_method: calculated
+    evidence_level: calculated
+    domain_id: "26"
+
+  # Critères domaine 27 - Formule 1
+  - criterion_id: C-27-001
+    name: lap_time
+    description: Temps au tour
+    unit: seconds
+    optimization: minimize
+    acceptable_range: null
+    source: Jolpica F1
+    measurement_method: experimental
+    evidence_level: published
+    domain_id: "27"
+
+  # Critères domaine 28 - Industrie
+  - criterion_id: C-28-001
+    name: overall_equipment_effectiveness
+    description: Efficacité globale des équipements (OEE)
+    unit: percent
+    optimization: maximize
+    acceptable_range:
+      min: 85.0
+      max: 100.0
+    source: internal
+    measurement_method: calculated
+    evidence_level: internal
+    domain_id: "28"

@@ -1,0 +1,3568 @@
+{
+  "generated_at": "2026-12-30",
+  "project": "marcguerin777/LUNAR-GLOBAL",
+  "roadmap_version": "1.0",
+  "domain_count": 30,
+  "source_count": 119,
+  "source_access_status_counts": {
+    "catalog_only": 79,
+    "available": 31,
+    "authentication_required": 7,
+    "restricted": 2
+  },
+  "collector_types_declared": {
+    "none": 61,
+    "generic_rest": 48,
+    "materials_project": 1,
+    "zenodo": 2,
+    "rcsb": 1,
+    "ncbi": 3,
+    "clinical_trials": 1,
+    "fred": 1,
+    "eurostat": 1
+  },
+  "domains": [
+    {
+      "id": "01",
+      "slug": "fusion",
+      "name": "Fusion nucléaire",
+      "research_goals": [
+        "Améliorer le confinement",
+        "Réduire les instabilités",
+        "Améliorer la stabilité sur longue durée",
+        "Optimiser le transport énergétique",
+        "Identifier les configurations présentant de meilleures performances"
+      ],
+      "parameters": [
+        "plasma_temperature",
+        "density",
+        "pressure",
+        "confinement",
+        "instabilities",
+        "energy",
+        "transport",
+        "magnetic_field",
+        "geometry",
+        "discharge_duration",
+        "experimental_conditions"
+      ],
+      "criteria": [
+        "plasma_stability",
+        "energy_gain",
+        "confinement_time"
+      ],
+      "validation_method": "Prédictions sur des impulsions non utilisées pour la découverte, puis comparaison entre plusieurs machines.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "iaea_fusion_data_lake",
+          "name": "IAEA Fusion Data Lake",
+          "official_url": "https://nucleus.iaea.org/sites/ai4atoms/ai4fusion/SitePages/IAEA-Fusion-Data-Lake-Project.aspx",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "IAEA Terms of Use",
+          "data_role": "discovery",
+          "notes": "Portail web, pas d'API publique documentée"
+        },
+        {
+          "source_id": "iaea_ciclop",
+          "name": "IAEA CICLOP",
+          "official_url": "https://nucleus.iaea.org/sites/fusion-portal/ciclop/SitePages/Home.aspx",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "IAEA Terms of Use",
+          "data_role": "discovery",
+          "notes": "Codes et données de simulation, accès sur demande"
+        },
+        {
+          "source_id": "ukea_open_step",
+          "name": "UKAEA OpenSTEP",
+          "official_url": "https://github.com/ukaea/OpenSTEP",
+          "api_url": "https://api.github.com/repos/ukaea/OpenSTEP",
+          "access_type": "git_repository",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "BSD-3-Clause",
+          "data_role": "both",
+          "notes": "Dépôt GitHub public avec code et données"
+        },
+        {
+          "source_id": "iaea_ffdb",
+          "name": "IAEA Fusion Facility Database",
+          "official_url": "https://nucleus.iaea.org/sites/fusion-portal/SitePages/FFDB.aspx",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "IAEA Terms of Use",
+          "data_role": "discovery",
+          "notes": "Base de données des installations de fusion"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "01",
+          "source_id": "ukea_open_step",
+          "dataset": "UKAEA OpenSTEP — STEP SPP-001 simulation outputs",
+          "url": "https://github.com/ukaea/OpenSTEP/archive/refs/heads/main.zip",
+          "landing_url": "https://github.com/ukaea/OpenSTEP",
+          "access": "public_download",
+          "evidence": "computational_simulation",
+          "payload": "NetCDF/HDF5 IMAS scenarios and equilibrium/wall geometry",
+          "fit": "directly useful for geometry, equilibrium and transport simulation; not experimental pulses",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "02",
+      "slug": "semiconductors",
+      "name": "Puces et semi-conducteurs",
+      "research_goals": [
+        "Mobilité électronique élevée",
+        "Faible consommation",
+        "Stabilité thermique",
+        "Faible fuite électrique",
+        "Résistance aux défauts",
+        "Compatibilité avec les procédés de fabrication"
+      ],
+      "parameters": [
+        "band_gap",
+        "electron_mobility",
+        "conductivity",
+        "resistivity",
+        "permittivity",
+        "crystal_defects",
+        "doping",
+        "temperature",
+        "structure",
+        "power_consumption"
+      ],
+      "criteria": [
+        "band_gap_value",
+        "carrier_mobility",
+        "on_off_ratio"
+      ],
+      "validation_method": "Prédire des propriétés de matériaux dont les mesures expérimentales sont conservées hors de l'apprentissage.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "materials_project",
+          "name": "Materials Project",
+          "official_url": "https://materialsproject.org/",
+          "api_url": "https://api.materialsproject.org",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "materials_project",
+          "authentication_required": true,
+          "environment_key": "MATERIALS_PROJECT_API_KEY",
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": " Nécessite une clé API gratuite"
+        },
+        {
+          "source_id": "nomad",
+          "name": "NOMAD",
+          "official_url": "https://nomad-lab.eu/",
+          "api_url": "https://api.nomad-lab.eu",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Noodl Material Database, API publique | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "nist_materials_data",
+          "name": "NIST Materials Data",
+          "official_url": "https://materialsdata.nist.gov/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Public Domain",
+          "data_role": "discovery",
+          "notes": "Données de matériaux NIST, téléchargement manuel"
+        },
+        {
+          "source_id": "nist_mgi",
+          "name": "NIST Materials Genome Initiative",
+          "official_url": "https://www.nist.gov/mgi/materials-data-resources",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Public Domain",
+          "data_role": "discovery",
+          "notes": "Ressources MGI, catalogue uniquement"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "03",
+      "slug": "batteries",
+      "name": "Batteries",
+      "research_goals": [
+        "Densité énergétique élevée",
+        "Dégradation lente",
+        "Charge rapide",
+        "Stabilité thermique",
+        "Sécurité",
+        "Disponibilité des éléments chimiques",
+        "Faible coût matière"
+      ],
+      "parameters": [
+        "capacity",
+        "voltage",
+        "current",
+        "temperature",
+        "cycle_count",
+        "impedance",
+        "energy",
+        "energy_density",
+        "degradation",
+        "lifetime",
+        "composition",
+        "thermal_stability"
+      ],
+      "criteria": [
+        "capacity_retention",
+        "cycle_life",
+        "energy_density",
+        "safety"
+      ],
+      "validation_method": "Prédire la durée de vie et les performances de cellules ou de cycles non utilisés pendant la recherche.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "battery_archive",
+          "name": "Battery Archive",
+          "official_url": "https://www.batteryarchive.org/",
+          "api_url": "https://api.batteryarchive.org",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Archive ouverte des données de batteries | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "nasa_pcoe",
+          "name": "NASA Prognostics Data Repository (PCoE)",
+          "official_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "NASA Open Data",
+          "data_role": "both",
+          "notes": "Jeux de données de prognostics NASA | Lot B/C: api_url manquante, repassée en catalog_only (audit réel 2026-12-30)"
+        },
+        {
+          "source_id": "digbat",
+          "name": "DigBat",
+          "official_url": "https://www.digbat.org/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " varied",
+          "data_role": "discovery",
+          "notes": "Base de données bateries, accès manuel"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "03",
+          "source_id": "nasa_pcoe",
+          "dataset": "NASA PCoE Lithium-ion Battery Data Set",
+          "url": "https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip",
+          "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "charge/discharge at different temperatures, impedance and degradation",
+          "fit": "direct match for capacity, voltage, current, temperature, cycles and impedance",
+          "priority": "P0",
+          "large": false
+        },
+        {
+          "domain_id": "03",
+          "source_id": "nasa_pcoe",
+          "dataset": "NASA Randomized and Recommissioned Battery Dataset",
+          "url": "https://data.nasa.gov/docs/legacy/battery_alt_dataset.zip",
+          "landing_url": "https://catalog.data.gov/dataset/randomized-and-recommissioned-battery-dataset",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "accelerated life testing, 26 two-cell packs, constant/random loading, second-life cells",
+          "fit": "directly relevant to degradation and life under variable loading",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "04",
+      "slug": "electric_thermal_motors",
+      "name": "Moteurs électriques et thermiques",
+      "research_goals": [
+        "Rendement énergétique",
+        "Puissance massique",
+        "Pertes thermiques",
+        "Résistance à l'usure",
+        "Durée de vie",
+        "Stabilité sous charge variable"
+      ],
+      "parameters": [
+        "torque",
+        "speed",
+        "power",
+        "efficiency",
+        "vibration",
+        "temperature",
+        "pressure",
+        "current",
+        "consumption",
+        "wear",
+        "thermal_losses",
+        "lifetime"
+      ],
+      "criteria": [
+        "efficiency",
+        "power_density",
+        "reliability"
+      ],
+      "validation_method": "Prédiction sur des essais moteur indépendants et comparaison aux mesures réelles.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "phm_society",
+          "name": "PHM Society Data Repository",
+          "official_url": "https://data.phmsociety.org/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Datasets PHM pour la maintenance prédictive | Lot B/C: api_url manquante, repassée en catalog_only (audit réel 2026-12-30)"
+        },
+        {
+          "source_id": "uci_ml",
+          "name": "UCI Machine Learning Repository",
+          "official_url": "https://archive.ics.uci.edu/",
+          "api_url": "https://archive.ics.uci.edu/api/dataset",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "UCI ML Repository — datasets individuels par id (query: {\"id\": \"9\"}). data_url fournit le CSV de données brutes."
+        },
+        {
+          "source_id": "nist_data",
+          "name": "NIST Data",
+          "official_url": "https://www.nist.gov/data",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 04, 07, 08, 09, 28"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "04",
+          "source_id": "nasa_pcoe",
+          "dataset": "NASA IMS Bearing Data Set",
+          "url": "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip",
+          "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "run-to-failure bearing vibration measurements",
+          "fit": "direct match for vibration, wear and remaining useful life; not complete engine telemetry",
+          "priority": "P0",
+          "large": true
+        },
+        {
+          "domain_id": "04",
+          "source_id": "nasa_pcoe",
+          "dataset": "NASA C-MAPSS Turbofan Engine Degradation Simulation",
+          "url": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+          "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+          "access": "public_download",
+          "evidence": "simulated",
+          "payload": "multi-sensor engine degradation trajectories under operating conditions and fault modes",
+          "fit": "useful for prognostics; explicitly simulated, not physical engine test measurements",
+          "priority": "P1",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "05",
+      "slug": "rocket_propulsion",
+      "name": "Moteurs-fusées et propulsion aérospatiale",
+      "research_goals": [
+        "Rendement de conversion",
+        "Stabilité thermique",
+        "Résistance des matériaux",
+        "Réduction de masse",
+        "Fiabilité",
+        "Durée de fonctionnement"
+      ],
+      "parameters": [
+        "thrust",
+        "flow_rate",
+        "pressure",
+        "temperature",
+        "efficiency",
+        "thermal_constraints",
+        "vibration",
+        "nozzle_geometry",
+        "materials",
+        "mass",
+        "stability"
+      ],
+      "criteria": [
+        "specific_impulse",
+        "thrust_to_weight",
+        "reliability"
+      ],
+      "validation_method": "Reproduire les résultats d'essais publiés et tester les prédictions sur des données indépendantes. Les rapports techniques ne sont pas tous accompagnés de données brutes.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "nasa_ntrs",
+          "name": "NASA NTRS",
+          "official_url": "https://ntrs.nasa.gov/",
+          "api_url": "https://ntrs.nasa.gov/api/citations/search",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "NASA Open Data",
+          "data_role": "both",
+          "notes": "Activée Lot C: NTRS API validée en réel (HTTP 200, 689666 citations)"
+        },
+        {
+          "source_id": "nasa_open_data",
+          "name": "NASA Open Data",
+          "official_url": "https://data.nasa.gov/",
+          "api_url": "https://api.us.socrata.com",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "NASA Open Data",
+          "data_role": "both",
+          "notes": "Portail de données ouvertes NASA (Socrata) | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "esa",
+          "name": "European Space Agency",
+          "official_url": "https://www.esa.int/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 05"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "06",
+      "slug": "superconductors",
+      "name": "Supraconducteurs et cuprates",
+      "research_goals": [
+        "Température critique élevée",
+        "Stabilité de phase",
+        "Propriétés supraconductrices mesurées",
+        "Pression de fonctionnement",
+        "Reproductibilité",
+        "Absence d'éléments indésirables si l'objectif le demande"
+      ],
+      "parameters": [
+        "critical_temperature",
+        "crystal_structure",
+        "composition",
+        "doping",
+        "resistivity",
+        "magnetic_susceptibility",
+        "pressure",
+        "electronic_properties",
+        "phases"
+      ],
+      "criteria": [
+        "critical_temperature",
+        "phase_stability",
+        "critical_current"
+      ],
+      "validation_method": "Distinguer strictement les candidats calculés, les matériaux synthétisés et les supraconducteurs dont la transition a été mesurée.",
+      "distinctions_required": [
+        "calculé",
+        "synthétisé",
+        "transition_mesurée"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "nims_supercon",
+          "name": "NIMS SuperCon",
+          "official_url": "https://supercon.nims.go.jp/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "NIMS Terms",
+          "data_role": "discovery",
+          "notes": "Base de données supraconducteurs NIMS"
+        },
+        {
+          "source_id": "cod",
+          "name": "Crystallography Open Database",
+          "official_url": "https://www.crystallography.net/cod/",
+          "api_url": "https://www.crystallography.net/cod/result",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Base de cristallographie ouverte | AUDIT: API reachable but response format not compatible. Marked catalog_only."
+        },
+        {
+          "source_id": "cmpdc",
+          "name": "Condensed Matter Physics Data Center",
+          "official_url": "https://cmpdc.iphy.ac.cn/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "discovery",
+          "notes": "Centre de données de physique de la matière condensée"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "07",
+      "slug": "trapped_ions_quantum",
+      "name": "Ions piégés et informatique quantique",
+      "research_goals": [
+        "Fidélité des opérations",
+        "Réduction des erreurs",
+        "Stabilité",
+        "Temps de cohérence",
+        "Robustesse aux perturbations",
+        "Efficacité de correction d'erreurs"
+      ],
+      "parameters": [
+        "quantum_states",
+        "fidelity",
+        "errors",
+        "counts",
+        "transitions",
+        "coherence_time",
+        "trap_geometry",
+        "noise",
+        "control_parameters"
+      ],
+      "criteria": [
+        "gate_fidelity",
+        "coherence_time",
+        "error_rate"
+      ],
+      "validation_method": "Prédire des résultats expérimentaux non utilisés et comparer aux protocoles de référence.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "eth_tiqi",
+          "name": "ETH Zurich TIQI Public Datasets",
+          "official_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Datasets de l'équipe TIQI ETH Zurich | Lot B/C: api_url manquante, repassée en catalog_only (audit réel 2026-12-30)"
+        },
+        {
+          "source_id": "zenodo",
+          "name": "Zenodo",
+          "official_url": "https://zenodo.org/",
+          "api_url": "https://zenodo.org/api",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "zenodo",
+          "authentication_required": false,
+          "environment_key": "ZENODO_TOKEN",
+          "license": " variek (par dataset)",
+          "data_role": "both",
+          "notes": "Répositore de données scientifiques open access"
+        },
+        {
+          "source_id": "eth_research",
+          "name": "ETH Research Collection",
+          "official_url": "https://www.research-collection.ethz.ch/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 07, 08"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "07",
+          "source_id": "eth_tiqi",
+          "dataset": "ETH TIQI — Error correction of a logical grid state qubit",
+          "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data_Brennan.zip",
+          "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "raw photon counts for figures 2–4",
+          "fit": "raw trapped-ion/quantum measurements; not a universal gate-fidelity benchmark",
+          "priority": "P0",
+          "large": false
+        },
+        {
+          "domain_id": "07",
+          "source_id": "eth_tiqi",
+          "dataset": "ETH TIQI — Encoding a qubit in a trapped-ion mechanical oscillator",
+          "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data.zip",
+          "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "thresholded experiment CSV files and readme",
+          "fit": "relevant trapped-ion experiment data; retain source paper and thresholding details",
+          "priority": "P0",
+          "large": false
+        },
+        {
+          "domain_id": "07",
+          "source_id": "eth_tiqi",
+          "dataset": "ETH TIQI — Probing limits of correlations in an indivisible quantum system",
+          "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/Dataset_Public%20repository.zip",
+          "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+          "access": "public_download",
+          "evidence": "experimental_measured",
+          "payload": "raw photon counts per shot plus thresholded data",
+          "fit": "raw quantum experiment records; not automatically T1/T2 data",
+          "priority": "P0",
+          "large": true
+        },
+        {
+          "domain_id": "07",
+          "source_id": "eth_tiqi",
+          "dataset": "ETH TIQI — Sustained state-independent quantum contextual correlations from a single ion",
+          "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/",
+          "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+          "access": "public_download_link_on_landing_page",
+          "evidence": "experimental_measured",
+          "payload": "67.9 MB raw experimental data, download link #11 on landing page",
+          "fit": "raw single-ion photon-count records; landing-page link must be resolved by downloader",
+          "priority": "P1",
+          "large": true
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "08",
+      "slug": "quantum_decoherence",
+      "name": "Décohérence quantique",
+      "research_goals": [
+        "Identifier les mécanismes dominants de décohérence",
+        "Prédire la perte de cohérence",
+        "Déterminer les paramètres de protection",
+        "Améliorer la robustesse des états",
+        "Réduire les erreurs de mesure et de contrôle"
+      ],
+      "parameters": [
+        "T1",
+        "T2",
+        "noise_spectra",
+        "states",
+        "environment_interactions",
+        "repeated_measurements",
+        "temporal_evolution",
+        "control_errors"
+      ],
+      "criteria": [
+        "T1_time",
+        "T2_time",
+        "coherence_preservation"
+      ],
+      "validation_method": "Tester sur des séries temporelles expérimentales indépendantes, en séparant bruit de mesure et évolution physique.",
+      "distinctions_required": [
+        "bruit_de_mesure",
+        "evolution_physique"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "zenodo_decoherence",
+          "name": "Zenodo (décohérence quantique)",
+          "official_url": "https://zenodo.org/",
+          "api_url": "https://zenodo.org/api",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "zenodo",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "varie (par dataset)",
+          "data_role": "both",
+          "notes": "Ajoutée Lot C: recherche décohérence validée en réel (HTTP 200)"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "09",
+      "slug": "nuclear_energy",
+      "name": "Énergie nucléaire",
+      "research_goals": [
+        "Rendement",
+        "Sûreté",
+        "Stabilité",
+        "Résistance des matériaux",
+        "Gestion du combustible",
+        "Réduction des pertes et déchets"
+      ],
+      "parameters": [
+        "power",
+        "availability",
+        "efficiency",
+        "fuel",
+        "isotopes",
+        "reactions",
+        "temperature",
+        "material_properties",
+        "operating_conditions",
+        "losses"
+      ],
+      "criteria": [
+        "capacity_factor",
+        "thermal_efficiency",
+        "safety_index"
+      ],
+      "validation_method": "Benchmarks sur données de référence et résultats expérimentaux publiés. Ne pas confondre statistiques de réacteurs et données physiques détaillées de fonctionnement.",
+      "distinctions_required": [
+        "statistiques_reacteurs",
+        "donnees_physiques_detaillees"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "iaea_pris",
+          "name": "IAEA PRIS",
+          "official_url": "https://pris.iaea.org/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "IAEA Terms",
+          "data_role": "discovery",
+          "notes": "Power Reactor Information System"
+        },
+        {
+          "source_id": "oecd_nea",
+          "name": "OECD Nuclear Energy Agency",
+          "official_url": "https://www.oecd-nea.org/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "OECD Terms",
+          "data_role": "discovery",
+          "notes": "Agence de l'énergie nucléaire de l'OCDE"
+        },
+        {
+          "source_id": "nndc",
+          "name": "NNDC (National Nuclear Data Center)",
+          "official_url": "https://www.nndc.bnl.gov/",
+          "api_url": "https://www.nndc.bnl.gov/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Public Domain",
+          "data_role": "both",
+          "notes": "Centre national de données nucléaires | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "world_bank_nuclear",
+          "name": "World Bank — Production nucléaire (% total)",
+          "official_url": "https://data.worldbank.org/indicator/EG.ELC.NUCL.ZS",
+          "api_url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.NUCL.ZS",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC BY 4.0",
+          "data_role": "both",
+          "notes": "Indicateur World Bank EG.ELC.NUCL.ZS — électricité nucléaire % du total"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "10",
+      "slug": "molecular_biology",
+      "name": "Biologie moléculaire et protéines",
+      "research_goals": [
+        "Structure compatible avec la fonction",
+        "Stabilité moléculaire",
+        "Activité mesurée",
+        "Sélectivité",
+        "Interactions reproductibles"
+      ],
+      "parameters": [
+        "sequences",
+        "three_d_structures",
+        "folding",
+        "mutations",
+        "active_sites",
+        "interactions",
+        "expression",
+        "stability",
+        "affinity",
+        "measured_activity"
+      ],
+      "criteria": [
+        "structure_resolution",
+        "sequence_identity",
+        "binding_affinity"
+      ],
+      "validation_method": "Confronter les prédictions à des structures et expériences indépendantes, notamment enzymatiques.",
+      "distinctions_required": [
+        "structures_experimentales",
+        "predictions_informatiques"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "rcsb_pdb",
+          "name": "RCSB Protein Data Bank",
+          "official_url": "https://www.rcsb.org/",
+          "api_url": "https://data.rcsb.org",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "rcsb",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC0-1.0",
+          "data_role": "both",
+          "notes": "Activée Lot C: RCSB Data API validée en réel (HTTP 200)"
+        },
+        {
+          "source_id": "uniprot",
+          "name": "UniProt",
+          "official_url": "https://www.uniprot.org/",
+          "api_url": "https://rest.uniprot.org/uniprotkb/search",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Activée Lot C: UniProt API validée en réel (HTTP 200)"
+        },
+        {
+          "source_id": "embl_ebi",
+          "name": "EMBL-EBI",
+          "official_url": "https://www.ebi.ac.uk/",
+          "api_url": "https://www.ebi.ac.uk/ebisearch",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Institut européen de bioinformatique | AUDIT: API reachable but response format not compatible. Marked catalog_only."
+        },
+        {
+          "source_id": "ncbi_geo",
+          "name": "NCBI GEO",
+          "official_url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "api_url": "https://eutils.ncbi.nlm.nih.gov",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "ncbi",
+          "authentication_required": false,
+          "environment_key": "NCBI_API_KEY",
+          "license": "Public Domain",
+          "data_role": "both",
+          "notes": "Gene Expression Omnibus, nécessite email"
+        },
+        {
+          "source_id": "alphafold_db",
+          "name": "AlphaFold Database",
+          "official_url": "https://alphafold.ebi.ac.uk/",
+          "api_url": "https://alphafold.ebi.ac.uk/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Structures de protéines prédites par AlphaFold | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "10",
+          "source_id": "rcsb_pdb",
+          "dataset": "RCSB PDB entry 4HHB (human haemoglobin) mmCIF",
+          "url": "https://files.rcsb.org/download/4hhb.cif.gz",
+          "landing_url": "https://www.rcsb.org/",
+          "access": "public_download",
+          "evidence": "experimental_structure",
+          "payload": "experimental macromolecular structure coordinates and metadata",
+          "fit": "actual structure evidence; preserve method, resolution, chain and organism",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "11",
+      "slug": "cancer",
+      "name": "Cancer et apparition des tumeurs",
+      "research_goals": [
+        "Identifier les transitions vers un état tumoral",
+        "Distinguer facteurs causaux et corrélations",
+        "Identifier les mécanismes de prolifération",
+        "Prédire les dépendances cellulaires",
+        "Détecter les différences entre tissus sains et tumoraux",
+        "Reproduire les résultats sur des cohortes indépendantes"
+      ],
+      "parameters": [
+        "mutations",
+        "rna_expression",
+        "methylation",
+        "proteins",
+        "tumor_microenvironment",
+        "histology",
+        "progression",
+        "cell_dependencies",
+        "treatment_response"
+      ],
+      "criteria": [
+        "mutation_frequency",
+        "survival_rate",
+        "treatment_efficacy"
+      ],
+      "validation_method": "Confronter les hypothèses à des cohortes indépendantes et distinguer les observations statistiques des mécanismes causaux démontrés.",
+      "distinctions_required": [
+        "observations_statistiques",
+        "mecanismes_causaux_demonstrés"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "nci_gdc",
+          "name": "NCI Genomic Data Commons",
+          "official_url": "https://portal.gdc.cancer.gov/",
+          "api_url": "https://api.gdc.cancer.gov/cases",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Activée Lot C: GDC API validée en réel (HTTP 200, cas réels)"
+        },
+        {
+          "source_id": "depmap",
+          "name": "DepMap",
+          "official_url": "https://depmap.org/portal/",
+          "api_url": "https://depmap.org/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Projet de cartographie des dépendances cellulaires | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "tcga",
+          "name": "The Cancer Genome Atlas",
+          "official_url": "https://www.cancer.gov/ccg/research/genome-sequencing/tcga",
+          "api_url": "https://api.gdc.cancer.gov",
+          "access_type": "rest_api",
+          "status": "restricted",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "discovery",
+          "notes": "Certaines données nécessitent un certificat DAC"
+        },
+        {
+          "source_id": "proteomic_datacommons",
+          "name": "Proteomic Data Commons",
+          "official_url": "https://proteomic.datacommons.cancer.gov/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 11"
+        },
+        {
+          "source_id": "imaging_datacommons",
+          "name": "Imaging Data Commons",
+          "official_url": "https://imaging.datacommons.cancer.gov/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 11"
+        },
+        {
+          "source_id": "cbioportal",
+          "name": "cBioPortal",
+          "official_url": "https://www.cbioportal.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 11"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "11",
+          "source_id": "nci_gdc",
+          "dataset": "NCI Genomic Data Commons API — open-access files and metadata",
+          "url": "https://api.gdc.cancer.gov/files",
+          "landing_url": "https://gdc.cancer.gov/developers/gdc-application-programming-interface-api",
+          "access": "public_api_mixed_controlled",
+          "evidence": "clinical_and_omics_observation",
+          "payload": "open-access files and metadata; controlled files require user token",
+          "fit": "use open-access filter first; do not attempt restricted patient-level files without token",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "12",
+      "slug": "vaccines_immunology",
+      "name": "Vaccins et immunologie",
+      "research_goals": [
+        "Reconnaissance antigénique",
+        "Immunogénicité mesurée",
+        "Spécificité",
+        "Durée de réponse",
+        "Tolérance",
+        "Reproductibilité"
+      ],
+      "parameters": [
+        "antigens",
+        "epitopes",
+        "antibodies",
+        "cytokines",
+        "lymphocytes",
+        "immune_responses",
+        "immunogenicity",
+        "specificity",
+        "response_duration",
+        "clinical_trials"
+      ],
+      "criteria": [
+        "immunogenicity_score",
+        "antibody_titer",
+        "protection_duration"
+      ],
+      "validation_method": "Comparer les résultats à des observations immunologiques indépendantes et aux résultats cliniques disponibles.",
+      "distinctions_required": [
+        "resultats_precliniques",
+        "resultats_cliniques"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "immport",
+          "name": "ImmPort",
+          "official_url": "https://www.immport.org/",
+          "api_url": "https://www.immport.org/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Dataset de la recherche en immunologie | AUDIT: API reachable but response format not compatible. Marked catalog_only."
+        },
+        {
+          "source_id": "iedb",
+          "name": "IEDB (Immune Epitope Database)",
+          "official_url": "https://www.iedb.org/",
+          "api_url": "https://www.iedb.org/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC0-1.0",
+          "data_role": "both",
+          "notes": "Base de données des épitopes immunitaires | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "clinical_trials",
+          "name": "ClinicalTrials.gov",
+          "official_url": "https://clinicaltrials.gov/",
+          "api_url": "https://clinicaltrials.gov/api",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "clinical_trials",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Public Domain",
+          "data_role": "both",
+          "notes": "Registre public des essais cliniques"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "12",
+          "source_id": "clinical_trials",
+          "dataset": "ClinicalTrials.gov API v2",
+          "url": "https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=100&query.cond=immunization",
+          "landing_url": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+          "access": "public_api",
+          "evidence": "clinical_registry_observational",
+          "payload": "registered trial records and results where posted",
+          "fit": "clinical trial registry, not raw immunological assay data",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "13",
+      "slug": "virology",
+      "name": "Virologie",
+      "research_goals": [
+        "Conservation des régions fonctionnelles",
+        "Évolution génétique",
+        "Interaction avec les protéines hôtes",
+        "Mécanismes de réplication",
+        "Réponse immunitaire",
+        "Reproductibilité sur plusieurs isolats et cohortes"
+      ],
+      "parameters": [
+        "genomes",
+        "viral_proteins",
+        "mutations",
+        "evolution",
+        "host_virus_interactions",
+        "immune_data",
+        "genetic_diversity",
+        "epidemiological_data"
+      ],
+      "criteria": [
+        "genome_coverage",
+        "mutation_rate",
+        "host_range"
+      ],
+      "validation_method": "Tester les hypothèses sur des données indépendantes et distinguer les résultats informatiques des validations biologiques expérimentales.",
+      "distinctions_required": [
+        "resultats_informatiques",
+        "validations_biologiques_experimentales"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "genbank",
+          "name": "GenBank",
+          "official_url": "https://www.ncbi.nlm.nih.gov/genbank/",
+          "api_url": "https://eutils.ncbi.nlm.nih.gov",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "ncbi",
+          "authentication_required": false,
+          "environment_key": "NCBI_API_KEY",
+          "license": "Public Domain",
+          "data_role": "both",
+          "notes": "Base de séquences nucléotidiques"
+        },
+        {
+          "source_id": "ncbi_sra",
+          "name": "NCBI SRA",
+          "official_url": "https://www.ncbi.nlm.nih.gov/sra",
+          "api_url": "https://eutils.ncbi.nlm.nih.gov",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "ncbi",
+          "authentication_required": false,
+          "environment_key": "NCBI_API_KEY",
+          "license": "Public Domain",
+          "data_role": "both",
+          "notes": "Sequence Read Archive"
+        },
+        {
+          "source_id": "ena",
+          "name": "ENA (European Nucleotide Archive)",
+          "official_url": "https://www.ebi.ac.uk/ena/browser/home",
+          "api_url": "https://www.ebi.ac.uk/ena/browser/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC0-1.0",
+          "data_role": "both",
+          "notes": "Archive de séquences nucléotidiques européenne | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "gisaid",
+          "name": "GISAID",
+          "official_url": "https://www.gisaid.org/",
+          "api_url": null,
+          "access_type": "restricted",
+          "status": "restricted",
+          "connector": null,
+          "authentication_required": true,
+          "environment_key": null,
+          "license": "GISAID EULA",
+          "data_role": "catalog_only",
+          "notes": "Nécessite un accord d'utilisateur et une autorisation"
+        },
+        {
+          "source_id": "niaid",
+          "name": "NIAID Data Discovery Portal",
+          "official_url": "https://data.niaid.nih.gov/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 13"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "13",
+          "source_id": "genbank",
+          "dataset": "NCBI E-utilities / GenBank sequence retrieval",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+          "landing_url": "https://www.ncbi.nlm.nih.gov/genbank/",
+          "access": "public_api_rate_limited",
+          "evidence": "sequence_record",
+          "payload": "nucleotide sequence records; SRA raw reads require separate toolkit/download path",
+          "fit": "real sequence data; respect NCBI rate limits and citation",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "14",
+      "slug": "brain_neurosciences",
+      "name": "Cerveau et neurosciences",
+      "research_goals": [
+        "Connectivité fonctionnelle",
+        "Propagation des signaux",
+        "Synchronisation",
+        "Relations structure-fonction",
+        "Dynamique temporelle",
+        "Reproductibilité entre sujets et laboratoires"
+      ],
+      "parameters": [
+        "mri",
+        "fmri",
+        "eeg",
+        "neuronal_activity",
+        "connectivity",
+        "transcriptomics",
+        "anatomy",
+        "electrical_signals",
+        "temporal_dynamics"
+      ],
+      "criteria": [
+        "signal_quality",
+        "spatial_resolution",
+        "temporal_resolution"
+      ],
+      "validation_method": "Tester les modèles sur des sujets, des sessions et des jeux de données indépendants.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "openneuro",
+          "name": "OpenNeuro",
+          "official_url": "https://openneuro.org/",
+          "api_url": "https://openneuro.org/crn/graphql",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Repository de données de neuroimagerie ouverte | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "allen_brain_atlas",
+          "name": "Allen Brain Atlas",
+          "official_url": "https://portal.brain-map.org/",
+          "api_url": "https://api.brain-map.org/api/v2/data/Query",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Atlas du cerveau Allen Institute | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "brainlife",
+          "name": "BrainLife",
+          "official_url": "https://brainlife.io/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 14"
+        },
+        {
+          "source_id": "neurodata",
+          "name": "NeuroData",
+          "official_url": "https://neurodata.io/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 14"
+        },
+        {
+          "source_id": "dandi",
+          "name": "DANDI Archive",
+          "official_url": "https://dandiarchive.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 14"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "15",
+      "slug": "cellular_aging",
+      "name": "Vieillissement cellulaire",
+      "research_goals": [
+        "Distinguer vieillissement chronologique et biologique",
+        "Identifier les marqueurs reproductibles",
+        "Caractériser les mécanismes de sénescence",
+        "Mesurer la perte fonctionnelle",
+        "Tester les relations sur plusieurs tissus et organismes"
+      ],
+      "parameters": [
+        "gene_expression",
+        "senescence",
+        "mitochondria",
+        "inflammation",
+        "metabolism",
+        "cellular_damage",
+        "biological_age",
+        "functional_markers"
+      ],
+      "criteria": [
+        "aging_marker_expression",
+        "senescence_score",
+        "mitochondrial_function"
+      ],
+      "validation_method": "Vérifier les marqueurs et mécanismes sur plusieurs cohortes, tissus et organismes indépendants.",
+      "distinctions_required": [
+        "vieillissement_chronologique",
+        "vieillissement_biologique"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "gtex",
+          "name": "GTEx Portal",
+          "official_url": "https://gtexportal.org/",
+          "api_url": "https://gtexportal.org/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Genotype-Tissue Expression project | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "ageing_research",
+          "name": "Ageing Research Repository",
+          "official_url": "https://ageing-research.group/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 15"
+        },
+        {
+          "source_id": "human_ageing_genomic",
+          "name": "Human Ageing Genomic Resources",
+          "official_url": "https://genomics.senescence.info/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 15"
+        },
+        {
+          "source_id": "allen_aging",
+          "name": "Allen Aging Study",
+          "official_url": "https://aging.brain-map.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 15"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "15",
+          "source_id": "ncbi_geo",
+          "dataset": "NCBI GEO bulk download service",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/",
+          "landing_url": "https://www.ncbi.nlm.nih.gov/geo/info/download.html",
+          "access": "public_download",
+          "evidence": "omics_measurement",
+          "payload": "series matrices and supplementary assay files; dataset-specific accession required",
+          "fit": "public gene-expression measurements; preserve platform, sample and phenotype metadata",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "16",
+      "slug": "gynecological_health",
+      "name": "Santé gynécologique et dysménorrhée",
+      "research_goals": [
+        "Distinguer dysménorrhée primaire et secondaire",
+        "Séparer douleurs menstruelles et endométriose",
+        "Identifier les marqueurs biologiques pertinents",
+        "Rechercher les relations entre inflammation, contractions et douleur",
+        "Évaluer les traitements avec des résultats cliniques mesurés"
+      ],
+      "parameters": [
+        "prostaglandins",
+        "inflammation",
+        "hormones",
+        "uterine_contractions",
+        "endometriosis",
+        "symptoms",
+        "treatments",
+        "clinical_measurements",
+        "therapeutic_outcomes"
+      ],
+      "criteria": [
+        "pain_reduction",
+        "symptom_improvement",
+        "treatment_efficacy"
+      ],
+      "validation_method": "Combiner plusieurs cohortes et publications. Il n'existe pas une grande base ouverte universelle réunissant toutes les mesures biologiques et cliniques nécessaires.",
+      "distinctions_required": [
+        "dysmenorrhee_primaire",
+        "dysmenorrhee_secondaire"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "who_data",
+          "name": "WHO Data",
+          "official_url": "https://www.who.int/data",
+          "api_url": "https://ghoapi.azureedge.net/api/Indicator",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-NC-SA-3.0-IGO",
+          "data_role": "both",
+          "notes": "Données de l'Organisation Mondiale de la Santé | Lot C: response_config OData (value/IndicatorCode) | Lot C: api_url corrigée vers /api/Indicator (EntitySet OData)"
+        },
+        {
+          "source_id": "world_bank",
+          "name": "World Bank Data",
+          "official_url": "https://data.worldbank.org/",
+          "api_url": "https://api.worldbank.org/v2/country",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Activée Lot C: World Bank API validée en réel (HTTP 200)"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "16",
+          "source_id": "ncbi_geo",
+          "dataset": "GEO GSE73622 — endometriosis endometrial fibroblasts",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73622",
+          "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73622",
+          "access": "public_download",
+          "evidence": "omics_measurement",
+          "payload": "human endometrial fibroblast expression profiling; series matrix and raw CEL archive (~191 MB)",
+          "fit": "relevant endometriosis biology; not a universal dysmenorrhea clinical dataset",
+          "priority": "P0",
+          "large": true
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "17",
+      "slug": "agriculture_crops",
+      "name": "Agriculture et variétés végétales",
+      "research_goals": [
+        "Rendement par hectare",
+        "Résistance hydrique",
+        "Résistance aux maladies",
+        "Adaptation au sol",
+        "Qualité nutritionnelle",
+        "Stabilité du rendement",
+        "Diversité génétique"
+      ],
+      "parameters": [
+        "genomes",
+        "varieties",
+        "yield",
+        "rainfall",
+        "soils",
+        "nutrients",
+        "diseases",
+        "temperature",
+        "drought_resistance",
+        "genetic_diversity"
+      ],
+      "criteria": [
+        "yield_potential",
+        "drought_tolerance",
+        "disease_resistance"
+      ],
+      "validation_method": "Tester les prédictions sur des variétés, saisons, régions et conditions climatiques indépendantes.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "faostat",
+          "name": "FAOSTAT",
+          "official_url": "https://www.fao.org/faostat/\"",
+          "api_url": "https://fenixservices.fao.org/faostat/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-NC-SA-3.0-IGO",
+          "data_role": "both",
+          "notes": "Statistiques FAO sur l'alimentation et l'agriculture | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "genesys_pgr",
+          "name": "Genesys PGR",
+          "official_url": "https://www.genesys-pgr.org/",
+          "api_url": "https://api.genesys-pgr.org",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Ressources phytogénétiques mondiales | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "world_bank_cereal_yield",
+          "name": "World Bank — Rendement céréales (kg/ha)",
+          "official_url": "https://data.worldbank.org/indicator/AG.YLD.CREL.KG",
+          "api_url": "https://api.worldbank.org/v2/country/all/indicator/AG.YLD.CREL.KG",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC BY 4.0",
+          "data_role": "both",
+          "notes": "Indicateur World Bank AG.YLD.CREL.KG — rendement céréales"
+        },
+        {
+          "source_id": "fao_agris",
+          "name": "FAO AGRIS",
+          "official_url": "https://www.fao.org/agris/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 17"
+        },
+        {
+          "source_id": "crop_trust",
+          "name": "Crop Trust",
+          "official_url": "https://www.crop-diversity.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 17"
+        },
+        {
+          "source_id": "cip",
+          "name": "CIP — International Potato Center",
+          "official_url": "https://www.cipotato.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 17"
+        },
+        {
+          "source_id": "cgiar",
+          "name": "CGIAR",
+          "official_url": "https://www.cgiar.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 17"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "17",
+          "source_id": "faostat",
+          "dataset": "FAOSTAT production / crop yield domain (QCL)",
+          "url": "https://www.fao.org/faostat/en/#data/QCL",
+          "landing_url": "https://www.fao.org/faostat/",
+          "access": "public_api_bulk_download_documented",
+          "evidence": "observational_agricultural_statistics",
+          "payload": "country/year/crop production, area and yield; bulk API available, token documentation needs implementation",
+          "fit": "actual agricultural statistics; not individual plant genotype or trial-level phenotypes",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "18",
+      "slug": "food_production",
+      "name": "Production alimentaire et rendement agricole",
+      "research_goals": [
+        "Rendement net",
+        "Pertes après récolte",
+        "Consommation d'eau",
+        "Consommation énergétique",
+        "Qualité nutritionnelle",
+        "Robustesse face aux aléas",
+        "Coût de production"
+      ],
+      "parameters": [
+        "yields",
+        "harvests",
+        "losses",
+        "consumption",
+        "irrigation",
+        "energy",
+        "transport",
+        "storage",
+        "food_availability",
+        "water_resources"
+      ],
+      "criteria": [
+        "production_efficiency",
+        "loss_reduction",
+        "food_security_index"
+      ],
+      "validation_method": "Comparer les modèles à des résultats agricoles réels sur des périodes et régions non utilisées lors de la découverte.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "fao_food_loss",
+          "name": "FAO Food Loss and Waste",
+          "official_url": "https://www.fao.org/platform-food-loss-waste/flw-data",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 18, 23"
+        },
+        {
+          "source_id": "fao_aquastat",
+          "name": "FAO AQUASTAT",
+          "official_url": "https://www.fao.org/aquastat/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 18, 22"
+        },
+        {
+          "source_id": "fao_land_water",
+          "name": "FAO Land, Soil and Water",
+          "official_url": "https://www.fao.org/land-water/databases-and-software/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 18"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "18",
+          "source_id": "faostat",
+          "dataset": "FAOSTAT food balance and production domains",
+          "url": "https://www.fao.org/faostat/en/#data",
+          "landing_url": "https://www.fao.org/faostat/",
+          "access": "public_api_bulk_download_documented",
+          "evidence": "observational_agri_food_statistics",
+          "payload": "production, food balances, losses and trade statistics",
+          "fit": "national/commodity-scale measures; not plant-level experiments",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "19",
+      "slug": "solar_energy",
+      "name": "Énergie solaire et photovoltaïque",
+      "research_goals": [
+        "Absence de plomb et d'argent si c'est la contrainte",
+        "Band gap adapté à l'application visée",
+        "Stabilité thermodynamique et environnementale",
+        "Mobilité des porteurs",
+        "Faible recombinaison",
+        "Éléments abondants et peu toxiques",
+        "Faisabilité de synthèse",
+        "Rendement expérimental"
+      ],
+      "parameters": [
+        "band_gap",
+        "absorption",
+        "mobility",
+        "recombination",
+        "photovoltaic_efficiency",
+        "stability",
+        "irradiance",
+        "temperature",
+        "aging",
+        "crystal_structure"
+      ],
+      "criteria": [
+        "conversion_efficiency",
+        "stability_index",
+        "cost_per_watt"
+      ],
+      "validation_method": "Distinguer les matériaux calculés, synthétisés et caractérisés expérimentalement. Les performances calculées ne constituent pas une preuve de rendement photovoltaïque réel.",
+      "distinctions_required": [
+        "materiaux_calcules",
+        "materiaux_synthetikès",
+        "caracterises_experimentalement"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "nrel_pv",
+          "name": "NREL PV",
+          "official_url": "https://www.nrel.gov/pv/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "US Government Work",
+          "data_role": "discovery",
+          "notes": "Laboratoire national des energies renouvelables"
+        },
+        {
+          "source_id": "nsrdb",
+          "name": "NREL NSRDB",
+          "official_url": "https://nsrdb.nrel.gov/",
+          "api_url": "https://developer.nrel.gov/api/solar/nsrdb",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "generic_rest",
+          "authentication_required": true,
+          "environment_key": "NREL_API_KEY",
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "National Solar Radiation Database, nécessite clé API"
+        },
+        {
+          "source_id": "nrel_pvdaq",
+          "name": "NREL PVDAQ",
+          "official_url": "https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 19"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "20",
+      "slug": "electric_production",
+      "name": "Production électrique et transition énergétique",
+      "research_goals": [
+        "Rendement global",
+        "Réduction des pertes",
+        "Stabilité réseau",
+        "Intégration des renouvelables",
+        "Disponibilité du stockage",
+        "Coût de production",
+        "Émissions par kWh"
+      ],
+      "parameters": [
+        "production",
+        "consumption",
+        "price",
+        "demand",
+        "grid",
+        "losses",
+        "storage",
+        "installed_capacity",
+        "emissions",
+        "availability"
+      ],
+      "criteria": [
+        "grid_stability",
+        "renewable_penetration",
+        "emission_reduction"
+      ],
+      "validation_method": "Tester les optimisations sur des séries temporelles indépendantes et des scénarios de demande différents.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "eia_open_data",
+          "name": "EIA Open Data",
+          "official_url": "https://www.eia.gov/opendata/",
+          "api_url": "https://api.eia.gov",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "generic_rest",
+          "authentication_required": true,
+          "environment_key": "EIA_API_KEY",
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "U.S. Energy Information Administration, clé API requise"
+        },
+        {
+          "source_id": "entsoe",
+          "name": "ENTSO-E Transparency",
+          "official_url": "https://transparency.entsoe.eu/",
+          "api_url": "https://transparency.entsoe.eu/api",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "generic_rest",
+          "authentication_required": true,
+          "environment_key": "ENTSOE_API_KEY",
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Réseau européen des gestionnaires de réseau de transport"
+        },
+        {
+          "source_id": "open_power_system",
+          "name": "Open Power System Data",
+          "official_url": "https://open-power-system-data.org/",
+          "api_url": "https://data.open-power-system-data.org",
+          "access_type": "direct_download",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Données ouvertes sur les systèmes électriques"
+        },
+        {
+          "source_id": "world_bank_electricity_access",
+          "name": "World Bank — Accès à l’électricité (%)",
+          "official_url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+          "api_url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC BY 4.0",
+          "data_role": "both",
+          "notes": "Indicateur World Bank EG.ELC.ACCS.ZS — accès électricité"
+        },
+        {
+          "source_id": "ember_data",
+          "name": "Ember Energy Data",
+          "official_url": "https://ember-energy.org/data/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 20"
+        },
+        {
+          "source_id": "iea_data",
+          "name": "IEA Data",
+          "official_url": "https://www.iea.org/data-and-statistics",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 20"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "20",
+          "source_id": "open_power_system",
+          "dataset": "Open Power System Data — 15-minute electricity time series",
+          "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_15min_singleindex.csv",
+          "landing_url": "https://data.open-power-system-data.org/time_series/",
+          "access": "public_download",
+          "evidence": "observational",
+          "payload": "load, wind, solar, prices, 32 European countries; 107 MB CSV",
+          "fit": "direct time-series data for grid/transition; includes data through mid-2020, not current live telemetry",
+          "priority": "P0",
+          "large": true
+        },
+        {
+          "domain_id": "20",
+          "source_id": "open_power_system",
+          "dataset": "Open Power System Data — 30-minute electricity time series",
+          "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+          "landing_url": "https://data.open-power-system-data.org/time_series/",
+          "access": "public_download",
+          "evidence": "observational",
+          "payload": "electricity load/generation/price series; 37 MB CSV",
+          "fit": "direct time-series data for grid/transition; historical version",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "21",
+      "slug": "pollution",
+      "name": "Pollution et dépollution",
+      "research_goals": [
+        "Réduction de concentration",
+        "Vitesse de dégradation",
+        "Sélectivité de dépollution",
+        "Toxicité des sous-produits",
+        "Consommation énergétique",
+        "Coût de traitement",
+        "Efficacité à différentes concentrations"
+      ],
+      "parameters": [
+        "concentrations",
+        "emissions",
+        "particulates",
+        "heavy_metals",
+        "organic_pollutants",
+        "soils",
+        "water",
+        "dispersion",
+        "time_series",
+        "degradation_products"
+      ],
+      "criteria": [
+        "air_quality_index",
+        "emission_reduction",
+        "pollution_level"
+      ],
+      "validation_method": "Comparer les prédictions à des mesures de terrain ou de laboratoire indépendantes et vérifier les éventuels sous-produits toxiques.",
+      "distinctions_required": [
+        "mesures_terrain",
+        "mesures_laboratoire"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "eea_datahub",
+          "name": "EEA Datahub",
+          "official_url": "https://www.eea.europa.eu/en/datahub",
+          "api_url": "https://www.eea.europa.eu/data-and-maps",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Agence européenne pour l'environnement | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "openaq",
+          "name": "OpenAQ",
+          "official_url": "https://openaq.org/",
+          "api_url": "https://api.openaq.org",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "generic_rest",
+          "authentication_required": true,
+          "environment_key": "OPENAQ_API_KEY",
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Plateforme mondiale de données sur la qualité de l'air"
+        },
+        {
+          "source_id": "world_bank_forest_area",
+          "name": "World Bank — Superficie forestière (km²)",
+          "official_url": "https://data.worldbank.org/indicator/AG.LND.FRST.K2",
+          "api_url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC BY 4.0",
+          "data_role": "both",
+          "notes": "Indicateur World Bank AG.LND.FRST.K2 — superficie forestière"
+        },
+        {
+          "source_id": "swiss_foen",
+          "name": "Swiss FOEN/BAFU",
+          "official_url": "https://www.bafu.admin.ch/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 21"
+        },
+        {
+          "source_id": "unep_data",
+          "name": "UNEP Data Hubs",
+          "official_url": "https://www.unep.org/en/who-we-are/data-hubs",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 21"
+        },
+        {
+          "source_id": "us_epa",
+          "name": "US EPA Data",
+          "official_url": "https://www.epa.gov/data",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 21"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "21",
+          "source_id": "cisa_kev",
+          "dataset": "OpenAQ / national environmental data",
+          "url": "https://openaq.org/",
+          "landing_url": "https://openaq.org/",
+          "access": "api_auth_or_provider_specific",
+          "evidence": "environmental_observation",
+          "payload": "station/time concentration measurements; OpenAQ v3 key/terms need confirming",
+          "fit": "real ambient monitoring data; not remediation process kinetics",
+          "priority": "P1",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "22",
+      "slug": "desalination",
+      "name": "Dessalement et traitement de l'eau",
+      "research_goals": [
+        "Énergie par mètre cube",
+        "Taux de récupération",
+        "Rétention des sels",
+        "Débit",
+        "Durée de vie des membranes",
+        "Résistance à l'encrassement",
+        "Impact des rejets concentrés"
+      ],
+      "parameters": [
+        "salinity",
+        "ions",
+        "pressure",
+        "flow_rate",
+        "temperature",
+        "permeability",
+        "water_quality",
+        "energy_per_m3",
+        "membrane_lifetime",
+        "fouling"
+      ],
+      "criteria": [
+        "energy_efficiency",
+        "water_recovery_rate",
+        "membrane_longevity"
+      ],
+      "validation_method": "Comparer les performances aux procédés de référence dans des conditions expérimentales comparables.",
+      "distinctions_required": [
+        "procedes_de_reference"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "gemstat",
+          "name": "GEMStat",
+          "official_url": "https://gemstat.org/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "UN Environment",
+          "data_role": "discovery",
+          "notes": " Système mondial d'information sur la qualité de l'eau"
+        },
+        {
+          "source_id": "usgs_water",
+          "name": "USGS Water Resources",
+          "official_url": "https://www.usgs.gov/mission-areas/water-resources",
+          "api_url": "https://waterservices.usgs.gov/nwis/iv/",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "Survey géologique des États-Unis - données hydrologiques | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "ofev_data",
+          "name": "OFEV Environmental Data",
+          "official_url": "https://data.bafu.admin.ch/en/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 22"
+        },
+        {
+          "source_id": "epa_water",
+          "name": "EPA Water Data",
+          "official_url": "https://www.epa.gov/waterdata",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 22"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "22",
+          "source_id": "usgs_water",
+          "dataset": "USGS Water Services observations",
+          "url": "https://waterservices.usgs.gov/nwis/iv/",
+          "landing_url": "https://www.usgs.gov/mission-areas/water-resources",
+          "access": "public_api",
+          "evidence": "environmental_observation",
+          "payload": "streamflow/water observations and site metadata",
+          "fit": "useful water-resource time series, but not desalination membrane-performance measurements",
+          "priority": "P1",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "23",
+      "slug": "recycling",
+      "name": "Recyclage et économie circulaire",
+      "research_goals": [
+        "Taux de récupération",
+        "Pureté du matériau recyclé",
+        "Énergie consommée",
+        "Quantité de résidus",
+        "Coût de séparation",
+        "Nombre de cycles de réutilisation",
+        "Impact environnemental"
+      ],
+      "parameters": [
+        "waste_composition",
+        "recoverable_materials",
+        "purity",
+        "separation",
+        "energy",
+        "recovery_rate",
+        "residues",
+        "costs",
+        "reuse_cycles"
+      ],
+      "criteria": [
+        "recovery_rate",
+        "material_purity",
+        "economic_viability"
+      ],
+      "validation_method": "Comparer le rendement de récupération, la pureté et les consommations aux procédés industriels existants.",
+      "distinctions_required": [
+        "procedes_industriels_existants"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "eurostat_wasmun",
+          "name": "Eurostat — déchets municipaux (env_wasmun)",
+          "official_url": "https://ec.europa.eu/eurostat",
+          "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "eurostat",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Eurostat open data",
+          "data_role": "both",
+          "notes": "Ajoutée Lot C: env_wasmun validé en réel (HTTP 200, JSON dataset)"
+        },
+        {
+          "source_id": "un_comtrade_recycling",
+          "name": "UN Comtrade — flux de déchets",
+          "official_url": "https://comtradeplus.un.org/",
+          "api_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "UN Comtrade terms",
+          "data_role": "discovery",
+          "notes": "Ajoutée Lot C: validée en réel (HTTP 200), rate limit à surveiller"
+        },
+        {
+          "source_id": "us_epa_recycling",
+          "name": "US EPA Recycling",
+          "official_url": "https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 23"
+        },
+        {
+          "source_id": "usgs_minerals",
+          "name": "USGS National Minerals",
+          "official_url": "https://www.usgs.gov/centers/national-minerals-information-center",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 23"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "24",
+      "slug": "resistant_materials",
+      "name": "Nouveaux matériaux résistants",
+      "research_goals": [
+        "Résistance mécanique",
+        "Résistance à la fatigue",
+        "Résistance thermique",
+        "Résistance chimique",
+        "Masse",
+        "Durabilité",
+        "Disponibilité des matières premières",
+        "Synthétisabilité"
+      ],
+      "parameters": [
+        "hardness",
+        "elasticity",
+        "conductivity",
+        "mechanical_strength",
+        "fatigue",
+        "corrosion",
+        "structure",
+        "defects",
+        "thermal_stability",
+        "mass",
+        "element_availability"
+      ],
+      "criteria": [
+        "mechanical_strength",
+        "corrosion_resistance",
+        "weight_ratio"
+      ],
+      "validation_method": "Comparer les propriétés prédites aux mesures expérimentales et vérifier la faisabilité de synthèse.",
+      "distinctions_required": [
+        "proprietes_predites",
+        "mesures_experimentales"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "oqmd_materials",
+          "name": "OQMD — Open Quantum Material Database",
+          "official_url": "http://oqmd.org/",
+          "api_url": "http://oqmd.org",
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "OQMD license",
+          "data_role": "discovery",
+          "notes": "Ajoutée Lot C: site validé en réel (HTTP 200), endpoint API à explorer"
+        },
+        {
+          "source_id": "nist_materials",
+          "name": "NIST Materials Data Repository",
+          "official_url": "https://materialsdata.nist.gov/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 24"
+        },
+        {
+          "source_id": "nist_srd",
+          "name": "NIST Standard Reference Materials",
+          "official_url": "https://www.nist.gov/srd/materials-0",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 24"
+        }
+      ],
+      "curated_real_data_targets": [],
+      "coverage_status": "source_mapping_required"
+    },
+    {
+      "id": "25",
+      "slug": "cybersecurity",
+      "name": "Cybersécurité",
+      "research_goals": [
+        "Taux de détection",
+        "Faux positifs",
+        "Temps de détection",
+        "Robustesse face aux nouvelles attaques",
+        "Capacité de généralisation",
+        "Réduction de la surface d'exposition"
+      ],
+      "parameters": [
+        "CVE",
+        "CVSS",
+        "configurations",
+        "software_dependencies",
+        "events",
+        "network_logs",
+        "anomalies",
+        "detection_rate",
+        "false_positives",
+        "detection_delays"
+      ],
+      "criteria": [
+        "detection_accuracy",
+        "false_positive_rate",
+        "response_time"
+      ],
+      "validation_method": "Séparation chronologique des données d Entraînement et de test, tests sur des attaques inconnues et évaluation défensive uniquement.",
+      "distinctions_required": [
+        "evaluation_defensive_uniquement",
+        "separation_chronologique"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "nist_nvd",
+          "name": "NIST NVD",
+          "official_url": "https://nvd.nist.gov/",
+          "api_url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "Activée Lot C: API NVD 2.0 validée en réel (HTTP 200, CVSS réels)"
+        },
+        {
+          "source_id": "cve",
+          "name": "CVE Program",
+          "official_url": "https://cve.org/",
+          "api_url": "https://cveawg.mitre.org/api/cve/",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Activée Lot C: API CVE Record MITRE validée en réel (HTTP 200)"
+        },
+        {
+          "source_id": "mitre_attack",
+          "name": "MITRE ATT&CK",
+          "official_url": "https://attack.mitre.org/",
+          "api_url": "https://attack.mitre.org/api",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC-BY-4.0",
+          "data_role": "both",
+          "notes": "Base de connaissances des tactiques et techniques d'attaque | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "cisa_kev",
+          "name": "CISA KEV",
+          "official_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "api_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "access_type": "direct_download",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "Catalogue des vulnérabilités exploitées connues"
+        },
+        {
+          "source_id": "unb_cic",
+          "name": "UNB Canadian Institute for Cybersecurity",
+          "official_url": "https://www.unb.ca/cic/datasets/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 25"
+        },
+        {
+          "source_id": "virustotal",
+          "name": "VirusTotal",
+          "official_url": "https://www.virustotal.com/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 25"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "25",
+          "source_id": "cisa_kev",
+          "dataset": "CISA Known Exploited Vulnerabilities catalogue",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "landing_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "access": "public_download",
+          "evidence": "observational_catalogue",
+          "payload": "official JSON feed of exploited CVEs and remediation metadata",
+          "fit": "useful for defensive exposure prioritisation; not network traffic or malware samples",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "26",
+      "slug": "financial_portfolios",
+      "name": "Optimisation de portefeuilles financiers",
+      "research_goals": [
+        "Rendement ajusté au risque",
+        "Drawdown maximal",
+        "Volatilité",
+        "Corrélation entre actifs",
+        "Liquidité",
+        "Résistance aux crises",
+        "Coûts de transaction",
+        "Stabilité hors échantillon"
+      ],
+      "parameters": [
+        "prices",
+        "returns",
+        "volatility",
+        "interest_rates",
+        "correlations",
+        "liquidity",
+        "volumes",
+        "inflation",
+        "macroeconomic_indicators",
+        "transaction_costs",
+        "drawdown"
+      ],
+      "criteria": [
+        "sharpe_ratio",
+        "max_drawdown",
+        "volatility"
+      ],
+      "validation_method": "Backtests chronologiques, prise en compte des frais, du slippage et du biais de survivance. Éviter toute fuite d'information future.",
+      "distinctions_required": [
+        "biais_de_survivance",
+        "fuite_information_future"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "fred",
+          "name": "FRED (Federal Reserve Economic Data)",
+          "official_url": "https://fred.stlouisfed.org/",
+          "api_url": "https://api.stlouisfed.org/fred",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "fred",
+          "authentication_required": true,
+          "environment_key": "FRED_API_KEY",
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Données économiques de la Réserve Fédérale"
+        },
+        {
+          "source_id": "ecb_data",
+          "name": "ECB Data Portal",
+          "official_url": "https://data.ecb.europa.eu/",
+          "api_url": "https://data-api.ecb.europa.eu",
+          "access_type": "rest_api",
+          "status": "catalog_only",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "Banque Centrale Européenne - portail de données | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "alpha_vantage",
+          "name": "Alpha Vantage",
+          "official_url": "https://www.alphavantage.co/",
+          "api_url": "https://www.alphavantage.co/query",
+          "access_type": "rest_api",
+          "status": "authentication_required",
+          "connector": "generic_rest",
+          "authentication_required": true,
+          "environment_key": "ALPHAVANTAGE_API_KEY",
+          "license": " variek",
+          "data_role": "both",
+          "notes": "API de données financières en temps réel"
+        },
+        {
+          "source_id": "bis_statistics",
+          "name": "BIS Statistics",
+          "official_url": "https://www.bis.org/statistics/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 26"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "26",
+          "source_id": "ecb_data",
+          "dataset": "ECB Data Portal SDMX API",
+          "url": "https://data-api.ecb.europa.eu/service/data/",
+          "landing_url": "https://data.ecb.europa.eu/",
+          "access": "public_api",
+          "evidence": "financial_macro_observation",
+          "payload": "economic and financial time series",
+          "fit": "macro indicators/rates, not complete tradable asset prices or transaction costs",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "27",
+      "slug": "formula1",
+      "name": "Formule 1 et stratégie de course",
+      "research_goals": [
+        "Temps total de course",
+        "Dégradation des pneus",
+        "Fenêtre optimale d'arrêt",
+        "Perte de temps dans les stands",
+        "Consommation de carburant lorsqu'elle est disponible",
+        "Robustesse de la stratégie aux changements météorologiques",
+        "Incertitude des prédictions"
+      ],
+      "parameters": [
+        "speed",
+        "acceleration",
+        "lap_times",
+        "sectors",
+        "tires",
+        "pit_stops",
+        "positions",
+        "weather",
+        "gaps",
+        "degradation",
+        "pit_windows"
+      ],
+      "criteria": [
+        "lap_time",
+        "tire_degradation",
+        "pit_strategy_efficiency"
+      ],
+      "validation_method": "Reconstruire des courses passées en n'utilisant que les informations disponibles au moment de chaque décision. Les données publiques ne donnent pas accès à tous les paramètres internes des équipes.",
+      "distinctions_required": [
+        "infos_disponibles_au_moment_de_la_decision"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "jolpica_f1",
+          "name": "Jolpica F1 API",
+          "official_url": "https://api.jolpi.ca/ergast/f1/",
+          "api_url": "https://api.jolpi.ca/ergast/f1/2024/drivers/",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": " variek",
+          "data_role": "both",
+          "notes": "API F1 compatible Ergast | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "fastf1",
+          "name": "FastF1",
+          "official_url": "https://github.com/theOehrly/Fast-F1",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 27"
+        },
+        {
+          "source_id": "fia",
+          "name": "FIA",
+          "official_url": "https://www.fia.com/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 27"
+        },
+        {
+          "source_id": "kaggle",
+          "name": "Kaggle Datasets",
+          "official_url": "https://www.kaggle.com/datasets",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 27, 28"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "27",
+          "source_id": "jolpica_f1",
+          "dataset": "Jolpica F1 API — 2024 race results",
+          "url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+          "landing_url": "https://api.jolpi.ca/docs/",
+          "access": "public_api",
+          "evidence": "observational",
+          "payload": "historical race results, timing and classifications",
+          "fit": "official API-compatible historical results; not team-internal telemetry",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "28",
+      "slug": "industrial_production",
+      "name": "Chaînes de production et rendement industriel",
+      "research_goals": [
+        "Unités produites par heure",
+        "Taux de défauts",
+        "Temps d'arrêt",
+        "Rendement matière",
+        "Consommation énergétique par unité",
+        "Temps de traversée",
+        "Taux d'utilisation des machines"
+      ],
+      "parameters": [
+        "cycle_time",
+        "efficiency",
+        "capacity",
+        "downtime",
+        "defects",
+        "inventory",
+        "energy",
+        "lead_times",
+        "material_flow",
+        "machine_utilization"
+      ],
+      "criteria": [
+        "overall_equipment_effectiveness",
+        "defect_rate",
+        "throughput"
+      ],
+      "validation_method": "Tester les optimisations sur des périodes ou des lignes de production indépendantes et vérifier qu'elles respectent les contraintes physiques et opérationnelles.",
+      "distinctions_required": [
+        "contraintes_physiques",
+        "contraintes_operationnelles"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "world_bank_supply",
+          "name": "World Bank — indicateurs chaînes de production",
+          "official_url": "https://data.worldbank.org/",
+          "api_url": "https://api.worldbank.org/v2/indicator",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "World Bank open data",
+          "data_role": "discovery",
+          "notes": "Ajoutée Lot C: API World Bank validée en réel (HTTP 200)"
+        },
+        {
+          "source_id": "european_data_portal",
+          "name": "European Data Portal",
+          "official_url": "https://data.europa.eu/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 28, 29"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "28",
+          "source_id": "uci_ml",
+          "dataset": "UCI AI4I 2020 Predictive Maintenance",
+          "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+          "landing_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+          "access": "public_download_via_uci_repository",
+          "evidence": "synthetic",
+          "payload": "10,000 synthetic predictive-maintenance records; 509.8 KB",
+          "fit": "must NOT be labelled real plant data; useful only as a synthetic software/test fixture",
+          "priority": "P2",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "29",
+      "slug": "logistics",
+      "name": "Logistique et optimisation des flux",
+      "research_goals": [
+        "Coût total",
+        "Temps de livraison",
+        "Kilomètres parcourus",
+        "Consommation énergétique",
+        "Taux de remplissage",
+        "Retards",
+        "Robustesse face aux perturbations",
+        "Utilisation des ressources"
+      ],
+      "parameters": [
+        "distances",
+        "routes",
+        "capacities",
+        "inventory",
+        "demands",
+        "delays",
+        "costs",
+        "flows",
+        "delivery_constraints",
+        "energy_consumption"
+      ],
+      "criteria": [
+        "cost_efficiency",
+        "delivery_time",
+        "route_optimization"
+      ],
+      "validation_method": "Comparer les solutions aux méthodes de référence sur des instances non utilisées pendant la recherche.",
+      "distinctions_required": [
+        "methodes_de_reference"
+      ],
+      "configured_sources": [
+        {
+          "source_id": "or_library",
+          "name": "OR-Library",
+          "official_url": "https://www.brunel.ac.uk/~mastjjb/jeb/orlib/",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Academic Use",
+          "data_role": "both",
+          "notes": "Bibliothèque de problèmes d'optimisation | Lot B/C: api_url manquante, repassée en catalog_only (audit réel 2026-12-30)"
+        },
+        {
+          "source_id": "un_comtrade",
+          "name": "UN Comtrade",
+          "official_url": "https://comtradeplus.un.org/",
+          "api_url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "UN Terms",
+          "data_role": "both",
+          "notes": "Base de données du commerce international des Nations Unies | AUDIT: API endpoint not verified against official documentation or not tested. Marked catalog_only pending verification. Do not claim this connector works."
+        },
+        {
+          "source_id": "its_datahub",
+          "name": "ITS DataHub",
+          "official_url": "https://its.dot.gov/data/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 29"
+        },
+        {
+          "source_id": "openstreetmap",
+          "name": "OpenStreetMap",
+          "official_url": "https://www.openstreetmap.org/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 29"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "29",
+          "source_id": "or_library",
+          "dataset": "OR-Library benchmark instances",
+          "url": "https://www.brunel.ac.uk/~mastjjb/jeb/orlib/",
+          "landing_url": "https://www.brunel.ac.uk/~mastjjb/jeb/orlib/",
+          "access": "public_download_catalog",
+          "evidence": "benchmark_instance",
+          "payload": "routing/operations-research benchmark instances",
+          "fit": "valid for algorithmic validation, not actual live logistics flows",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    },
+    {
+      "id": "30",
+      "slug": "energy_infrastructure",
+      "name": "Systèmes solaires et infrastructures énergétiques",
+      "research_goals": [
+        "Production nette",
+        "Rendement global",
+        "Pertes de conversion et de transport",
+        "Capacité de stockage",
+        "Stabilité",
+        "Coût par kWh",
+        "Émissions",
+        "Résilience aux variations météorologiques"
+      ],
+      "parameters": [
+        "irradiance",
+        "photovoltaic_production",
+        "weather",
+        "storage",
+        "demand",
+        "price",
+        "grid_losses",
+        "availability",
+        "global_efficiency",
+        "emissions"
+      ],
+      "criteria": [
+        "system_efficiency",
+        "grid_reliability",
+        "cost_effectiveness"
+      ],
+      "validation_method": "Tester les performances sur des séries temporelles et des conditions météorologiques indépendantes.",
+      "distinctions_required": [],
+      "configured_sources": [
+        {
+          "source_id": "nrel_solar",
+          "name": "NREL Solar Power Data",
+          "official_url": "https://www.nrel.gov/grid/solar-power-data.html",
+          "api_url": null,
+          "access_type": "catalog_only",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "US Government Work",
+          "data_role": "both",
+          "notes": "Données de production d'énergie solaire NREL | Lot B/C: api_url manquante, repassée en catalog_only (audit réel 2026-12-30)"
+        },
+        {
+          "source_id": "world_bank_energy_use",
+          "name": "World Bank — Consommation d’énergie (kg éq. pétrole/hab)",
+          "official_url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE",
+          "api_url": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.PCAP.KG.OE",
+          "access_type": "rest_api",
+          "status": "available",
+          "connector": "generic_rest",
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "CC BY 4.0",
+          "data_role": "both",
+          "notes": "Indicateur World Bank EG.USE.PCAP.KG.OE — consommation énergie"
+        },
+        {
+          "source_id": "nrel_nsrdb",
+          "name": "NREL NSRDB",
+          "official_url": "https://nsrdb.nrel.gov/",
+          "api_url": null,
+          "access_type": "web_portal",
+          "status": "catalog_only",
+          "connector": null,
+          "authentication_required": false,
+          "environment_key": null,
+          "license": "Various",
+          "data_role": "both",
+          "notes": "Source de la spec non encore collectable par API. Domaines: 30"
+        }
+      ],
+      "curated_real_data_targets": [
+        {
+          "domain_id": "30",
+          "source_id": "open_power_system",
+          "dataset": "Open Power System Data — 30-minute series (shared with domain 20)",
+          "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+          "landing_url": "https://data.open-power-system-data.org/time_series/",
+          "access": "public_download",
+          "evidence": "observational",
+          "payload": "load, generation and price series for European power systems",
+          "fit": "historical grid/energy infrastructure benchmark; not current live plant telemetry",
+          "priority": "P0",
+          "large": false
+        }
+      ],
+      "coverage_status": "has_curated_primary_target"
+    }
+  ],
+  "verified_public_acquisition_targets": [
+    {
+      "domain_id": "01",
+      "source_id": "ukea_open_step",
+      "dataset": "UKAEA OpenSTEP — STEP SPP-001 simulation outputs",
+      "url": "https://github.com/ukaea/OpenSTEP/archive/refs/heads/main.zip",
+      "landing_url": "https://github.com/ukaea/OpenSTEP",
+      "access": "public_download",
+      "evidence": "computational_simulation",
+      "payload": "NetCDF/HDF5 IMAS scenarios and equilibrium/wall geometry",
+      "fit": "directly useful for geometry, equilibrium and transport simulation; not experimental pulses",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "03",
+      "source_id": "nasa_pcoe",
+      "dataset": "NASA PCoE Lithium-ion Battery Data Set",
+      "url": "https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip",
+      "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "charge/discharge at different temperatures, impedance and degradation",
+      "fit": "direct match for capacity, voltage, current, temperature, cycles and impedance",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "03",
+      "source_id": "nasa_pcoe",
+      "dataset": "NASA Randomized and Recommissioned Battery Dataset",
+      "url": "https://data.nasa.gov/docs/legacy/battery_alt_dataset.zip",
+      "landing_url": "https://catalog.data.gov/dataset/randomized-and-recommissioned-battery-dataset",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "accelerated life testing, 26 two-cell packs, constant/random loading, second-life cells",
+      "fit": "directly relevant to degradation and life under variable loading",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "04",
+      "source_id": "nasa_pcoe",
+      "dataset": "NASA IMS Bearing Data Set",
+      "url": "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip",
+      "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "run-to-failure bearing vibration measurements",
+      "fit": "direct match for vibration, wear and remaining useful life; not complete engine telemetry",
+      "priority": "P0",
+      "large": true
+    },
+    {
+      "domain_id": "04",
+      "source_id": "nasa_pcoe",
+      "dataset": "NASA C-MAPSS Turbofan Engine Degradation Simulation",
+      "url": "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip",
+      "landing_url": "https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/",
+      "access": "public_download",
+      "evidence": "simulated",
+      "payload": "multi-sensor engine degradation trajectories under operating conditions and fault modes",
+      "fit": "useful for prognostics; explicitly simulated, not physical engine test measurements",
+      "priority": "P1",
+      "large": false
+    },
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Error correction of a logical grid state qubit",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data_Brennan.zip",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "raw photon counts for figures 2–4",
+      "fit": "raw trapped-ion/quantum measurements; not a universal gate-fidelity benchmark",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Encoding a qubit in a trapped-ion mechanical oscillator",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/data.zip",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "thresholded experiment CSV files and readme",
+      "fit": "relevant trapped-ion experiment data; retain source paper and thresholding details",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Probing limits of correlations in an indivisible quantum system",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/Dataset_Public%20repository.zip",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download",
+      "evidence": "experimental_measured",
+      "payload": "raw photon counts per shot plus thresholded data",
+      "fit": "raw quantum experiment records; not automatically T1/T2 data",
+      "priority": "P0",
+      "large": true
+    },
+    {
+      "domain_id": "07",
+      "source_id": "eth_tiqi",
+      "dataset": "ETH TIQI — Sustained state-independent quantum contextual correlations from a single ion",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/phys/quantum-electronics/tiqi-dam/documents/Datasets/",
+      "landing_url": "https://tiqi.ethz.ch/publications-and-awards/public-datasets.html",
+      "access": "public_download_link_on_landing_page",
+      "evidence": "experimental_measured",
+      "payload": "67.9 MB raw experimental data, download link #11 on landing page",
+      "fit": "raw single-ion photon-count records; landing-page link must be resolved by downloader",
+      "priority": "P1",
+      "large": true
+    },
+    {
+      "domain_id": "20",
+      "source_id": "open_power_system",
+      "dataset": "Open Power System Data — 15-minute electricity time series",
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_15min_singleindex.csv",
+      "landing_url": "https://data.open-power-system-data.org/time_series/",
+      "access": "public_download",
+      "evidence": "observational",
+      "payload": "load, wind, solar, prices, 32 European countries; 107 MB CSV",
+      "fit": "direct time-series data for grid/transition; includes data through mid-2020, not current live telemetry",
+      "priority": "P0",
+      "large": true
+    },
+    {
+      "domain_id": "20",
+      "source_id": "open_power_system",
+      "dataset": "Open Power System Data — 30-minute electricity time series",
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+      "landing_url": "https://data.open-power-system-data.org/time_series/",
+      "access": "public_download",
+      "evidence": "observational",
+      "payload": "electricity load/generation/price series; 37 MB CSV",
+      "fit": "direct time-series data for grid/transition; historical version",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "25",
+      "source_id": "cisa_kev",
+      "dataset": "CISA Known Exploited Vulnerabilities catalogue",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "landing_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "access": "public_download",
+      "evidence": "observational_catalogue",
+      "payload": "official JSON feed of exploited CVEs and remediation metadata",
+      "fit": "useful for defensive exposure prioritisation; not network traffic or malware samples",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "27",
+      "source_id": "jolpica_f1",
+      "dataset": "Jolpica F1 API — 2024 race results",
+      "url": "https://api.jolpi.ca/ergast/f1/2024/results.json?limit=1000",
+      "landing_url": "https://api.jolpi.ca/docs/",
+      "access": "public_api",
+      "evidence": "observational",
+      "payload": "historical race results, timing and classifications",
+      "fit": "official API-compatible historical results; not team-internal telemetry",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "28",
+      "source_id": "uci_ml",
+      "dataset": "UCI AI4I 2020 Predictive Maintenance",
+      "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+      "landing_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+      "access": "public_landing_page_synthetic_dataset",
+      "evidence": "synthetic",
+      "payload": "10,000 synthetic predictive-maintenance records; 509.8 KB",
+      "fit": "must NOT be labelled real plant data; useful only as a synthetic software/test fixture",
+      "priority": "P2",
+      "large": false
+    },
+    {
+      "domain_id": "10",
+      "source_id": "rcsb_pdb",
+      "dataset": "RCSB PDB entry 4HHB (human haemoglobin) mmCIF",
+      "url": "https://files.rcsb.org/download/4hhb.cif.gz",
+      "landing_url": "https://www.rcsb.org/",
+      "access": "public_download",
+      "evidence": "experimental_structure",
+      "payload": "experimental macromolecular structure coordinates and metadata",
+      "fit": "actual structure evidence; preserve method, resolution, chain and organism",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "11",
+      "source_id": "nci_gdc",
+      "dataset": "NCI Genomic Data Commons API — open-access files and metadata",
+      "url": "https://api.gdc.cancer.gov/files",
+      "landing_url": "https://gdc.cancer.gov/developers/gdc-application-programming-interface-api",
+      "access": "public_api_mixed_controlled",
+      "evidence": "clinical_and_omics_observation",
+      "payload": "open-access files and metadata; controlled files require user token",
+      "fit": "use open-access filter first; do not attempt restricted patient-level files without token",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "12",
+      "source_id": "clinical_trials",
+      "dataset": "ClinicalTrials.gov API v2",
+      "url": "https://clinicaltrials.gov/api/v2/studies?format=json&pageSize=100&query.cond=immunization",
+      "landing_url": "https://clinicaltrials.gov/data-api/about-api/api-migration",
+      "access": "public_api",
+      "evidence": "clinical_registry_observational",
+      "payload": "registered trial records and results where posted",
+      "fit": "clinical trial registry, not raw immunological assay data",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "13",
+      "source_id": "genbank",
+      "dataset": "NCBI E-utilities / GenBank sequence retrieval",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "landing_url": "https://www.ncbi.nlm.nih.gov/genbank/",
+      "access": "public_api_requires_query",
+      "evidence": "sequence_record",
+      "payload": "nucleotide sequence records; SRA raw reads require separate toolkit/download path",
+      "fit": "real sequence data; respect NCBI rate limits and citation",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "15",
+      "source_id": "ncbi_geo",
+      "dataset": "NCBI GEO bulk download service",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/",
+      "landing_url": "https://www.ncbi.nlm.nih.gov/geo/info/download.html",
+      "access": "public_download_requires_GSE_accession",
+      "evidence": "omics_measurement",
+      "payload": "series matrices and supplementary assay files; dataset-specific accession required",
+      "fit": "public gene-expression measurements; preserve platform, sample and phenotype metadata",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "16",
+      "source_id": "ncbi_geo",
+      "dataset": "GEO GSE73622 — endometriosis endometrial fibroblasts",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73622",
+      "landing_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73622",
+      "access": "public_landing_page_dataset_specific_download_required",
+      "evidence": "omics_measurement",
+      "payload": "human endometrial fibroblast expression profiling; series matrix and raw CEL archive (~191 MB)",
+      "fit": "relevant endometriosis biology; not a universal dysmenorrhea clinical dataset",
+      "priority": "P0",
+      "large": true
+    },
+    {
+      "domain_id": "17",
+      "source_id": "faostat",
+      "dataset": "FAOSTAT production / crop yield domain (QCL)",
+      "url": "https://www.fao.org/faostat/en/#data/QCL",
+      "landing_url": "https://www.fao.org/faostat/",
+      "access": "public_bulk_api_requires_domain_parameters_and_auth_check",
+      "evidence": "observational_agricultural_statistics",
+      "payload": "country/year/crop production, area and yield; bulk API available, token documentation needs implementation",
+      "fit": "actual agricultural statistics; not individual plant genotype or trial-level phenotypes",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "18",
+      "source_id": "faostat",
+      "dataset": "FAOSTAT food balance and production domains",
+      "url": "https://www.fao.org/faostat/en/#data",
+      "landing_url": "https://www.fao.org/faostat/",
+      "access": "public_bulk_api_requires_domain_parameters_and_auth_check",
+      "evidence": "observational_agri_food_statistics",
+      "payload": "production, food balances, losses and trade statistics",
+      "fit": "national/commodity-scale measures; not plant-level experiments",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "21",
+      "source_id": "cisa_kev",
+      "dataset": "OpenAQ / national environmental data",
+      "url": "https://openaq.org/",
+      "landing_url": "https://openaq.org/",
+      "access": "provider_api_requires_key_or_specific_query",
+      "evidence": "environmental_observation",
+      "payload": "station/time concentration measurements; OpenAQ v3 key/terms need confirming",
+      "fit": "real ambient monitoring data; not remediation process kinetics",
+      "priority": "P1",
+      "large": false
+    },
+    {
+      "domain_id": "22",
+      "source_id": "usgs_water",
+      "dataset": "USGS Water Services observations",
+      "url": "https://waterservices.usgs.gov/nwis/iv/",
+      "landing_url": "https://www.usgs.gov/mission-areas/water-resources",
+      "access": "public_api_requires_site_and_parameter_query",
+      "evidence": "environmental_observation",
+      "payload": "streamflow/water observations and site metadata",
+      "fit": "useful water-resource time series, but not desalination membrane-performance measurements",
+      "priority": "P1",
+      "large": false
+    },
+    {
+      "domain_id": "26",
+      "source_id": "ecb_data",
+      "dataset": "ECB Data Portal SDMX API",
+      "url": "https://data-api.ecb.europa.eu/service/data/",
+      "landing_url": "https://data.ecb.europa.eu/",
+      "access": "public_api_requires_series_key",
+      "evidence": "financial_macro_observation",
+      "payload": "economic and financial time series",
+      "fit": "macro indicators/rates, not complete tradable asset prices or transaction costs",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "29",
+      "source_id": "or_library",
+      "dataset": "OR-Library benchmark instances",
+      "url": "https://www.brunel.ac.uk/~mastjjb/jeb/orlib/",
+      "landing_url": "https://www.brunel.ac.uk/~mastjjb/jeb/orlib/",
+      "access": "public_benchmark_catalog_landing_page",
+      "evidence": "benchmark_instance",
+      "payload": "routing/operations-research benchmark instances",
+      "fit": "valid for algorithmic validation, not actual live logistics flows",
+      "priority": "P0",
+      "large": false
+    },
+    {
+      "domain_id": "30",
+      "source_id": "open_power_system",
+      "dataset": "Open Power System Data — 30-minute series (shared with domain 20)",
+      "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_30min_singleindex.csv",
+      "landing_url": "https://data.open-power-system-data.org/time_series/",
+      "access": "public_download",
+      "evidence": "observational",
+      "payload": "load, generation and price series for European power systems",
+      "fit": "historical grid/energy infrastructure benchmark; not current live plant telemetry",
+      "priority": "P0",
+      "large": false
+    }
+  ],
+  "global_rules": [
+    "Store original downloaded bytes unchanged under data/raw/<domain>/<source>/<dataset>/.",
+    "Store SHA-256, byte size, retrieval timestamp, source URL, license and response metadata.",
+    "Never classify simulation/synthetic/predicted/literature metadata as experimental measurements.",
+    "A listed source or API catalogue entry is not evidence that the data has been collected.",
+    "No restricted or controlled dataset is downloaded without user-provided authorization/token.",
+    "Do not create or inspect validation holdout datasets during discovery; freeze discovery output first."
+  ],
+  "unassigned_general_sources": [
+    {
+      "source_id": "openalex",
+      "name": "OpenAlex — métadonnées scientifiques ouvertes",
+      "official_url": "https://openalex.org",
+      "api_url": "https://api.openalex.org/works",
+      "status": "available",
+      "access_type": "rest_api",
+      "connector": "generic_rest",
+      "license": "CC0",
+      "notes": "OpenAlex API — oeuvres scientifiques (articles, DOI, citations). Gratuit sans clé."
+    },
+    {
+      "source_id": "pubchem",
+      "name": "PubChem — propriétés moléculaires de référence",
+      "official_url": "https://pubchem.ncbi.nlm.nih.gov",
+      "api_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name",
+      "status": "available",
+      "access_type": "rest_api",
+      "connector": "generic_rest",
+      "license": "Public Domain",
+      "notes": "PubChem PUG REST — propriétés moléculaires de référence officiels (formule, masse, SMILES, XLogP...). Requête: /name/{nom}/property/{props}/JSON"
+    }
+  ]
+}

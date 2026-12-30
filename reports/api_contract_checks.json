@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-30T19:47:15.307682+00:00",
+  "mode": "read_only_search_no_download",
+  "checks": [
+    {
+      "source_id": "nasa_ntrs",
+      "domain_id": "05",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 10,
+      "message": "Search completed: 10 results (10 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:46:53.013632+00:00"
+    },
+    {
+      "source_id": "uniprot",
+      "domain_id": "10",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 10,
+      "message": "Search completed: 10 results (10 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:46:53.867539+00:00"
+    },
+    {
+      "source_id": "nci_gdc",
+      "domain_id": "11",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 10,
+      "message": "Search completed: 10 results (10 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:46:55.066644+00:00"
+    },
+    {
+      "source_id": "who_data",
+      "domain_id": "16",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 3099,
+      "message": "Search completed: 3099 results (3099 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:46:55.541870+00:00"
+    },
+    {
+      "source_id": "world_bank",
+      "domain_id": "16",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 2,
+      "message": "Search completed: 2 results (2 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:46:55.875130+00:00"
+    },
+    {
+      "source_id": "usgs_water",
+      "domain_id": "22",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 1,
+      "message": "Search completed: 1 results (1 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:06.824459+00:00"
+    },
+    {
+      "source_id": "nist_nvd",
+      "domain_id": "25",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 2000,
+      "message": "Search completed: 2000 results (2000 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:09.610832+00:00"
+    },
+    {
+      "source_id": "cve",
+      "domain_id": "25",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 1,
+      "message": "Search completed: 1 results (1 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:10.039872+00:00"
+    },
+    {
+      "source_id": "un_comtrade",
+      "domain_id": "29",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 500,
+      "message": "Search completed: 500 results (500 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:11.570349+00:00"
+    },
+    {
+      "source_id": "openalex",
+      "domain_id": "00",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 10,
+      "message": "Search completed: 10 results (10 unique IDs) across 1 pages [page_size]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:12.962850+00:00"
+    },
+    {
+      "source_id": "pubchem",
+      "domain_id": "00",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 1,
+      "message": "Search completed: 1 results (1 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:13.994615+00:00"
+    },
+    {
+      "source_id": "uci_ml",
+      "domain_id": "04",
+      "success": true,
+      "transport_success": true,
+      "format_valid": true,
+      "records_observed": 1,
+      "message": "Search completed: 1 results (1 unique IDs) across 1 pages [none]",
+      "error": null,
+      "checked_at": "2026-12-30T19:47:15.305914+00:00"
+    }
+  ],
+  "verified_api": 12,
+  "failed": 0
+}
