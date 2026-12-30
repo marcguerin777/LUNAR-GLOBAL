@@ -4,7 +4,7 @@
 .venv/
 venv/
 env/
-__.pycache__/
+__pycache__/
 *.py[cod]
 *$py.class
 *.so
