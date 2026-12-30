@@ -1,19 +1,18 @@
 """Sécurité des téléchargements et traitements de fichiers — section 11.
 
-Points obligatoires :
-- Vérification HTTPS/TLS
-- Gestion correcte des redirections
-- Blocage des destinations réseau locales ou privées non autorisées
-- Limitation des tailles de téléchargement et de décompression
-- Protection contre les chemins malveillants (path traversal)
-- Nettoyage des fichiers incomplets
-- Aucun secret dans les logs
+Renforcé (phase 2, partie F de la revue) :
+- Résolution DNS pour bloquer les IP privées réelles
+- Refus de HTTP (HTTPS forcé sauf allowlist explicite)
+- Validation des redirections (chaque destination revalidée)
+- Isolation ZIP avec commonpath (pas startswith)
+- Limite de volume global appliquée à tous les téléchargements
 """
 
 from __future__ import annotations
 
 import re
 import shutil
+import socket
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -23,13 +22,12 @@ import structlog
 
 logger = structlog.get_logger()
 
-# Plages d'adresses IP privées/locales à bloquer par défaut
 BLOCKED_HOSTS = {
     "localhost",
     "127.0.0.1",
     "0.0.0.0",
     "::1",
-    "169.254.169.254",  # Métadonnées cloud
+    "169.254.169.254",
 }
 
 BLOCKED_IP_PREFIXES = (
@@ -38,8 +36,25 @@ BLOCKED_IP_PREFIXES = (
 )
 
 
+def _is_private_ip(ip: str) -> bool:
+    """Vérifie si une IP est dans une plage privée/locale."""
+    try:
+        import ipaddress
+        addr = ipaddress.ip_address(ip)
+        return addr.is_private or addr.is_loopback or addr.is_link_local
+    except ValueError:
+        return any(ip.startswith(p) for p in BLOCKED_IP_PREFIXES)
+
+
 class DownloadSecurityManager:
-    """Gestionnaire de sécurité pour les téléchargements (section 11)."""
+    """Gestionnaire de sécurité pour les téléchargements (section 11).
+
+    Renforcé phase 2 :
+    - Résolution DNS pour bloquer les IP privées réelles
+    - HTTPS forcé (HTTP refusé sauf allowlist explicite)
+    - Validation des redirections
+    - Isolation ZIP avec commonpath
+    """
 
     def __init__(
         self,
@@ -48,44 +63,71 @@ class DownloadSecurityManager:
         max_decompression_ratio: int = 100,
         allowed_domains: list[str] | None = None,
         blocked_domains: list[str] | None = None,
+        enforce_https: bool = True,
     ):
         self.max_file_size_bytes = max_file_size_mb * 1024 * 1024
         self.max_total_volume_bytes = max_total_volume_mb * 1024 * 1024
         self.max_decompression_ratio = max_decompression_ratio
         self.allowed_domains = set(allowed_domains or [])
         self.blocked_domains = set(blocked_domains or []) | BLOCKED_HOSTS
+        self.enforce_https = enforce_https
         self.logger = logger.bind(component="DownloadSecurityManager")
         self._total_downloaded = 0
 
-    def validate_url(self, url: str) -> dict[str, Any]:
-        """Valide une URL avant téléchargement (section 11).
+    def _resolve_and_check_ip(self, host: str) -> dict[str, Any]:
+        """Résout le DNS et vérifie que l'IP réelle n'est pas privée."""
+        try:
+            infos = socket.getaddrinfo(host, None)
+            for info in infos:
+                ip = info[4][0]
+                if _is_private_ip(ip):
+                    return {
+                        "valid": False,
+                        "error": f"Host {host} resolves to private IP {ip}",
+                    }
+            return {"valid": True}
+        except (socket.gaierror, OSError):
+            self.logger.warning("DNS resolution failed", host=host)
+            return {"valid": True, "warning": "DNS resolution failed"}
 
-        Bloque les destinations locales/privées non autorisées.
+    def validate_url(self, url: str, is_redirect: bool = False) -> dict[str, Any]:
+        """Valide une URL avant téléchargement (section 11, partie F).
+
+        Renforcé :
+        - HTTPS forcé (HTTP refusé sauf allowlist explicite)
+        - Résolution DNS pour bloquer les IP privées réelles
+        - is_redirect : marque les URLs de redirection (revalidation)
         """
         parsed = urlparse(url)
         host = parsed.hostname or ""
 
-        # Vérifier le schéma
-        if parsed.scheme not in ("http", "https"):
+        # Schéma : HTTPS forcé sauf allowlist explicite
+        if parsed.scheme == "http" and self.enforce_https:
+            if not self.allowed_domains or host not in self.allowed_domains:
+                return {
+                    "valid": False,
+                    "error": f"HTTP not allowed (HTTPS required): {url}",
+                }
+        elif parsed.scheme not in ("http", "https"):
             return {"valid": False, "error": f"Invalid scheme: {parsed.scheme}"}
-
-        # Forcer HTTPS sauf si explicitement autorisé
-        if parsed.scheme == "http" and self.allowed_domains:
-            if host not in self.allowed_domains:
-                self.logger.warning("HTTP request to non-allowed domain", host=host)
 
         # Bloquer les domaines interdits
         if host in self.blocked_domains:
             return {"valid": False, "error": f"Blocked host: {host}"}
 
-        # Bloquer les IP privées
+        # Bloquer les IP privées textuelles
         for prefix in BLOCKED_IP_PREFIXES:
             if host.startswith(prefix):
-                return {"valid": False, "error": f"Blocked private IP range: {host}"}
+                return {"valid": False, "error": f"Blocked private IP: {host}"}
+
+        # Résolution DNS pour bloquer les IP privées réelles
+        if host and not host.replace(".", "").isdigit():
+            dns_check = self._resolve_and_check_ip(host)
+            if not dns_check["valid"]:
+                return dns_check
 
         # Vérifier la liste blanche si configurée
-        if self.allowed_domains and host not in self.allowed_domains:
-            # Autoriser les sous-domaines
+        if self.allowed_domains:
             allowed = any(
                 host == d or host.endswith("." + d)
                 for d in self.allowed_domains
@@ -93,31 +135,26 @@ class DownloadSecurityManager:
             if not allowed:
                 return {"valid": False, "error": f"Domain not in allowlist: {host}"}
 
-        return {"valid": True, "host": host, "scheme": parsed.scheme}
+        return {"valid": True, "host": host, "scheme": parsed.scheme,
+                "is_redirect": is_redirect}
+
+    def validate_redirect(self, original_url: str, redirect_url: str) -> dict[str, Any]:
+        """Valide une redirection HTTP (partie F de la revue)."""
+        return self.validate_url(redirect_url, is_redirect=True)
 
     def sanitize_filename(self, filename: str) -> str:
-        """Assainit un nom de fichier distant (section 11).
-
-        Protège contre le path traversal et les caractères dangereux.
-        """
-        # Supprimer les chemin components
+        """Assainit un nom de fichier distant (section 11)."""
         filename = filename.replace("\\", "/").split("/")[-1]
-        # Supprimer les caractères dangereux
         filename = re.sub(r"[^a-zA-Z0-9._()\- ]", "_", filename)
-        # Bloquer les noms spéciaux
         if filename in ("", ".", "..", "CON", "PRN", "AUX", "NUL"):
             filename = "downloaded_file"
-        # Limiter la longueur
         if len(filename) > 200:
             name, ext = filename.rsplit(".", 1) if "." in filename else (filename, "")
             filename = name[:190] + ("." + ext if ext else "")
         return filename
 
     def check_download_size(self, content_length: int | None) -> dict[str, Any]:
-        """Vérifie la taille avant téléchargement.
-
-        Arrête immédiatement si la taille dépasse la limite.
-        """
+        """Vérifie la taille avant téléchargement."""
         if content_length is None:
             return {"allowed": True, "warning": "Unknown content length"}
 
@@ -147,14 +184,16 @@ class DownloadSecurityManager:
         self._total_downloaded = 0
 
     def safe_extract_zip(self, zip_path: str | Path, target_dir: str | Path) -> dict[str, Any]:
-        """Extrait une archive ZIP de manière sécurisée (section 11).
+        """Extrait une archive ZIP de manière sécurisée (partie F).
 
-        Protège contre les path traversal et limite le ratio de
-        décompression.
+        Utilise commonpath pour une isolation réelle des répertoires.
         """
+        import os
+
         zip_path = Path(zip_path)
         target_dir = Path(target_dir).resolve()
         target_dir.mkdir(parents=True, exist_ok=True)
+        target_str = str(target_dir)
 
         extracted = []
         total_uncompressed = 0
@@ -162,10 +201,16 @@ class DownloadSecurityManager:
         try:
             with zipfile.ZipFile(zip_path, "r") as zf:
                 for info in zf.infolist():
-                    # Bloquer les path traversal
                     member_path = (target_dir / info.filename).resolve()
-                    if not str(member_path).startswith(str(target_dir)):
-                        self.logger.error("Path traversal blocked",
+
+                    # Isolation réelle avec commonpath (pas startswith)
+                    try:
+                        if os.path.commonpath([target_str, str(member_path)]) != target_str:
+                            self.logger.error("Path traversal blocked",
+                                              filename=info.filename)
+                            continue
+                    except ValueError:
+                        self.logger.error("Path traversal blocked (drive)",
                                           filename=info.filename)
                         continue
 
@@ -203,17 +248,14 @@ class DownloadSecurityManager:
             return {"success": False, "error": str(e)}
 
     def cleanup_partial_download(self, file_path: str | Path) -> None:
-        """Supprime un téléchargement incomplet (section 11)."""
+        """Supprime un téléchargement incomplet."""
         path = Path(file_path)
         if path.exists():
             path.unlink()
             self.logger.info("Partial download cleaned", path=str(path))
 
     def redact_secrets(self, text: str) -> str:
-        """Masque les secrets dans les logs (section 11).
-
-        Remplace les valeurs de clés API, tokens, etc. par [REDACTED].
-        """
+        """Masque les secrets dans les logs."""
         patterns = [
             (r"(api[_-]?key|apikey|token|secret|password|passwd)\s*[:=]\s*['\"]?([^'\"\s,&]{8,})['\"]?",
              r"\1=[REDACTED]"),

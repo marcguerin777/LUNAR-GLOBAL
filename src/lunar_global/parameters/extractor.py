@@ -67,18 +67,19 @@ class ParameterExtractor:
                 aliases[alias.lower()] = param.name
         return aliases
     
-    def extract_from_file(self, file_path: str | Path, domain_id: str | None = None) -> list[dict[str, Any]]:
+    def extract_from_file(self, file_path: str | Path, domain_id: str | None = None, source_id: str | None = None) -> list[dict[str, Any]]:
         """Extrait les paramètres depuis un fichier de données.
         
         Args:
             file_path: Chemin vers le fichier
             domain_id: ID du domaine (optionnel)
+            source_id: ID de la source (optionnel)
         
         Returns:
             Liste des paramètres extraits
         """
         file_path = Path(file_path)
-        self.logger.info("Extracting parameters", file=str(file_path), domain_id=domain_id)
+        self.logger.info("Extracting parameters", file=str(file_path), domain_id=domain_id, source_id=source_id)
         
         parameters = []
         

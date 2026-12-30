@@ -272,10 +272,32 @@ class Orchestrator:
                                "ids_extracted": len(dataset_ids),
                                "results_count": results_count})
 
-        # Profil catalog : inventaire des métadonnées, pas de téléchargement
-        # MORE : examine même les sources catalog_only pour l'inventaire
+        # Profil catalog : inventaire ENRICHI avec métadonnées individuelles
+        # (partie E de la revue). Ne télécharge PAS les fichiers, mais
+        # récupère les métadonnées de chaque dataset découvert.
         if profile_cfg["metadata_only"]:
-            cycle["final_status"] = "datasets_discovered"
+            if dataset_ids:
+                max_meta = min(len(dataset_ids), 10)  # Limiter le catalog
+                for dataset_id in dataset_ids[:max_meta]:
+                    try:
+                        meta_result = collector.fetch_metadata(dataset_id)
+                        if meta_result.success:
+                            cycle["metadata_fetched"] += 1
+                            cycle["steps"].append({
+                                "step": "catalog_metadata", "dataset_id": dataset_id,
+                                "status": "completed",
+                            })
+                        else:
+                            cycle["steps"].append({
+                                "step": "catalog_metadata", "dataset_id": dataset_id,
+                                "status": "failed", "error": meta_result.message,
+                            })
+                    except Exception as e:
+                        cycle["steps"].append({
+                            "step": "catalog_metadata", "dataset_id": dataset_id,
+                            "status": "failed", "error": str(e),
+                        })
+            cycle["final_status"] = "catalog_completed"
             return cycle
 
         if not dataset_ids:
@@ -524,7 +546,17 @@ class Orchestrator:
                     if file_path.is_file() and file_path.suffix.lower() in (
                         ".csv", ".tsv", ".json", ".jsonl", ".xlsx", ".parquet"
                     ):
-                        params = self.parameter_extractor.extract_from_file(file_path)
+                        # Extraire domain_id et source_id depuis le chemin relatif
+                        # Structure : raw_dir/domain_id/source_id/fichier
+                        rel_path = file_path.relative_to(raw_dir)
+                        path_parts = rel_path.parts
+                        domain_id = path_parts[0] if len(path_parts) > 0 else "unknown"
+                        source_id = path_parts[1] if len(path_parts) > 1 else "unknown"
+                        params = self.parameter_extractor.extract_from_file(
+                            file_path,
+                            domain_id=domain_id,
+                            source_id=source_id,
+                        )
                         for param in params:
                             self.parameter_dictionary.add_parameter(param)
                             extracted_parameters += 1
@@ -568,9 +600,10 @@ class Orchestrator:
 
             checks = {
                 "sources_registered": stats.get("total_sources", 0) > 0,
-                "datasets_indexed": total_files >= 0 and downloaded >= 0,
-                "files_on_disk_match_index": raw_files_on_disk >= total_files,
+                "datasets_indexed": total_files > 0,
+                "files_on_disk_match_index": raw_files_on_disk >= total_files and total_files > 0,
                 "corpus_not_empty": downloaded > 0 or total_files > 0,
+                "downloaded_datasets_present": downloaded > 0,
             }
 
             all_passed = all(checks.values())

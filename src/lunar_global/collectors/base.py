@@ -116,6 +116,57 @@ class BaseCollector(ABC):
         if hasattr(self, "client"):
             self.client.close()
 
+    # --- Normalisation des réponses (interface uniforme) ---
+
+    def _normalize_search_result(self, raw_data: Any,
+                                  id_extractor: callable = None) -> dict[str, Any]:
+        """Normalise une réponse de search au format uniforme.
+
+        Tous les collecteurs doivent retourner data avec :
+        - results : liste des items bruts
+        - dataset_ids : liste des IDs extraits
+        - total : nombre total (si connu)
+        - pages_fetched : nombre de pages (si pagination)
+
+        Args:
+            raw_data : données brutes de l'API
+            id_extractor : fonction(item) -> str | None pour extraire les IDs
+        """
+        results = raw_data if isinstance(raw_data, list) else [raw_data]
+        dataset_ids = []
+        if id_extractor:
+            for item in results:
+                item_id = id_extractor(item)
+                if item_id:
+                    dataset_ids.append(str(item_id))
+        return {
+            "results": results,
+            "dataset_ids": dataset_ids,
+            "total": len(results),
+            "pages_fetched": 1,
+            "raw": raw_data,
+        }
+
+    def _normalize_download_result(self, file_path: str | Path,
+                                    file_size: int, sha256: str,
+                                    dataset_id: str) -> dict[str, Any]:
+        """Normalise une réponse de download au format uniforme.
+
+        Tous les collecteurs doivent retourner data avec :
+        - file_path : chemin unique du fichier principal
+        - file_size : taille en octets
+        - sha256 : empreinte SHA-256
+        - dataset_id : identifiant du dataset
+        - status : hashed
+        """
+        return {
+            "dataset_id": dataset_id,
+            "file_path": str(file_path),
+            "file_size": file_size,
+            "sha256": sha256,
+            "status": "hashed",
+        }
+
     # --- Interface abstraite ---
 
     @abstractmethod

@@ -31,7 +31,8 @@ class MaterialsProjectCollector(BaseCollector):
         self.logger = logger.bind(collector="MaterialsProjectCollector", source_id=source.source_id)
         self.api_key = config.get_env_key(type("obj", (), {"environment_key": "MATERIALS_PROJECT_API_KEY"})())
     
-    def search(self, query: dict[str, Any] | None = None) -> CollectionResult:
+    def search(self, query: dict[str, Any] | None = None,
+               max_pages: int | None = None) -> CollectionResult:
         """Recherche dans Materials Project.
         
         Args:
@@ -124,7 +125,8 @@ class MaterialsProjectCollector(BaseCollector):
                 error=e,
             )
     
-    def download(self, dataset_id: str, output_dir: str | Path) -> CollectionResult:
+    def download(self, dataset_id: str, output_dir: str | Path,
+                 metadata: dict[str, Any] | None = None) -> CollectionResult:
         """Télécharge les données d'un matériau.
         
         Args:
@@ -135,7 +137,8 @@ class MaterialsProjectCollector(BaseCollector):
             Résultat du téléchargement
         """
         output_path = Path(output_dir)
-        output_path.mkdir(parents=True, exist_ok=True)
+        source_dir = output_path / self.source.domain_id / self.source.source_id
+        source_dir.mkdir(parents=True, exist_ok=True)
         
         try:
             metadata_result = self.fetch_metadata(dataset_id)
@@ -146,7 +149,7 @@ class MaterialsProjectCollector(BaseCollector):
             
             # Sauvegarder les métadonnées en JSON
             filename = f"materials_{dataset_id}.json"
-            file_path = output_path / filename
+            file_path = source_dir / filename
             
             import json
             with open(file_path, "w", encoding="utf-8") as f:

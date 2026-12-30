@@ -30,7 +30,8 @@ class RCSBCollector(BaseCollector):
         super().__init__(config, database, provenance, source)
         self.logger = logger.bind(collector="RCSBCollector", source_id=source.source_id)
     
-    def search(self, query: dict[str, Any] | None = None) -> CollectionResult:
+    def search(self, query: dict[str, Any] | None = None,
+               max_pages: int | None = None) -> CollectionResult:
         """Recherche dans RCSB PDB.
         
         Args:
@@ -120,7 +121,8 @@ class RCSBCollector(BaseCollector):
                 error=e,
             )
     
-    def download(self, dataset_id: str, output_dir: str | Path) -> CollectionResult:
+    def download(self, dataset_id: str, output_dir: str | Path,
+                 metadata: dict[str, Any] | None = None) -> CollectionResult:
         """Télécharge une structure PDB.
         
         Args:
@@ -131,12 +133,13 @@ class RCSBCollector(BaseCollector):
             Résultat du téléchargement
         """
         output_path = Path(output_dir)
-        output_path.mkdir(parents=True, exist_ok=True)
+        source_dir = output_path / self.source.domain_id / self.source.source_id
+        source_dir.mkdir(parents=True, exist_ok=True)
         
         try:
             # Télécharger le fichier PDB
             url = f"https://files.rcsb.org/download/{dataset_id.upper()}.pdb"
-            file_path = output_path / f"{dataset_id.upper()}.pdb"
+            file_path = source_dir / f"{dataset_id.upper()}.pdb"
             
             file_metadata = self._download_file(url, file_path)
             

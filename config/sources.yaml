@@ -591,7 +591,7 @@ sources:
   response_config:
     results_path: esearchresult.idlist
     id_field: '0'
-    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={id}&retmode=json
+    metadata_endpoint: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=gds&id={id}&retmode=json
     pagination:
       strategy: offset_limit
       offset_param: retstart
@@ -766,10 +766,9 @@ sources:
     download_url_field: protocolSection.identificationModule.nctId
     name_field: protocolSection.identificationModule.briefTitle
     pagination:
-      strategy: page_size
-      page_param: pageSize
-      size_param: pageSize
-      total_path: totalCount
+      strategy: next_page_token
+      token_param: pageToken
+      next_token_path: nextPageToken
       page_size: 10
       max_pages: 5
     auth_type: none

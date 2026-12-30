@@ -31,7 +31,8 @@ class FREDCollector(BaseCollector):
         self.logger = logger.bind(collector="FREDCollector", source_id=source.source_id)
         self.api_key = config.get_env_key(type("obj", (), {"environment_key": "FRED_API_KEY"})())
     
-    def search(self, query: dict[str, Any] | None = None) -> CollectionResult:
+    def search(self, query: dict[str, Any] | None = None,
+               max_pages: int | None = None) -> CollectionResult:
         """Recherche dans FRED.
         
         Args:
@@ -127,7 +128,8 @@ class FREDCollector(BaseCollector):
                 error=e,
             )
     
-    def download(self, dataset_id: str, output_dir: str | Path) -> CollectionResult:
+    def download(self, dataset_id: str, output_dir: str | Path,
+                 metadata: dict[str, Any] | None = None) -> CollectionResult:
         """Télécharge les données d'une série.
         
         Args:
@@ -138,7 +140,8 @@ class FREDCollector(BaseCollector):
             Résultat du téléchargement
         """
         output_path = Path(output_dir)
-        output_path.mkdir(parents=True, exist_ok=True)
+        source_dir = output_path / self.source.domain_id / self.source.source_id
+        source_dir.mkdir(parents=True, exist_ok=True)
         
         if not self.api_key:
             return CollectionResult(
@@ -160,7 +163,7 @@ class FREDCollector(BaseCollector):
             # Sauvegarder en JSON
             import json
             filename = f"fred_{dataset_id}.json"
-            file_path = output_path / filename
+            file_path = source_dir / filename
             
             with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
