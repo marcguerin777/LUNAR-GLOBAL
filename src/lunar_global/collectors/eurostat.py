@@ -19,9 +19,14 @@ logger = structlog.get_logger()
 
 
 class EurostatCollector(BaseCollector):
-    """Collecteur pour l'API Eurostat (données statistiques de l'UE)."""
+    """Collecteur pour l'API Eurostat (données statistiques de l'UE).
 
-    BASE_URL = "https://ec.europa.eu/eurostat/api"
+    Validation réelle : la route de données est
+    /api/dissemination/statistics/1.0/data/{dataset} (avec /dissemination/).
+    L'URL sans /dissemination/ retourne 404.
+    """
+
+    BASE_URL = "https://ec.europa.eu/eurostat/api/dissemination"
 
     def __init__(
         self,

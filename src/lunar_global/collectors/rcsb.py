@@ -68,17 +68,30 @@ class RCSBCollector(BaseCollector):
             pages_fetched = 0
             total_count = 0
 
+            # Validation réelle (2026) : le Search API v2 exige le service
+            # "full_text" avec "value" pour une recherche textuelle.
+            # "text" avec operator est rejeté (HTTP 400 schema validation).
+            term = query.get("term", "*")
+            if term == "*" or not term:
+                terminal_query: dict[str, Any] = {
+                    "type": "terminal",
+                    "service": "full_text",
+                    "parameters": {"value": "*"},
+                }
+            else:
+                terminal_query = {
+                    "type": "terminal",
+                    "service": "full_text",
+                    "parameters": {"value": term},
+                }
+            # Permet de fournir un query RCSB complet personnalisé
+            if query.get("search_query"):
+                terminal_query = query["search_query"]
+
             for page in range(max_pages):
                 start = page * rows
                 search_query = {
-                    "query": {
-                        "type": "terminal",
-                        "service": "text",
-                        "parameters": {
-                            "value": query.get("term", "*"),
-                            "operator": "contains_phrase",
-                        },
-                    },
+                    "query": terminal_query,
                     "return_type": "entry",
                     "request_options": {
                         "paginate": {"start": start, "rows": rows},
