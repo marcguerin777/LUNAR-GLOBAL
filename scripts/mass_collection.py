@@ -28,7 +28,7 @@ import yaml
 
 from lunar_global.hashing import calculate_sha256
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 TMP = Path(tempfile.mkdtemp(prefix="lunar_mass_"))
 RAW = TMP / "raw"
 RAW.mkdir(parents=True, exist_ok=True)

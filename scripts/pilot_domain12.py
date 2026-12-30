@@ -29,7 +29,7 @@ from lunar_global.hashing import calculate_sha256
 from lunar_global.validation.domain_criteria import ClinicalTrialsValidator
 from lunar_global.collectors.clinical_trials import ClinicalTrialsCollector
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 
 # Paramètres déclarés dans domains.yaml pour le domaine 12
 DECLARED_PARAMETERS_12 = [

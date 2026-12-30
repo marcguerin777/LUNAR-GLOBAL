@@ -179,69 +179,53 @@ python run_all.py all
 ## Structure du projet
 
 ```
-lunar_global_data_engine/
+LUNAR-GLOBAL/
 ├── README.md                 # Ce fichier
+├── GROK_PROMPT.md            # Prompt d'exécution pour Grok (voir section Grok)
+├── SPEC_DOMAINS.md           # Specification complète des 30 domaines
+├── run_all.py                # Point d'entrée principal (CLI orchestrateur)
 ├── pyproject.toml            # Configuration du package Python
-├── requirements.txt          # Dépendances
-├── run_all.py                # Point d'entrée principal (CLI)
-├── .env.example              # Exemple de configuration d'environnement
-├── .gitignore                # Fichiers à ignorer par git
-├── config/                   # Fichiers de configuration YAML
+├── config/                   # Configuration YAML
 │   ├── settings.yaml         # Configuration générale
-│   ├── domains.yaml          # Les 30 domaines scientifiques
-│   ├── sources.yaml          # Registre des sources de données
+│   ├── domains.yaml          # 30 domaines (+ research_goals, validation_method,
+│   │                         #   distinctions_required)
+│   ├── sources.yaml          # Registre des sources (119 entrées)
 │   ├── parameters.yaml       # Dictionnaire initial des paramètres
 │   ├── criteria.yaml         # Critères de performance
 │   └── lunar_adapter.yaml    # Configuration de l'adaptateur LUNAR
-├── src/
-│   └── lunar_global/         # Code source principal
-│       ├── __init__.py
-│       ├── orchestrator.py   # Orchestrateur principal
-│       ├── configuration.py  # Gestion de la configuration
-│       ├── database.py       # Base de données SQLite
-│       ├── logging_config.py # Configuration des logs
-│       ├── checkpoint.py     # Gestion des checkpoints
-│       ├── provenance.py     # Traçabilité des données
-│       ├── hashing.py        # Calcul SHA-256
-│       ├── collectors/       # Collecteurs de données
-│       │   ├── base.py       # Classe de base
-│       │   ├── generic_rest.py
-│       │   ├── ncbi.py
-│       │   ├── rcsb.py
-│       │   ├── zenodo.py
-│       │   ├── materials_project.py
-│       │   ├── clinical_trials.py
-│       │   ├── fred.py
-│       │   └── registry.py   # Registre des collecteurs
-│       ├── parsers/          # Parseurs de fichiers
-│       ├── parameters/       # Extraction des paramètres
-│       ├── validation/       # Validation des données
-│       ├── packaging/        # Création de paquets
-│       ├── handoff/          # Transmission à LUNAR OS
-│       └── reporting/        # Génération de rapports
-├── data/                     # Données collectées
-│   ├── cache/
-│   ├── raw/                  # Données brutes
-│   ├── normalized/           # Données normalisées
-│   ├── metadata/             # Métadonnées
-│   ├── discovery/            # Données de découverte
-│   └── validation_holdout/   # Données de validation
-├── exports/                  # Paquets exportés
-│   ├── LUNAR_GLOBAL_INPUT/   # Paquet pour LUNAR OS
-│   └── VALIDATION_HOLDOUT/   # Données de validation
-├── reports/                  # Rapports générés
-├── logs/                     # Fichiers de journal
-├── state/                    # État et checkpoints
-└── tests/                    # Suite de tests
-    ├── test_configuration.py
-    ├── test_collectors.py
-    ├── test_database.py
-    ├── test_hashing.py
-    ├── test_parameters.py
-    ├── test_units.py
-    ├── test_integrity.py
-    ├── test_manifest.py
-    └── test_exporter.py
+├── src/lunar_global/         # Code source principal
+│   ├── orchestrator.py       # Orchestrateur (plan→collect→package→report)
+│   ├── configuration.py      # Modèles Pydantic (Domain, Source, …)
+│   ├── database.py           # SQLite (clés composites, migration)
+│   ├── collectors/           # Collecteurs (generic_rest, ncbi, rcsb,
+│   │                         #   zenodo, clinical_trials, … + registry)
+│   ├── validation/           # Validation sécurité + domain_criteria.py
+│   │                         #   (validateurs stricts par source)
+│   ├── parameters/           # Extraction des paramètres et unités
+│   ├── packaging/            # Paquet LUNAR OS
+│   ├── handoff/              # Transmission à LUNAR OS
+│   └── reporting/            # Rapports + brief Grok
+├── scripts/                  # Scripts de pilotes et collecte massive
+│   ├── pilot_domain.py       # Pilote générique (collecte→validation→paquet)
+│   ├── pilot_domain12.py     # Pilote ClinicalTrials (domaine 12)
+│   ├── pilot_domain25.py     # Pilote CISA KEV (domaine 25)
+│   ├── pilot_uci.py          # Pilote UCI ML (métadonnées + CSV brut)
+│   ├── reference_data.py     # Données de référence PubChem
+│   ├── mass_collection.py    # Collecte massive parallèle (volume brut)
+│   ├── apply_lot_c.py        # Application de la configuration sources
+│   └── audit_sources*.py     # Audits d'accessibilité des sources
+├── reports/                  # Rapports versionnés (Markdown)
+│   ├── PILOT_REPORT_01..30.md# Rapports de pilotes par domaine
+│   ├── PILOT_UCI_9.md        # Pilote UCI (données brutes CSV)
+│   ├── REFERENCE_DATA.md     # Données de référence PubChem
+│   ├── MASS_COLLECTION.md    # Volume de collecte massive
+│   ├── CORPUS_PROGRESS.md    # Progression honnête du corpus
+│   └── …                     # (JSON runtime ignorés par git)
+├── tests/                    # Suite de tests (265 tests)
+├── data/                     # Données collectées (runtime, ignoré)
+├── exports/                  # Paquets exportés (runtime, ignoré)
+├── logs/                     # Journaux (runtime, ignoré)
+└── state/                    # Checkpoints (runtime, ignoré)
 ```
 
 ## Tests
@@ -378,6 +362,31 @@ Le rapport inclut :
 - Statut de l'archive LUNAR
 - Statut de la transmission
 
+## Pour Grok
+
+Le fichier [`GROK_PROMPT.md`](GROK_PROMPT.md) contient le prompt
+d'exécution prêt à copier dans une session Grok. Pour l'utiliser :
+
+1. Lancer la chaîne de production des rapports :
+
+   ```bash
+   python run_all.py all --profile sample
+   # ou au minimum : python run_all.py package && python run_all.py report
+   ```
+
+2. `run_all.py report` génère les fichiers JSON lus par Grok dans
+   `reports/` :
+   - `grok_brief.json` — résumé compact de la mission
+   - `domain_coverage.json` — couverture réelle des 30 domaines
+   - `mission_summary.json` — statistiques globales
+   - `lunar_package_status.json` — statut du paquet LUNAR
+   - `collection_errors.json` — sources nécessitant une action manuelle
+
+3. Copier le contenu de `GROK_PROMPT.md` dans la session Grok.
+
+> Grok ne lit pas les données brutes : il vérifie le paquet, le statut
+> de transmission et organise le handoff à LUNAR OS.
+
 ## Dépannage
 
 ### Erreur : "Configuration file not found"
@@ -422,4 +431,4 @@ Ce projet s'inscrit dans l'écosystème LUNAR OS pour la fusion scientifique glo
 
 **Version** : 1.0.0
 **Python requis** : 3.11+
-**Dernière mise à jour** : 2024
+**Dernière mise à jour** : 2026-12-30

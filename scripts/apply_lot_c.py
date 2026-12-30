@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 PATH = REPO / "config" / "sources.yaml"
 
 data = yaml.safe_load(PATH.read_text())

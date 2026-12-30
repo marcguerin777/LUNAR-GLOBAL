@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 
 CANDIDATES = {
     # Domaines SANS source — candidates à valider

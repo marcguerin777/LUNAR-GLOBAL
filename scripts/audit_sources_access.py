@@ -12,7 +12,7 @@ from pathlib import Path
 import httpx
 import yaml
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 
 # Endpoints de test spécifiques quand connus (racine sinon)
 TEST_URLS = {

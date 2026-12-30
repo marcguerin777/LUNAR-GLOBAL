@@ -32,7 +32,7 @@ import yaml
 
 from lunar_global.hashing import calculate_sha256
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 
 # Propriétés moleculaires de référence à collecter par composé.
 PROPERTIES = "MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,XLogP,IUPACName"

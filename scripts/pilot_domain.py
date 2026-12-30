@@ -32,7 +32,7 @@ from lunar_global.validation.domain_criteria import (
     GenericRecordsValidator, get_domain_validator,
 )
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 
 # Queries de recherche par domaine (adaptées à chaque API)
 DOMAIN_QUERIES = {

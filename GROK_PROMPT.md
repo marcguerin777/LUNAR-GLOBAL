@@ -81,8 +81,11 @@ Ne les export JAMAIS dans le paquet de découverte.
 
 ## Actions manuelles actuelles (à vérifier avant transmission)
 
-D'après `reports/grok_brief.json` :
-- 7 sources nécessitent une clé API (variables d'environnement)
-- 42 sources sont en catalog_only (nécessitent une vérification ou un téléchargement manuel)
-- 2 sources sont restricted (GISAID, TCGA)
+État de `config/sources.yaml` (119 sources) au 2026-12-30 — les valeurs
+à jour sont dans `reports/grok_brief.json` et
+`reports/collection_errors.json` après `python run_all.py report` :
+- 31 sources `available` (collectables par API sans clé)
+- 7 sources `authentication_required` (clés API en variables d'environnement)
+- 79 sources `catalog_only` (portails web, téléchargement manuel)
+- 2 sources `restricted` (GISAID, TCGA)
 - La transmission LUNAR n'est PAS configurée par défaut

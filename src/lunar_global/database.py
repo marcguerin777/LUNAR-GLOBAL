@@ -463,5 +463,40 @@ class Database:
             
             cursor = conn.execute("SELECT COUNT(*) as count FROM parameters")
             stats["total_parameters"] = cursor.fetchone()["count"]
-            
+
             return stats
+
+    def get_domain_coverage(self) -> list[dict[str, Any]]:
+        """Couverture réelle par domaine : sources, datasets, fichiers,
+        paramètres enregistrés en base."""
+        coverage = []
+        with self.get_connection() as conn:
+            cursor = conn.execute(
+                "SELECT domain_id, COUNT(*) as n FROM sources GROUP BY domain_id"
+            )
+            sources_by_domain = {r["domain_id"]: r["n"] for r in cursor.fetchall()}
+            cursor = conn.execute(
+                "SELECT domain_id, COUNT(*) as n, "
+                "SUM(CASE WHEN status = 'downloaded' THEN 1 ELSE 0 END) as downloaded "
+                "FROM datasets GROUP BY domain_id"
+            )
+            datasets_by_domain = {
+                r["domain_id"]: {"total": r["n"], "downloaded": r["downloaded"] or 0}
+                for r in cursor.fetchall()
+            }
+            cursor = conn.execute(
+                "SELECT domain_id, COUNT(*) as n FROM parameters GROUP BY domain_id"
+            )
+            params_by_domain = {r["domain_id"]: r["n"] for r in cursor.fetchall()}
+
+        all_domain_ids = set(sources_by_domain) | set(datasets_by_domain) | set(params_by_domain)
+        for domain_id in sorted(all_domain_ids):
+            ds = datasets_by_domain.get(domain_id, {"total": 0, "downloaded": 0})
+            coverage.append({
+                "domain_id": domain_id,
+                "sources_registered": sources_by_domain.get(domain_id, 0),
+                "datasets_total": ds["total"],
+                "datasets_downloaded": ds["downloaded"],
+                "parameters_registered": params_by_domain.get(domain_id, 0),
+            })
+        return coverage

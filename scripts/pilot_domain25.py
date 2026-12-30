@@ -32,7 +32,7 @@ from lunar_global.hashing import calculate_sha256
 from lunar_global.validation.security import DownloadSecurityManager
 from lunar_global.validation.domain_criteria import CisaKevValidator
 
-REPO = Path(__file__).parent
+REPO = Path(__file__).parent.parent  # racine du repo (scripts/ est un sous-dossier)
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 
 

@@ -876,7 +876,99 @@ class Orchestrator:
         with open(brief_path, "w", encoding="utf-8") as f:
             json.dump(brief, f, indent=2, ensure_ascii=False)
 
-        self.logger.info("Grok brief generated", path=str(brief_path))
+        # Fichiers complémentaires lus par GROK_PROMPT.md
+        domain_names = {d.id: d.name for d in self.config.domains}
+        coverage = self.db.get_domain_coverage()
+        domain_coverage = {
+            "generated_at": datetime.utcnow().isoformat(),
+            "domains": [
+                {
+                    "domain_id": c["domain_id"],
+                    "name": domain_names.get(c["domain_id"], c["domain_id"]),
+                    "sources_registered": c["sources_registered"],
+                    "datasets_total": c["datasets_total"],
+                    "datasets_downloaded": c["datasets_downloaded"],
+                    "parameters_registered": c["parameters_registered"],
+                }
+                for c in coverage
+            ],
+        }
+        # Inclure les domaines sans aucune donnée en base (couverture à zéro)
+        covered_ids = {c["domain_id"] for c in coverage}
+        for d in self.config.domains:
+            if d.id not in covered_ids:
+                domain_coverage["domains"].append({
+                    "domain_id": d.id, "name": d.name,
+                    "sources_registered": 0, "datasets_total": 0,
+                    "datasets_downloaded": 0, "parameters_registered": 0,
+                })
+        domain_coverage["domains"].sort(key=lambda x: x["domain_id"])
+        with open(reports_dir / "domain_coverage.json", "w", encoding="utf-8") as f:
+            json.dump(domain_coverage, f, indent=2, ensure_ascii=False)
+
+        mission_summary = {
+            "generated_at": datetime.utcnow().isoformat(),
+            "mission_id": brief["mission_id"],
+            "domains_total": len(self.config.domains),
+            "domains_with_data": stats.get("domains_represented", 0),
+            "sources": {
+                "total": stats.get("total_sources", 0),
+                "available": stats.get("available_sources", 0),
+                "authentication_required": stats.get("auth_required_sources", 0),
+                "catalog_only": stats.get("catalog_only_sources", 0),
+            },
+            "datasets": {
+                "total": stats.get("total_datasets", 0),
+                "downloaded": stats.get("downloaded_datasets", 0),
+            },
+            "files_indexed": stats.get("total_files", 0),
+            "total_size_bytes": stats.get("total_size_bytes", 0),
+            "parameters_extracted": stats.get("total_parameters", 0),
+        }
+        with open(reports_dir / "mission_summary.json", "w", encoding="utf-8") as f:
+            json.dump(mission_summary, f, indent=2, ensure_ascii=False)
+
+        package_dir = Path(self.config.settings.lunar_package_dir)
+        manifest = package_dir / "MANIFEST.json"
+        manifest_sha = package_dir / "MANIFEST.sha256"
+        zip_path = package_dir.with_suffix(".zip")
+        lunar_package_status = {
+            "generated_at": datetime.utcnow().isoformat(),
+            "package_dir": str(package_dir),
+            "exists": package_dir.exists(),
+            "manifest_exists": manifest.exists(),
+            "manifest_sha256_exists": manifest_sha.exists(),
+            "zip_exists": zip_path.exists(),
+            "zip_path": str(zip_path),
+            "transmission_configured": self.config.settings.transmission_enabled,
+        }
+        with open(reports_dir / "lunar_package_status.json", "w", encoding="utf-8") as f:
+            json.dump(lunar_package_status, f, indent=2, ensure_ascii=False)
+
+        collection_errors = {
+            "generated_at": datetime.utcnow().isoformat(),
+            "note": "Sources non collectables par API automatique (clé requise, "
+                    "catalogue seul, ou restreint). À traiter manuellement.",
+            "sources_requiring_action": [
+                {
+                    "source_id": s.source_id,
+                    "domain_id": s.domain_id,
+                    "status": s.status,
+                    "reason": (
+                        "authentication_required" if s.status == "authentication_required"
+                        else "catalog_only" if s.status == "catalog_only"
+                        else s.status
+                    ),
+                }
+                for s in self.config.sources
+                if s.status in ("authentication_required", "catalog_only", "restricted")
+            ],
+        }
+        with open(reports_dir / "collection_errors.json", "w", encoding="utf-8") as f:
+            json.dump(collection_errors, f, indent=2, ensure_ascii=False)
+
+        self.logger.info("Grok brief generated", path=str(brief_path),
+                         reports_dir=str(reports_dir))
         return brief_path
 
     def run_all(self, profile: str = "sample") -> dict[str, Any]:
