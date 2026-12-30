@@ -1564,6 +1564,108 @@ class OpenAlexValidator:
         }
 
 
+class PubChemValidator:
+    """Validateur PubChem — propriétés moléculaires de référence.
+
+    Utilisé pour collecter des VALEURS DE RÉFÉRENCE externes officielles
+    (critères métiers) : propriétés physico-chimiques moléculaires de
+    composés chimiques (PubChem PUG REST, Public Domain, NCBI).
+
+    Normes officiel PubChem :
+    - CID : entier positif (identifiant composé PubChem)
+    - MolecularFormula : formule chimique (ex: C6H6)
+    - MolecularWeight : nombre > 0 (g/mol)
+    - ConnectivitySMILES / CanonicalSMILES / IsomericSMILES : chaîne SMILES
+    - XLogP : nombre (coefficient de partage octanol/eau)
+    - IUPACName : nom IUPAC non-vide (quand demandé)
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} composés PubChem",
+        }
+        if not records:
+            return {
+                "validator": "PubChemValidator",
+                "domain_id": catalog.get("domain_id", "?"),
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun composé PubChem — validation impossible",
+            }
+        cids, bad_cid, bad_formula, bad_weight, bad_smiles, bad_xlogp = (
+            [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_cid.append(str(r)[:20]); continue
+            cid = r.get("CID")
+            cids.append(str(cid))
+            if not isinstance(cid, int) or cid <= 0:
+                bad_cid.append(str(cid))
+            formula = r.get("MolecularFormula", "")
+            if formula and not re.match(r"^([A-Z][a-z]?\d*)+$", str(formula)):
+                bad_formula.append(f"{cid}:{formula}")
+            weight = r.get("MolecularWeight")
+            if weight is not None:
+                try:
+                    if float(weight) <= 0:
+                        bad_weight.append(f"{cid}:{weight}")
+                except (ValueError, TypeError):
+                    bad_weight.append(f"{cid}:{weight}")
+            for f in ("ConnectivitySMILES", "CanonicalSMILES", "IsomericSMILES"):
+                smi = r.get(f)
+                if smi is not None and (not isinstance(smi, str) or not smi):
+                    bad_smiles.append(f"{cid}:{f}")
+            xlogp = r.get("XLogP")
+            if xlogp is not None:
+                try:
+                    float(xlogp)
+                except (ValueError, TypeError):
+                    bad_xlogp.append(f"{cid}:{xlogp}")
+        duplicates = len(cids) - len(set(cids))
+        checks["cid_format"] = {
+            "passed": len(bad_cid) == 0,
+            "details": f"{len(bad_cid)} CID invalides (entier > 0)",
+            "examples": bad_cid[:5],
+        }
+        checks["cid_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["molecular_formula_format"] = {
+            "passed": len(bad_formula) == 0,
+            "details": f"{len(bad_formula)} formules invalides",
+            "examples": bad_formula[:5],
+        }
+        checks["molecular_weight_positive"] = {
+            "passed": len(bad_weight) == 0,
+            "details": f"{len(bad_weight)} masses moléculaires invalides",
+            "examples": bad_weight[:5],
+        }
+        checks["smiles_format"] = {
+            "passed": len(bad_smiles) == 0,
+            "details": f"{len(bad_smiles)} SMILES invalides",
+            "examples": bad_smiles[:5],
+        }
+        checks["xlogp_numeric"] = {
+            "passed": len(bad_xlogp) == 0,
+            "details": f"{len(bad_xlogp)} XLogP non-numériques",
+            "examples": bad_xlogp[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "PubChemValidator",
+            "domain_id": catalog.get("domain_id", "?"),
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
 # Enregistrement des validateurs stricts par domaine
 DOMAIN_VALIDATORS["05"] = NasaNtrsValidator
 DOMAIN_VALIDATORS["10"] = RcsbPdbValidator
@@ -1609,5 +1711,7 @@ def get_domain_validator(domain_id: str, source_id: str | None = None):
             return WorldBankIndicatorDataValidator()
         if source_id == "openalex":
             return OpenAlexValidator()
+        if source_id == "pubchem":
+            return PubChemValidator()
     cls = DOMAIN_VALIDATORS.get(domain_id)
     return cls() if cls else None

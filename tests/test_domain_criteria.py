@@ -813,3 +813,78 @@ def test_openalex_empty_fails():
 def test_get_domain_validator_openalex():
     v = get_domain_validator("01", "openalex")
     assert v.__class__.__name__ == "OpenAlexValidator"
+
+
+# === Tests du validateur PubChem (données de référence) ===
+
+from lunar_global.validation.domain_criteria import PubChemValidator
+
+
+def _pubchemCompound():
+    return {
+        "CID": 2519,
+        "MolecularFormula": "C8H10N4O2",
+        "MolecularWeight": "194.19",
+        "CanonicalSMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+        "IsomericSMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+        "XLogP": -0.1,
+        "IUPACName": "1,3,7-trimethylpurine-2,6-dione",
+    }
+
+
+def test_pubchem_valid():
+    report = PubChemValidator().validate(
+        {"results": [_pubchemCompound()], "domain_id": "10"})
+    assert report["status"] == "passed"
+
+
+def test_pubchem_bad_cid_fails():
+    c = _pubchemCompound()
+    c["CID"] = -5
+    report = PubChemValidator().validate({"results": [c]})
+    assert "cid_format" in report["failed_checks"]
+
+
+def test_pubchem_duplicate_cid_fails():
+    report = PubChemValidator().validate(
+        {"results": [_pubchemCompound(), _pubchemCompound()]})
+    assert "cid_uniqueness" in report["failed_checks"]
+
+
+def test_pubchem_bad_formula_fails():
+    c = _pubchemCompound()
+    c["MolecularFormula"] = "not a formula!!"
+    report = PubChemValidator().validate({"results": [c]})
+    assert "molecular_formula_format" in report["failed_checks"]
+
+
+def test_pubchem_bad_weight_fails():
+    c = _pubchemCompound()
+    c["MolecularWeight"] = "-10"
+    report = PubChemValidator().validate({"results": [c]})
+    assert "molecular_weight_positive" in report["failed_checks"]
+
+
+def test_pubchem_bad_xlogp_fails():
+    c = _pubchemCompound()
+    c["XLogP"] = "not-a-number"
+    report = PubChemValidator().validate({"results": [c]})
+    assert "xlogp_numeric" in report["failed_checks"]
+
+
+def test_pubchem_null_optional_fields_ok():
+    c = _pubchemCompound()
+    c["XLogP"] = None
+    c["CanonicalSMILES"] = None
+    report = PubChemValidator().validate({"results": [c]})
+    assert report["status"] == "passed"
+
+
+def test_pubchem_empty_fails():
+    report = PubChemValidator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_get_domain_validator_pubchem():
+    v = get_domain_validator("02", "pubchem")
+    assert v.__class__.__name__ == "PubChemValidator"

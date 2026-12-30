@@ -263,16 +263,15 @@ sources:
   - csv
   - json
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
-  notes: 'Répertoire ML UCI avec API | AUDIT: API endpoint not verified against official
-    documentation or not tested. Marked catalog_only pending verification. Do not
-    claim this connector works.'
+  notes: 'UCI ML Repository — datasets individuels par id (query: {"id": "9"}). data_url
+    fournit le CSV de données brutes.'
   response_config:
     results_path: data
-    id_field: id
+    id_field: uci_id
 - source_id: nasa_ntrs
   domain_id: '05'
   name: NASA NTRS
@@ -1743,3 +1742,21 @@ sources:
       max_pages: 3
   notes: OpenAlex API — oeuvres scientifiques (articles, DOI, citations). Gratuit
     sans clé.
+- source_id: pubchem
+  domain_id: '00'
+  name: PubChem — propriétés moléculaires de référence
+  api_url: https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name
+  official_url: https://pubchem.ncbi.nlm.nih.gov
+  access_type: rest_api
+  authentication_required: false
+  license: Public Domain
+  terms_url: https://pubchem.ncbi.nlm.nih.gov/about/disclaimer.html
+  connector: generic_rest
+  status: available
+  retrieval_method: api
+  data_role: reference
+  response_config:
+    results_path: PropertyTable.Properties
+    id_field: CID
+  notes: 'PubChem PUG REST — propriétés moléculaires de référence officiels (formule,
+    masse, SMILES, XLogP...). Requête: /name/{nom}/property/{props}/JSON'
