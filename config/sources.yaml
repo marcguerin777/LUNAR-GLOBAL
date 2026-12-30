@@ -1598,7 +1598,7 @@ sources:
   domain_id: '28'
   name: World Bank — indicateurs chaînes de production
   official_url: https://data.worldbank.org/
-  api_url: https://api.worldbank.org/v2
+  api_url: https://api.worldbank.org/v2/indicator
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1616,4 +1616,4 @@ sources:
   notes: 'Ajoutée Lot C: API World Bank validée en réel (HTTP 200)'
   response_config:
     results_path: '1'
-    id_field: indicator.id
+    id_field: id

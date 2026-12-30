@@ -46,6 +46,8 @@ DOMAIN_QUERIES = {
     "05": {},
     "11": {"size": "10"},
     "18": {"per_page": "10", "format": "json"},
+    "26": {"per_page": "10", "format": "json"},
+    "28": {"per_page": "10", "format": "json"},
 }
 
 # Configuration des validateurs génériques par domaine (normes réelles)
@@ -87,6 +89,18 @@ GENERIC_VALIDATORS = {
         domain_id="18", records_key="results", id_field="id",
         # Codes pays World Bank : 3 lettres majuscules (ISO3)
         id_pattern=r"^[A-Z]{3}$",
+        required_fields=("id", "name"),
+    ),
+    "26": GenericRecordsValidator(
+        domain_id="26", records_key="results", id_field="id",
+        # Codes pays World Bank : ISO3
+        id_pattern=r"^[A-Z]{3}$",
+        required_fields=("id", "name"),
+    ),
+    "28": GenericRecordsValidator(
+        domain_id="28", records_key="results", id_field="id",
+        # IDs indicators World Bank : ex SP.POP.TOTL
+        id_pattern=r"^[A-Za-z0-9._]+$",
         required_fields=("id", "name"),
     ),
 }
