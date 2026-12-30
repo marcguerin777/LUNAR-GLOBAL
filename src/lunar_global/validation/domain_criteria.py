@@ -1065,6 +1065,291 @@ class EurostatValidator:
         }
 
 
+class UsgsWaterValidator:
+    """Validateur USGS Water Services (domaine 22).
+
+    Normes officiel USGS NWIS :
+    - name : format 'USGS:siteno:parameterCd:...' (colonnes séparées par :)
+    - sourceInfo.siteCode[0].value : code site USGS (8 chiffres)
+    - variable.variableCode[0].value : code paramètre NWIS (5 chiffres)
+    - values[].value : liste de mesures non-vide
+    - Chaque mesure : value (numérique string), dateTime (ISO 8601)
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} séries USGS",
+        }
+        if not records:
+            return {
+                "validator": "UsgsWaterValidator", "domain_id": "22",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucune série USGS — validation impossible",
+            }
+        names, bad_name, bad_site, bad_param, bad_values, bad_measures = (
+            [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_name.append(str(r)[:20]); continue
+            name = str(r.get("name", ""))
+            names.append(name)
+            parts = name.split(":")
+            if len(parts) < 3 or parts[0] != "USGS":
+                bad_name.append(name or "?")
+            site_codes = (r.get("sourceInfo") or {}).get("siteCode") or []
+            site = str(site_codes[0].get("value", "")) if site_codes else ""
+            if not re.match(r"^\d{8}$", site):
+                bad_site.append(f"{name}:{site}")
+            var_codes = (r.get("variable") or {}).get("variableCode") or []
+            param = str(var_codes[0].get("value", "")) if var_codes else ""
+            if not re.match(r"^\d{5}$", param):
+                bad_param.append(f"{name}:{param}")
+            values_list = (r.get("values") or [])
+            if not values_list or not values_list[0].get("value"):
+                bad_values.append(name)
+            else:
+                for m in values_list[0]["value"]:
+                    mv = m.get("value", "")
+                    dt = m.get("dateTime", "")
+                    try:
+                        float(mv)
+                    except (ValueError, TypeError):
+                        bad_measures.append(f"{name}:value={mv}")
+                    if dt and not _is_iso_date(dt):
+                        bad_measures.append(f"{name}:dateTime={dt}")
+        duplicates = len(names) - len(set(names))
+        checks["name_format"] = {
+            "passed": len(bad_name) == 0,
+            "details": f"{len(bad_name)} names invalides (norme USGS:USGS:site:param)",
+            "examples": bad_name[:5],
+        }
+        checks["name_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["site_code_format"] = {
+            "passed": len(bad_site) == 0,
+            "details": f"{len(bad_site)} codes site invalides (8 chiffres)",
+            "examples": bad_site[:5],
+        }
+        checks["parameter_code_format"] = {
+            "passed": len(bad_param) == 0,
+            "details": f"{len(bad_param)} codes paramètre invalides (5 chiffres)",
+            "examples": bad_param[:5],
+        }
+        checks["values_present"] = {
+            "passed": len(bad_values) == 0,
+            "details": f"{len(bad_values)} séries sans mesures",
+            "examples": bad_values[:5],
+        }
+        checks["measure_values_valid"] = {
+            "passed": len(bad_measures) == 0,
+            "details": f"{len(bad_measures)} mesures invalides",
+            "examples": bad_measures[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "UsgsWaterValidator", "domain_id": "22",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class JolpicaF1Validator:
+    """Validateur Jolpica F1 (domaine 27) — API Ergast-compatible.
+
+    Normes officiel (base Ergast/F1) :
+    - driverId : identifiant unique (ex: 'albon')
+    - code : code à 3 lettres (ex: 'ALB')
+    - permanentNumber : numéro de course (numérique string)
+    - givenName, familyName, nationality : chaînes non-vides
+    - dateOfBirth : date ISO ou absent
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0, "details": f"{len(records)} drivers F1",
+        }
+        if not records:
+            return {
+                "validator": "JolpicaF1Validator", "domain_id": "27",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun driver F1 — validation impossible",
+            }
+        ids, bad_id, bad_code, bad_num, bad_names, bad_dob = (
+            [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_id.append(str(r)[:20]); continue
+            did = str(r.get("driverId", ""))
+            ids.append(did)
+            if not did or not re.match(r"^[a-z][a-z0-9_]+$", did):
+                bad_id.append(did or "?")
+            code = str(r.get("code", ""))
+            if code and not re.match(r"^[A-Z]{3}$", code):
+                bad_code.append(f"{did}:{code}")
+            num = str(r.get("permanentNumber", ""))
+            if num and not re.match(r"^\d+$", num):
+                bad_num.append(f"{did}:{num}")
+            for f in ("givenName", "familyName", "nationality"):
+                if not r.get(f):
+                    bad_names.append(f"{did}:{f}")
+            dob = r.get("dateOfBirth", "")
+            if dob and not _is_iso_date(dob):
+                bad_dob.append(f"{did}:{dob}")
+        duplicates = len(ids) - len(set(ids))
+        checks["driver_id_format"] = {
+            "passed": len(bad_id) == 0,
+            "details": f"{len(bad_id)} driverId invalides", "examples": bad_id[:5],
+        }
+        checks["driver_id_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["code_format"] = {
+            "passed": len(bad_code) == 0,
+            "details": f"{len(bad_code)} codes invalides (3 lettres)",
+            "examples": bad_code[:5],
+        }
+        checks["permanent_number_format"] = {
+            "passed": len(bad_num) == 0,
+            "details": f"{len(bad_num)} numéros invalides",
+            "examples": bad_num[:5],
+        }
+        checks["names_present"] = {
+            "passed": len(bad_names) == 0,
+            "details": f"{len(bad_names)} champs nom/nationalité manquants",
+            "examples": bad_names[:5],
+        }
+        checks["date_of_birth_iso"] = {
+            "passed": len(bad_dob) == 0,
+            "details": f"{len(bad_dob)} dates de naissance invalides",
+            "examples": bad_dob[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "JolpicaF1Validator", "domain_id": "27",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
+class UnComtradeValidator:
+    """Validateur UN Comtrade (domaine 29).
+
+    Normes officiel UN Comtrade :
+    - ID composite : reporterCode|cmdCode|partnerCode|refPeriodId
+    - reporterCode : code reporter numérique (M49)
+    - refYear : année valide
+    - period : format YYYY ou YYYYMM
+    - typeCode : 'C' (commerce)
+    - freqCode : 'A' (annuel) / 'M' (mensuel)
+    - primaryValue : valeur numérique (peut être vide)
+    """
+
+    def validate(self, catalog: dict[str, Any]) -> dict[str, Any]:
+        records = catalog.get("results", [])
+        if not isinstance(records, list):
+            records = []
+        checks: dict[str, dict[str, Any]] = {}
+        checks["non_empty"] = {
+            "passed": len(records) > 0,
+            "details": f"{len(records)} records Comtrade",
+        }
+        if not records:
+            return {
+                "validator": "UnComtradeValidator", "domain_id": "29",
+                "records_count": 0, "checks": checks, "status": "failed",
+                "failed_checks": ["non_empty"],
+                "error": "Aucun record Comtrade — validation impossible",
+            }
+        ids, bad_reporter, bad_year, bad_period, bad_type, bad_freq, bad_value = (
+            [], [], [], [], [], [], []
+        )
+        for r in records:
+            if not isinstance(r, dict):
+                bad_reporter.append(str(r)[:20]); continue
+            rc = str(r.get("reporterCode", ""))
+            ids.append(f"{rc}|{r.get('cmdCode', '')}|{r.get('partnerCode', '')}|{r.get('refPeriodId', '')}")
+            if not re.match(r"^\d+$", rc):
+                bad_reporter.append(rc or "?")
+            ry = r.get("refYear")
+            if ry is not None:
+                try:
+                    if not (1900 <= int(ry) <= 2100):
+                        bad_year.append(str(ry))
+                except (ValueError, TypeError):
+                    bad_year.append(str(ry))
+            period = str(r.get("period", ""))
+            if period and not re.match(r"^\d{4}([01]\d)?$", period):
+                bad_period.append(period)
+            tc = r.get("typeCode", "")
+            if tc and tc != "C":
+                bad_type.append(str(tc))
+            fc = r.get("freqCode", "")
+            if fc and fc not in {"A", "M", "Q"}:
+                bad_freq.append(str(fc))
+            pv = r.get("primaryValue")
+            if pv not in (None, ""):
+                try:
+                    float(pv)
+                except (ValueError, TypeError):
+                    bad_value.append(str(pv))
+        duplicates = len(ids) - len(set(ids))
+        checks["reporter_code_format"] = {
+            "passed": len(bad_reporter) == 0,
+            "details": f"{len(bad_reporter)} reporterCode invalides (M49 numérique)",
+            "examples": bad_reporter[:5],
+        }
+        checks["id_composite_uniqueness"] = {
+            "passed": duplicates == 0, "details": f"{duplicates} doublons",
+        }
+        checks["ref_year_valid"] = {
+            "passed": len(bad_year) == 0,
+            "details": f"{len(bad_year)} refYear invalides",
+            "examples": bad_year[:5],
+        }
+        checks["period_format"] = {
+            "passed": len(bad_period) == 0,
+            "details": f"{len(bad_period)} periods invalides (YYYY ou YYYYMM)",
+            "examples": bad_period[:5],
+        }
+        checks["type_code_reference"] = {
+            "passed": len(bad_type) == 0,
+            "details": f"{len(bad_type)} typeCode != C", "examples": bad_type[:5],
+        }
+        checks["freq_code_reference"] = {
+            "passed": len(bad_freq) == 0,
+            "details": f"{len(bad_freq)} freqCode hors A/M/Q",
+            "examples": bad_freq[:5],
+        }
+        checks["primary_value_numeric"] = {
+            "passed": len(bad_value) == 0,
+            "details": f"{len(bad_value)} primaryValue non-numériques",
+            "examples": bad_value[:5],
+        }
+        all_passed = all(c["passed"] for c in checks.values())
+        return {
+            "validator": "UnComtradeValidator", "domain_id": "29",
+            "records_count": len(records), "checks": checks,
+            "status": "passed" if all_passed else "failed",
+            "failed_checks": [k for k, c in checks.items() if not c["passed"]],
+        }
+
+
 # Enregistrement des validateurs stricts par domaine
 DOMAIN_VALIDATORS["05"] = NasaNtrsValidator
 DOMAIN_VALIDATORS["10"] = RcsbPdbValidator
@@ -1072,6 +1357,9 @@ DOMAIN_VALIDATORS["11"] = NciGdcValidator
 DOMAIN_VALIDATORS["16"] = WhoDataValidator
 DOMAIN_VALIDATORS["28"] = WorldBankIndicatorValidator
 DOMAIN_VALIDATORS["23"] = EurostatValidator
+DOMAIN_VALIDATORS["22"] = UsgsWaterValidator
+DOMAIN_VALIDATORS["27"] = JolpicaF1Validator
+DOMAIN_VALIDATORS["29"] = UnComtradeValidator
 
 # Validateurs partagés (nécessitent une configuration par domaine/source)
 # 07, 08 → ZenodoValidator ; 13 → NCBI UID (genbank) ; 15 → NCBI UID (geo)
@@ -1093,5 +1381,11 @@ def get_domain_validator(domain_id: str, source_id: str | None = None):
             return _NcbiUidValidator(domain_id, label)
         if source_id == "world_bank":
             return WorldBankCountryValidator()
+        if source_id == "usgs_water":
+            return UsgsWaterValidator()
+        if source_id == "jolpica_f1":
+            return JolpicaF1Validator()
+        if source_id == "un_comtrade":
+            return UnComtradeValidator()
     cls = DOMAIN_VALIDATORS.get(domain_id)
     return cls() if cls else None

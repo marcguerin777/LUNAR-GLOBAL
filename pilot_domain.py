@@ -49,6 +49,9 @@ DOMAIN_QUERIES = {
     "26": {"per_page": "10", "format": "json"},
     "28": {"per_page": "10", "format": "json"},
     "15": {"term": "cellular aging", "retmax": 5},
+    "22": {"format": "json", "sites": "01646500", "parameterCd": "00060", "period": "P1D"},
+    "27": {},
+    "29": {"reporterCode": "36", "period": "2022", "cmdCode": "TOTAL", "flowCode": "M"},
 }
 
 # Configuration des validateurs génériques par domaine (normes réelles)

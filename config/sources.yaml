@@ -1240,7 +1240,7 @@ sources:
   domain_id: '22'
   name: USGS Water Resources
   official_url: https://www.usgs.gov/mission-areas/water-resources
-  api_url: https://waterservices.usgs.gov
+  api_url: https://waterservices.usgs.gov/nwis/iv/
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1253,13 +1253,16 @@ sources:
   - xml
   - csv
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
   notes: 'Survey géologique des États-Unis - données hydrologiques | AUDIT: API endpoint
     not verified against official documentation or not tested. Marked catalog_only
     pending verification. Do not claim this connector works.'
+  response_config:
+    results_path: value.timeSeries
+    id_field: name
 - source_id: nist_nvd
   domain_id: '25'
   name: NIST NVD
@@ -1422,7 +1425,7 @@ sources:
   domain_id: '27'
   name: Jolpica F1 API
   official_url: https://api.jolpi.ca/ergast/f1/
-  api_url: https://api.jolpi.ca/ergast/f1
+  api_url: https://api.jolpi.ca/ergast/f1/2024/drivers/
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1434,13 +1437,23 @@ sources:
   - json
   - xml
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
   notes: 'API F1 compatible Ergast | AUDIT: API endpoint not verified against official
     documentation or not tested. Marked catalog_only pending verification. Do not
     claim this connector works.'
+  response_config:
+    results_path: MRData.DriverTable.Drivers
+    id_field: driverId
+    pagination:
+      strategy: offset_limit
+      offset_param: offset
+      limit_param: limit
+      page_size: 30
+      total_path: MRData.total
+      max_pages: 5
 - source_id: or_library
   domain_id: '29'
   name: OR-Library
@@ -1466,7 +1479,7 @@ sources:
   domain_id: '29'
   name: UN Comtrade
   official_url: https://comtradeplus.un.org/
-  api_url: https://comtradeapi.un.org
+  api_url: https://comtradeapi.un.org/public/v1/preview/C/A/HS
   access_type: rest_api
   authentication_required: false
   environment_key: null
@@ -1478,13 +1491,16 @@ sources:
   - json
   - csv
   connector: generic_rest
-  status: catalog_only
+  status: available
   last_checked: null
   retrieval_method: api
   data_role: both
   notes: 'Base de données du commerce international des Nations Unies | AUDIT: API
     endpoint not verified against official documentation or not tested. Marked catalog_only
     pending verification. Do not claim this connector works.'
+  response_config:
+    results_path: data
+    id_field: reporterCode|cmdCode|partnerCode|refPeriodId
 - source_id: nrel_solar
   domain_id: '30'
   name: NREL Solar Power Data

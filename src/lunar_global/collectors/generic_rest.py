@@ -110,13 +110,22 @@ class GenericRestCollector(BaseCollector):
     def _extract_id(self, item: Any) -> str | None:
         """Extrait l'identifiant d'un item selon id_field configuré.
 
-        Supporte les chemins pointés et les identifiants chaîne/numérique.
+        Supporte les chemins pointés, les identifiants chaîne/numérique,
+        et les IDs composites via le séparateur « | » (ex:
+        « reporterCode|cmdCode|partnerCode|refPeriodId » pour les
+        records sans ID unique natif comme UN Comtrade).
         Ne JAMAIS utiliser 'name' comme identifiant par défaut (section 2.1).
         Retourne None si l'ID ne peut pas être extrait (statut explicite).
         """
         id_field = self.response_config.get("id_field", "id")
 
         if isinstance(item, dict):
+            if "|" in id_field:
+                # ID composite : concaténation des sous-champs
+                parts = [get_nested(item, p.strip()) for p in id_field.split("|")]
+                if any(p is None or p == "" for p in parts):
+                    return None
+                return "|".join(str(p) for p in parts)
             value = get_nested(item, id_field)
             if value is not None and value != "":
                 return str(value)

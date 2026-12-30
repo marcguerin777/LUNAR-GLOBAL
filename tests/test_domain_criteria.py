@@ -487,3 +487,172 @@ def test_get_domain_validator_with_source():
     assert get_domain_validator("23", "eurostat_wasmun").__class__.__name__ == "EurostatValidator"
     assert get_domain_validator("25", "cisa_kev").__class__.__name__ == "CisaKevValidator"
     assert get_domain_validator("12", "clinical_trials").__class__.__name__ == "ClinicalTrialsValidator"
+
+
+# === Tests des validateurs USGS, Jolpica F1, Comtrade ===
+
+from lunar_global.validation.domain_criteria import (
+    UsgsWaterValidator, JolpicaF1Validator, UnComtradeValidator,
+)
+
+
+def _usgs_record():
+    return {
+        "name": "USGS:01646500:00060:00000",
+        "sourceInfo": {"siteCode": [{"value": "01646500"}]},
+        "variable": {"variableCode": [{"value": "00060"}]},
+        "values": [{"value": [
+            {"value": "58600", "dateTime": "2026-12-29T12:30:00.000-05:00"},
+            {"value": "58700", "dateTime": "2026-12-29T12:45:00.000-05:00"},
+        ]}],
+    }
+
+
+def test_usgs_valid():
+    report = UsgsWaterValidator().validate({"results": [_usgs_record()]})
+    assert report["status"] == "passed"
+
+
+def test_usgs_bad_name_fails():
+    rec = _usgs_record()
+    rec["name"] = "BADNAME"
+    report = UsgsWaterValidator().validate({"results": [rec]})
+    assert "name_format" in report["failed_checks"]
+
+
+def test_usgs_bad_site_fails():
+    rec = _usgs_record()
+    rec["sourceInfo"]["siteCode"] = [{"value": "123"}]
+    report = UsgsWaterValidator().validate({"results": [rec]})
+    assert "site_code_format" in report["failed_checks"]
+
+
+def test_usgs_empty_values_fails():
+    rec = _usgs_record()
+    rec["values"] = [{"value": []}]
+    report = UsgsWaterValidator().validate({"results": [rec]})
+    assert "values_present" in report["failed_checks"]
+
+
+def test_usgs_bad_measure_value_fails():
+    rec = _usgs_record()
+    rec["values"][0]["value"][0]["value"] = "not-a-number"
+    report = UsgsWaterValidator().validate({"results": [rec]})
+    assert "measure_values_valid" in report["failed_checks"]
+
+
+def test_usgs_empty_fails():
+    report = UsgsWaterValidator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def _f1_driver():
+    return {
+        "driverId": "albon", "code": "ALB", "permanentNumber": "23",
+        "givenName": "Alexander", "familyName": "Albon",
+        "nationality": "Thai", "dateOfBirth": "1996-03-23",
+    }
+
+
+def test_jolpica_valid():
+    report = JolpicaF1Validator().validate({"results": [_f1_driver()]})
+    assert report["status"] == "passed"
+
+
+def test_jolpica_bad_driver_id_fails():
+    d = _f1_driver()
+    d["driverId"] = "Invalid ID!"
+    report = JolpicaF1Validator().validate({"results": [d]})
+    assert "driver_id_format" in report["failed_checks"]
+
+
+def test_jolpica_bad_code_fails():
+    d = _f1_driver()
+    d["code"] = "TOOLONG"
+    report = JolpicaF1Validator().validate({"results": [d]})
+    assert "code_format" in report["failed_checks"]
+
+
+def test_jolpica_missing_name_fails():
+    d = _f1_driver()
+    del d["nationality"]
+    report = JolpicaF1Validator().validate({"results": [d]})
+    assert "names_present" in report["failed_checks"]
+
+
+def test_jolpica_bad_dob_fails():
+    d = _f1_driver()
+    d["dateOfBirth"] = "not-a-date"
+    report = JolpicaF1Validator().validate({"results": [d]})
+    assert "date_of_birth_iso" in report["failed_checks"]
+
+
+def test_jolpica_empty_fails():
+    report = JolpicaF1Validator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def _comtrade_record():
+    return {
+        "reporterCode": 36, "cmdCode": "TOTAL", "partnerCode": 0,
+        "refPeriodId": 20220101, "refYear": 2022, "period": "2022",
+        "typeCode": "C", "freqCode": "A", "primaryValue": "309300244763.119",
+    }
+
+
+def test_comtrade_valid():
+    report = UnComtradeValidator().validate({"results": [_comtrade_record()]})
+    assert report["status"] == "passed"
+
+
+def test_comtrade_bad_reporter_fails():
+    r = _comtrade_record()
+    r["reporterCode"] = "ABC"
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "reporter_code_format" in report["failed_checks"]
+
+
+def test_comtrade_bad_year_fails():
+    r = _comtrade_record()
+    r["refYear"] = 1800
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "ref_year_valid" in report["failed_checks"]
+
+
+def test_comtrade_bad_period_fails():
+    r = _comtrade_record()
+    r["period"] = "20-22"
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "period_format" in report["failed_checks"]
+
+
+def test_comtrade_bad_type_fails():
+    r = _comtrade_record()
+    r["typeCode"] = "X"
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "type_code_reference" in report["failed_checks"]
+
+
+def test_comtrade_bad_freq_fails():
+    r = _comtrade_record()
+    r["freqCode"] = "Z"
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "freq_code_reference" in report["failed_checks"]
+
+
+def test_comtrade_bad_value_fails():
+    r = _comtrade_record()
+    r["primaryValue"] = "not-a-number"
+    report = UnComtradeValidator().validate({"results": [r]})
+    assert "primary_value_numeric" in report["failed_checks"]
+
+
+def test_comtrade_empty_fails():
+    report = UnComtradeValidator().validate({"results": []})
+    assert "non_empty" in report["failed_checks"]
+
+
+def test_get_domain_validator_new_sources():
+    assert get_domain_validator("22", "usgs_water").__class__.__name__ == "UsgsWaterValidator"
+    assert get_domain_validator("27", "jolpica_f1").__class__.__name__ == "JolpicaF1Validator"
+    assert get_domain_validator("29", "un_comtrade").__class__.__name__ == "UnComtradeValidator"
