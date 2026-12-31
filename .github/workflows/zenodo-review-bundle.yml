@@ -214,9 +214,35 @@ jobs:
 
           Les fichiers Lean formalisent des propriétés mathématiques des modèles présentés. Ils ne contiennent pas le moteur LUNAR OS. Les preuves vérifient les énoncés sous leurs hypothèses explicites et ne constituent pas une validation expérimentale.
           """
-          (out / "README_FR.md").write_text(readme_fr, encoding="utf-8")
-          (out / "README_EN.md").write_text(readme_en, encoding="utf-8")
-          (out / "RIGHTS_AND_ATTRIBUTION_FR.md").write_text(rights, encoding="utf-8")
+          def clean_block(value):
+              return "\\n".join(line[10:] if line.startswith("          ") else line for line in value.strip("\\n").splitlines()) + "\\n"
+
+          (out / "README_FR.md").write_text(clean_block(readme_fr), encoding="utf-8")
+          (out / "README_EN.md").write_text(clean_block(readme_en), encoding="utf-8")
+          (out / "RIGHTS_AND_ATTRIBUTION_FR.md").write_text(clean_block(rights), encoding="utf-8")
+          rights_en = """# Rights and attribution
+
+          ## LUNAR OS
+
+          LUNAR OS is proprietary technology developed by Marc Guérin. The computing engine and its internal architecture are not part of this archive. The archive does not grant access to or rights to use the LUNAR OS engine.
+
+          ## Third-party data and structures
+
+          The 3DSC_MP dataset is distributed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The source dataset and its original publication must be cited.
+
+          Crystal structures obtained from the Crystallography Open Database (COD) are dedicated to the public domain under CC0. The COD asks users to acknowledge the original authors of the structures.
+
+          The DM05 thermal-conductance values were extracted or compiled from the publications by Li et al. (2022), Sandell et al. (2020) and Chang et al. (2019). Those publications are cited in the references. Sharing the numerical compilation does not grant rights to the publishers' articles, figures or other protected content.
+
+          ## Research material created for this study
+
+          The reports, analyses, audit tables, original figures, companion reproduction scripts and mathematical verification files prepared by Marc for this study are made available under CC BY 4.0. This licence applies only to material he is entitled to license. It does not replace the terms that apply to third-party data and structures.
+
+          ## Lean verification
+
+          The Lean 4 files formalise mathematical properties of the models under the assumptions stated in the proofs. They do not contain the LUNAR OS engine and do not constitute experimental validation.
+          """
+          (out / "RIGHTS_AND_ATTRIBUTION_EN.md").write_text(clean_block(rights_en), encoding="utf-8")
 
           refs = """# Références
 
@@ -229,7 +255,34 @@ jobs:
           7. Sandell et al. (2020), Enhancement of Thermal Boundary Conductance of Metal-Polymer System, Nanomaterials 10(4), 670. https://doi.org/10.3390/nano10040670
           8. Chang et al. (2019), Regulated Interfacial Thermal Conductance between Cu and Diamond by a TiC Interlayer for Thermal Management Applications, ACS Applied Materials & Interfaces. https://doi.org/10.1021/acsami.9b08106
           """
-          (out / "REFERENCES.md").write_text(refs, encoding="utf-8")
+          (out / "REFERENCES.md").write_text(clean_block(refs), encoding="utf-8")
+
+          citation = """cff-version: 1.2.0
+          message: "If you use these research materials, please cite this record and the related source publications."
+          title: "LUNAR OS: research materials for DM01 and DM05"
+          type: dataset
+          authors:
+            - family-names: "Guérin"
+              given-names: "Marc"
+              affiliation: "Independent developer, Lausanne, Switzerland"
+          date-released: "2026-12-31"
+          version: "1.0.0"
+          repository-code: "https://github.com/marcguerin777/LUNAR-GLOBAL"
+          """
+          (out / "CITATION.cff").write_text(clean_block(citation), encoding="utf-8")
+
+          zenodo_meta = {
+              "title": "LUNAR OS: research materials for DM01 cuprate superconductivity and DM05 interfacial thermal transport",
+              "upload_type": "dataset",
+              "publication_date": "2026-12-31",
+              "creators": [{"name": "Guérin, Marc", "affiliation": "Independent developer, Lausanne, Switzerland"}],
+              "description": "Research data, reports, reproduction scripts, execution trace, crystal and interface structures, and Lean 4 formal verification for two applications of LUNAR OS to the Discovered Materials Grand Challenges DM01 and DM05.",
+              "access_right": "open",
+              "version": "1.0.0",
+              "keywords": ["LUNAR OS", "scientific computing", "cuprate superconductivity", "thermal boundary conductance", "DM01", "DM05", "reproducibility", "materials science"],
+              "related_identifiers": [{"identifier": "https://github.com/marcguerin777/LUNAR-GLOBAL", "relation": "isSupplementTo", "scheme": "url"}]
+          }
+          (out / "ZENODO_METADATA_DRAFT.json").write_text(json.dumps(zenodo_meta, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
 
           # File inventory and SHA-256 checksums.
           inventory = []
