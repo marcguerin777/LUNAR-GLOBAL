@@ -1,0 +1,250 @@
+name: Temporary Zenodo review package
+
+on:
+  push:
+    branches:
+      - draft/zenodo-research-materials
+    paths:
+      - .github/workflows/zenodo-review-bundle.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the reviewed repository
+        uses: actions/checkout@v4
+
+      - name: Assemble research materials without proprietary implementation files
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import csv, hashlib, shutil, zipfile
+
+          repo = Path(".")
+          out = Path("LUNAR_OS_DM01_DM05_Research_Materials_v1")
+          out.mkdir(exist_ok=True)
+          copied = []
+
+          def add(src, dest=None):
+              src = repo / src
+              if not src.is_file():
+                  raise SystemExit(f"Required source file missing: {src}")
+              rel = Path(dest) if dest else Path("materials") / src.relative_to(repo / "results")
+              target = out / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, target)
+              copied.append(target)
+
+          # Public-facing documents: a clean, reader-facing summary is generated below.
+          add("results/data/dm05_thermal_analysis.json", "DM05/data/dm05_thermal_analysis.json")
+          add("results/dossiers/thermal-dm05/README.md", "DM05/README_FR.md")
+          add("results/dossiers/thermal-dm05/README_EN.md", "DM05/README_EN.md")
+          add("results/source_reports/RAPPORT_DM05_THERMIQUE_FR.md", "DM05/TECHNICAL_REPORT_FR.md")
+          add("results/source_reports/RAPPORT_DM05_THERMIQUE_EN.md", "DM05/TECHNICAL_REPORT_EN.md")
+          add("results/dossiers/thermal-dm05/reports/DM05_Dossier_Laboratoire_FR.pdf", "DM05/reports/DM05_Laboratory_Dossier_FR.pdf")
+          add("results/dossiers/thermal-dm05/structures/dm05_structures_bonds_manifest.json", "DM05/structures/dm05_structures_bonds_manifest.json")
+
+          # DM01 current evaluation and laboratory packs.
+          add("results/dossiers/superconductors-dm01/audit_data/cuprates_3dsc.tsv", "DM01/data/cuprates_3dsc.tsv")
+          add("results/dossiers/superconductors-dm01/audit_data/dm01_cup_index.tsv", "DM01/data/dm01_cup_index.tsv")
+          add("results/dossiers/superconductors-dm01/audit_data/v16_audit_results.json", "DM01/data/v16_audit_results.json")
+          add("results/dossiers/superconductors-dm01/audit_data/SHA256_AUDIT_DATA.txt", "DM01/data/SHA256_AUDIT_DATA.txt")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Reevaluation_V16_31_Decembre_2026_FR.pdf", "DM01/reports/DM01_Reevaluation_V16_31_December_2026_FR.pdf")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_FR.pdf", "DM01/reports/DM01_Laboratory_Pack_V16_FR.pdf")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_EN.pdf", "DM01/reports/DM01_Laboratory_Pack_V16_EN.pdf")
+          add("results/dossiers/superconductors-dm01/structures_cif_xyz/dm01_structures_bonds_manifest.json", "DM01/structures/dm01_structures_bonds_manifest.json")
+
+          # Scientific plots only. The two architecture diagrams are deliberately excluded.
+          fig_dir = repo / "results/dossiers/superconductors-dm01/figures_3d"
+          for src in sorted(fig_dir.glob("*.png")):
+              if src.name.startswith("arch_block_"):
+                  continue
+              target = out / "DM01" / "figures" / src.name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, target)
+              copied.append(target)
+
+          # CIF/XYZ structures and bond tables.
+          for src in sorted((repo / "results/dossiers/superconductors-dm01/structures_cif_xyz").iterdir()):
+              if src.is_file() and src.suffix.lower() in {".cif", ".xyz", ".csv"}:
+                  target = out / "DM01" / "structures" / src.name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, target)
+                  copied.append(target)
+
+          for src in sorted((repo / "results/dossiers/thermal-dm05/structures").iterdir()):
+              if src.is_file() and src.suffix.lower() in {".cif", ".xyz"}:
+                  target = out / "DM05" / "structures" / src.name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, target)
+                  copied.append(target)
+
+          # Mathematical formalisation of the published models. These files do not contain the LUNAR engine.
+          formal_files = [
+              "results/reproducibility/formal-verification/README.md",
+              "results/reproducibility/formal-verification/README_EN.md",
+              "results/reproducibility/formal-verification/lean/LunarProofs.lean",
+              "results/reproducibility/formal-verification/lean/LunarProofs/DM01_Cuprates.lean",
+              "results/reproducibility/formal-verification/lean/LunarProofs/DM05_Thermal.lean",
+              "results/reproducibility/formal-verification/lean/VerifyAxioms.lean",
+              "results/reproducibility/formal-verification/lean/lake-manifest.json",
+              "results/reproducibility/formal-verification/lean/lakefile.toml",
+              "results/reproducibility/formal-verification/lean/lean-toolchain",
+          ]
+          for src in formal_files:
+              add(src, "FORMAL_VERIFICATION/" + Path(src).name if Path(src).parent.name != "LunarProofs" else "FORMAL_VERIFICATION/LunarProofs/" + Path(src).name)
+
+          readme_fr = """# LUNAR OS : travaux DM01 et DM05
+
+          Je m'appelle Marc Guérin. Je suis développeur indépendant à Lausanne, en Suisse. Depuis deux ans, je développe LUNAR OS, une architecture de calcul scientifique que j'applique à des problèmes où il faut explorer plusieurs pistes mathématiques et comparer les modèles obtenus à des données de référence.
+
+          Cette archive rassemble les ressources de recherche que je mets à disposition pour deux défis ouverts du programme Discovered Materials Grand Challenges.
+
+          ## DM01 : supraconductivité des cuprates
+
+          Le défi DM01 porte sur la recherche d'une théorie prédictive de la supraconductivité des cuprates. Je suis parti d'un extrait de 263 entrées du jeu 3DSC_MP, réparties entre LSCO, YBCO, BSCCO et HBCCO. LUNAR OS a fait émerger la relation candidate T(c,max) = 2,50 × J × (t'/t), associée au dôme de Presland.
+
+          Lors de la réévaluation du 31 décembre 2026, la validation leave-one-family-out sur les quatre maxima familiaux donne une MAE de 6,24 K, contre 33,68 K pour la référence simple sur les mêmes quatre valeurs. Ce résultat concerne quatre maxima agrégés. Il ne constitue pas une validation expérimentale sur une cinquième famille ni une validation sur 263 observations indépendantes.
+
+          Le dossier comprend les données utilisées pour l'évaluation, les résultats de l'audit V16, les rapports de laboratoire, des structures cristallines, des figures scientifiques et les fichiers de vérification mathématique. Le test proposé pour la suite consiste à mesurer une cinquième famille indépendante. Le protocole décrit la caractérisation structurale, la mesure de J par INS ou RIXS, la détermination de t'/t par ARPES et la mesure de la température critique.
+
+          ## DM05 : transport thermique aux interfaces solides
+
+          Le défi DM05 porte sur la prédiction de la conductance thermique aux interfaces solides. LUNAR OS a exploré 32 gabarits de modèles et retenu une expression qui associe une contribution acoustique, une correction anharmonique dépendante de la température et un canal électronique.
+
+          Sur les 14 observations communes avec DMM_FULL, la MAE rapportée est de 20,691 MW m⁻² K⁻¹, contre 38,075 MW m⁻² K⁻¹ pour DMM_FULL. Lorsque la sélection du modèle est répétée à l'intérieur des plis d'évaluation, la MAE est de 29,358 MW m⁻² K⁻¹ sur ces mêmes observations. Le modèle passe trois des quatre contrôles documentés et échoue au contrôle du rapport associé à Chang : 1,9478 calculé contre 1,48 publié. Il ne s'agit donc pas d'une reproduction complète du benchmark.
+
+          Le dossier comprend les données d'analyse, le rapport de laboratoire, les rapports techniques, les structures atomistiques et leur manifeste. Le protocole propose des mesures TDTR sur Al/SiC, Cu/AlN et Au/Cr/PMMA/Si, qui n'ont pas servi à la calibration présentée.
+
+          ## Vérification mathématique
+
+          Les fichiers Lean 4 regroupent 63 théorèmes, dont 28 associés à DM01 et 35 à DM05. Ils formalisent des propriétés mathématiques des expressions et des hypothèses indiquées dans les preuves. Ils ne remplacent pas une validation expérimentale des modèles.
+
+          ## Portée de cette archive
+
+          Cette archive rassemble les résultats et les ressources de recherche associés à DM01 et DM05. L'architecture interne, le moteur de calcul, le noyau, le compilateur, le langage interne et les mécanismes propriétaires de LUNAR OS n'en font pas partie. Aucun droit d'accès ou de réutilisation du moteur n'est accordé par la mise à disposition de ces documents.
+
+          J'ai également travaillé sur d'autres applications dans les domaines des sols, de l'agronomie et de l'énergie. Je suis ouvert à en discuter avec des laboratoires et des entreprises dans un cadre de collaboration adapté. Les informations sensibles associées à ces travaux sont abordées séparément, selon les engagements de confidentialité convenus entre les parties.
+
+          Je ne revendique pas avoir officiellement remporté ni résolu les défis DM01 ou DM05. Les résultats présentés sont computationnels et les essais indépendants décrits dans les protocoles restent à réaliser.
+
+          **Contact :** Marc Guérin, Lausanne, Suisse  
+          **E-mail :** marcemmanuelguerin777@gmail.com  
+          **LinkedIn :** https://www.linkedin.com/in/marc-emmanuel-guerin-0181971a7/  
+          **Dépôt :** https://github.com/marcguerin777/LUNAR-GLOBAL
+          """
+
+          readme_en = """# LUNAR OS: DM01 and DM05 research work
+
+          My name is Marc Guérin. I am an independent developer based in Lausanne, Switzerland. For the past two years, I have been developing LUNAR OS, a scientific computing architecture that I apply to problems where several mathematical directions need to be explored and candidate models compared with reference data.
+
+          This archive brings together the research materials I am making available for two open challenges from the Discovered Materials Grand Challenges programme.
+
+          ## DM01: cuprate superconductivity
+
+          DM01 concerns the search for a predictive theory of cuprate superconductivity. I started from a 263-entry extract of the 3DSC_MP dataset, covering LSCO, YBCO, BSCCO and HBCCO. LUNAR OS identified the candidate relationship T(c,max) = 2.50 × J × (t'/t), combined with the Presland dome.
+
+          In the re-evaluation dated 31 December 2026, leave-one-family-out validation across the four family maxima gave an MAE of 6.24 K, compared with 33.68 K for the simple baseline on the same four values. This result concerns four aggregated maxima. It is not an experimental validation on a fifth family, nor a validation across 263 independent observations.
+
+          The dossier contains the data used for the evaluation, the V16 audit results, laboratory reports, crystal structures, scientific figures and mathematical verification files. The proposed next test is a measurement on an independent fifth family. The protocol describes structural characterisation, measurement of J by INS or RIXS, determination of t'/t by ARPES and measurement of critical temperature.
+
+          ## DM05: thermal transport across solid interfaces
+
+          DM05 concerns the prediction of thermal conductance across solid interfaces. LUNAR OS explored 32 model templates and selected an expression combining an acoustic contribution, a temperature-dependent anharmonic correction and an electronic channel.
+
+          On the 14 observations shared with DMM_FULL, the reported MAE is 20.691 MW m⁻² K⁻¹, compared with 38.075 MW m⁻² K⁻¹ for DMM_FULL. When model selection is repeated inside the evaluation folds, the MAE is 29.358 MW m⁻² K⁻¹ on those same observations. The model passes three of the four documented checks and fails the Chang ratio check: 1.9478 calculated versus 1.48 reported. This is not a complete reproduction of the benchmark.
+
+          The dossier contains the analysis data, laboratory dossier, technical reports, atomistic structures and their manifest. The protocol proposes TDTR measurements on Al/SiC, Cu/AlN and Au/Cr/PMMA/Si, which were not used in the reported calibration.
+
+          ## Mathematical verification
+
+          The Lean 4 files contain 63 theorems, including 28 associated with DM01 and 35 with DM05. They formalise mathematical properties of the expressions under the assumptions stated in the proofs. They do not replace experimental validation of the models.
+
+          ## Scope of this archive
+
+          This archive contains research results and materials associated with DM01 and DM05. The internal architecture, computing engine, kernel, compiler, internal language and proprietary mechanisms of LUNAR OS are not included. Making these documents available does not grant access to, or rights to reuse, the engine.
+
+          I have also worked on other applications in soils, agronomy and energy. I welcome discussions with laboratories and companies under an appropriate collaboration framework. Sensitive information relating to those projects is discussed separately, according to the confidentiality commitments agreed by the parties.
+
+          I am not claiming to have officially won or solved either DM01 or DM05. The results presented are computational, and the independent tests described in the protocols remain to be carried out.
+
+          **Contact:** Marc Guérin, Lausanne, Switzerland  
+          **Email:** marcemmanuelguerin777@gmail.com  
+          **LinkedIn:** https://www.linkedin.com/in/marc-emmanuel-guerin-0181971a7/  
+          **Repository:** https://github.com/marcguerin777/LUNAR-GLOBAL
+          """
+
+          rights = """# Droits et attribution
+
+          ## LUNAR OS
+
+          LUNAR OS est une technologie propriétaire développée par Marc Guérin. Son moteur, son architecture interne, son code source, son noyau, son compilateur, son langage interne et ses mécanismes de fonctionnement ne sont pas distribués dans cette archive. Aucune licence d'utilisation ou de réutilisation de ces composants n'est accordée.
+
+          ## Données et structures de tiers
+
+          Le jeu 3DSC_MP est diffusé par le projet 3DSC sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). La citation du projet et de l'article original est requise.
+
+          Les structures téléchargées depuis la Crystallography Open Database (COD) sont mises à disposition sous CC0. Le COD demande néanmoins de citer les auteurs originaux des structures.
+
+          Les valeurs de conductance thermique utilisées pour DM05 sont extraites ou compilées à partir des publications de Li et al. (2022), Sandell et al. (2020) et Chang et al. (2019). Ces publications doivent être citées. La présence de données numériques dans cette archive ne modifie pas les droits attachés aux articles, figures ou autres contenus de leurs éditeurs.
+
+          ## Documents, analyses et résultats originaux
+
+          Les textes, analyses, tableaux d'audit, figures et fichiers de preuve préparés par Marc pour cette étude sont distincts du moteur LUNAR OS. La licence proposée pour ces éléments est CC BY 4.0, sous réserve de la confirmation des métadonnées de dépôt. Cette proposition ne s'applique ni au moteur propriétaire ni aux ressources tierces soumises à leurs propres conditions.
+
+          ## Vérification Lean 4
+
+          Les fichiers Lean formalisent des propriétés mathématiques des modèles présentés. Ils ne contiennent pas le moteur LUNAR OS. Les preuves vérifient les énoncés sous leurs hypothèses explicites et ne constituent pas une validation expérimentale.
+          """
+          (out / "README_FR.md").write_text(readme_fr, encoding="utf-8")
+          (out / "README_EN.md").write_text(readme_en, encoding="utf-8")
+          (out / "RIGHTS_AND_ATTRIBUTION_FR.md").write_text(rights, encoding="utf-8")
+
+          refs = """# Références
+
+          1. Discovered Materials, A Predictive Theory of Cuprate Superconductivity (DM01): https://grandchallenges.discoveredmaterials.com/cuprate-superconductivity/
+          2. Discovered Materials, Predicting Heat Transport across Solid Interfaces (DM05): https://grandchallenges.discoveredmaterials.com/interfacial-heat-transport/
+          3. Sommer et al. (2023), 3DSC: a dataset of superconductors including crystal structures, Scientific Data 10, 816. https://doi.org/10.1038/s41597-023-02721-y
+          4. 3DSC data collection: https://doi.org/10.6084/m9.figshare.c.6914407.v1
+          5. Crystallography Open Database: https://www.crystallography.net/cod/
+          6. Li et al. (2022), Inelastic phonon transport across atomically sharp metal/semiconductor interfaces, Nature Communications. https://doi.org/10.1038/s41467-022-32600-w
+          7. Sandell et al. (2020), Enhancement of Thermal Boundary Conductance of Metal-Polymer System, Nanomaterials 10(4), 670. https://doi.org/10.3390/nano10040670
+          8. Chang et al. (2019), Regulated Interfacial Thermal Conductance between Cu and Diamond by a TiC Interlayer for Thermal Management Applications, ACS Applied Materials & Interfaces. https://doi.org/10.1021/acsami.9b08106
+          """
+          (out / "REFERENCES.md").write_text(refs, encoding="utf-8")
+
+          # File inventory and SHA-256 checksums.
+          inventory = []
+          for p in sorted(x for x in out.rglob("*") if x.is_file()):
+              inventory.append((p.relative_to(out).as_posix(), p.stat().st_size))
+          with (out / "FILE_INVENTORY.csv").open("w", newline="", encoding="utf-8") as fh:
+              w = csv.writer(fh)
+              w.writerow(["path", "size_bytes"])
+              w.writerows(inventory)
+          checksum_lines = []
+          for p in sorted(x for x in out.rglob("*") if x.is_file() and x.name != "SHA256SUMS.txt"):
+              checksum_lines.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}")
+          (out / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+
+          # Create a single portable archive.
+          archive = Path("LUNAR_OS_DM01_DM05_Research_Materials_v1.zip")
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as z:
+              for p in sorted(x for x in out.rglob("*") if x.is_file()):
+                  z.write(p, Path(out.name) / p.relative_to(out))
+
+          print(f"Created {archive} ({archive.stat().st_size} bytes)")
+          print(f"Files included: {sum(1 for x in out.rglob('*') if x.is_file())}")
+          print("Excluded by design: LUNAR engine source, analysis scripts, kernel serial log, architecture diagrams, initial 17 December submission, detailed material on the three other applications.")
+          PY
+
+      - name: Upload the review archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: lunar-zenodo-review-archive
+          path: LUNAR_OS_DM01_DM05_Research_Materials_v1.zip
+          if-no-files-found: error
+          retention-days: 7
