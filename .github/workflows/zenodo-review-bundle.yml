@@ -40,44 +40,46 @@ jobs:
               copied.append(target)
 
           # Public-facing documents: a clean, reader-facing summary is generated below.
-          add("results/data/dm05_thermal_analysis.json", "DM05/data/dm05_thermal_analysis.json")
-          add("results/dossiers/thermal-dm05/README.md", "DM05/README_FR.md")
-          add("results/dossiers/thermal-dm05/README_EN.md", "DM05/README_EN.md")
-          add("results/source_reports/RAPPORT_DM05_THERMIQUE_FR.md", "DM05/TECHNICAL_REPORT_FR.md")
-          add("results/source_reports/RAPPORT_DM05_THERMIQUE_EN.md", "DM05/TECHNICAL_REPORT_EN.md")
-          add("results/dossiers/thermal-dm05/reports/DM05_Dossier_Laboratoire_FR.pdf", "DM05/reports/DM05_Laboratory_Dossier_FR.pdf")
-          add("results/dossiers/thermal-dm05/structures/dm05_structures_bonds_manifest.json", "DM05/structures/dm05_structures_bonds_manifest.json")
+          add("results/README.md", "results/README.md")
+          add("results/README_EN.md", "results/README_EN.md")
+          add("results/data/dm05_thermal_analysis.json", "results/data/dm05_thermal_analysis.json")
+          add("results/dossiers/thermal-dm05/README.md", "results/dossiers/thermal-dm05/README.md")
+          add("results/dossiers/thermal-dm05/README_EN.md", "results/dossiers/thermal-dm05/README_EN.md")
+          add("results/source_reports/RAPPORT_DM05_THERMIQUE_FR.md", "results/source_reports/RAPPORT_DM05_THERMIQUE_FR.md")
+          add("results/source_reports/RAPPORT_DM05_THERMIQUE_EN.md", "results/source_reports/RAPPORT_DM05_THERMIQUE_EN.md")
+          add("results/dossiers/thermal-dm05/reports/DM05_Dossier_Laboratoire_FR.pdf", "results/dossiers/thermal-dm05/reports/DM05_Dossier_Laboratoire_FR.pdf")
+          add("results/dossiers/thermal-dm05/structures/dm05_structures_bonds_manifest.json", "results/dossiers/thermal-dm05/structures/dm05_structures_bonds_manifest.json")
 
           # Full DM01 reader-facing dossiers and both stages of the study.
-          add("results/dossiers/superconductors-dm01/README.md", "DM01/README_FR.md")
-          add("results/dossiers/superconductors-dm01/README_EN.md", "DM01/README_EN.md")
-          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16.md", "DM01/LABORATORY_PACK_README_FR.md")
-          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16_EN.md", "DM01/LABORATORY_PACK_README_EN.md")
-          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026.md", "DM01/INITIAL_ANALYSIS_17_DECEMBER_2026_FR.md")
-          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026_EN.md", "DM01/INITIAL_ANALYSIS_17_DECEMBER_2026_EN.md")
-          add("results/dossiers/superconductors-dm01/reports/DM01_Soumission_17_Decembre_2026_FR.pdf", "DM01/reports/DM01_Initial_Submission_17_December_2026_FR.pdf")
+          add("results/dossiers/superconductors-dm01/README.md", "results/dossiers/superconductors-dm01/README.md")
+          add("results/dossiers/superconductors-dm01/README_EN.md", "results/dossiers/superconductors-dm01/README_EN.md")
+          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16.md", "results/dossiers/superconductors-dm01/README_PACK_LABO_V16.md")
+          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16_EN.md", "results/dossiers/superconductors-dm01/README_PACK_LABO_V16_EN.md")
+          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026.md", "results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026.md")
+          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026_EN.md", "results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026_EN.md")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Soumission_17_Decembre_2026_FR.pdf", "results/dossiers/superconductors-dm01/reports/DM01_Soumission_17_Decembre_2026_FR.pdf")
 
           # Reproduction and audit scripts, plus the saved execution trace.
-          add("results/dossiers/superconductors-dm01/scripts/dm01_cuprates_submission.py", "DM01/reproduction/dm01_cuprates_submission.py")
-          add("results/dossiers/superconductors-dm01/scripts/v16_audit_dm01.py", "DM01/reproduction/v16_audit_dm01.py")
-          add("results/dossiers/superconductors-dm01/audit_data/kernel_serial_log.txt", "DM01/execution_trace/kernel_serial_log.txt")
+          add("results/dossiers/superconductors-dm01/scripts/dm01_cuprates_submission.py", "results/dossiers/superconductors-dm01/scripts/dm01_cuprates_submission.py")
+          add("results/dossiers/superconductors-dm01/scripts/v16_audit_dm01.py", "results/dossiers/superconductors-dm01/scripts/v16_audit_dm01.py")
+          add("results/dossiers/superconductors-dm01/audit_data/kernel_serial_log.txt", "results/dossiers/superconductors-dm01/audit_data/kernel_serial_log.txt")
 
           # DM01 current evaluation and laboratory packs.
-          add("results/dossiers/superconductors-dm01/audit_data/cuprates_3dsc.tsv", "DM01/data/cuprates_3dsc.tsv")
-          add("results/dossiers/superconductors-dm01/audit_data/dm01_cup_index.tsv", "DM01/data/dm01_cup_index.tsv")
-          add("results/dossiers/superconductors-dm01/audit_data/v16_audit_results.json", "DM01/data/v16_audit_results.json")
-          add("results/dossiers/superconductors-dm01/audit_data/SHA256_AUDIT_DATA.txt", "DM01/data/SHA256_AUDIT_DATA.txt")
-          add("results/dossiers/superconductors-dm01/reports/DM01_Reevaluation_V16_31_Decembre_2026_FR.pdf", "DM01/reports/DM01_Reevaluation_V16_31_December_2026_FR.pdf")
-          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_FR.pdf", "DM01/reports/DM01_Laboratory_Pack_V16_FR.pdf")
-          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_EN.pdf", "DM01/reports/DM01_Laboratory_Pack_V16_EN.pdf")
-          add("results/dossiers/superconductors-dm01/structures_cif_xyz/dm01_structures_bonds_manifest.json", "DM01/structures/dm01_structures_bonds_manifest.json")
+          add("results/dossiers/superconductors-dm01/audit_data/cuprates_3dsc.tsv", "results/dossiers/superconductors-dm01/audit_data/cuprates_3dsc.tsv")
+          add("results/dossiers/superconductors-dm01/audit_data/dm01_cup_index.tsv", "results/dossiers/superconductors-dm01/audit_data/dm01_cup_index.tsv")
+          add("results/dossiers/superconductors-dm01/audit_data/v16_audit_results.json", "results/dossiers/superconductors-dm01/audit_data/v16_audit_results.json")
+          add("results/dossiers/superconductors-dm01/audit_data/SHA256_AUDIT_DATA.txt", "results/dossiers/superconductors-dm01/audit_data/SHA256_AUDIT_DATA.txt")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Reevaluation_V16_31_Decembre_2026_FR.pdf", "results/dossiers/superconductors-dm01/reports/DM01_Reevaluation_V16_31_Decembre_2026_FR.pdf")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_FR.pdf", "results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_FR.pdf")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_EN.pdf", "results/dossiers/superconductors-dm01/reports/DM01_Cuprates_Pack_Labo_V16_EN.pdf")
+          add("results/dossiers/superconductors-dm01/structures_cif_xyz/dm01_structures_bonds_manifest.json", "results/dossiers/superconductors-dm01/structures_cif_xyz/dm01_structures_bonds_manifest.json")
 
           # Scientific plots only. The two architecture diagrams are deliberately excluded.
           fig_dir = repo / "results/dossiers/superconductors-dm01/figures_3d"
           for src in sorted(fig_dir.glob("*.png")):
               if src.name.startswith("arch_block_"):
                   continue
-              target = out / "DM01" / "figures" / src.name
+              target = out / "results" / "dossiers" / "superconductors-dm01" / "figures_3d" / src.name
               target.parent.mkdir(parents=True, exist_ok=True)
               shutil.copy2(src, target)
               copied.append(target)
@@ -85,14 +87,14 @@ jobs:
           # CIF/XYZ structures and bond tables.
           for src in sorted((repo / "results/dossiers/superconductors-dm01/structures_cif_xyz").iterdir()):
               if src.is_file() and src.suffix.lower() in {".cif", ".xyz", ".csv"}:
-                  target = out / "DM01" / "structures" / src.name
+                  target = out / "results" / "dossiers" / "superconductors-dm01" / "structures_cif_xyz" / src.name
                   target.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy2(src, target)
                   copied.append(target)
 
           for src in sorted((repo / "results/dossiers/thermal-dm05/structures").iterdir()):
               if src.is_file() and src.suffix.lower() in {".cif", ".xyz"}:
-                  target = out / "DM05" / "structures" / src.name
+                  target = out / "results" / "dossiers" / "thermal-dm05" / "structures" / src.name
                   target.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy2(src, target)
                   copied.append(target)
@@ -110,13 +112,15 @@ jobs:
               "results/reproducibility/formal-verification/lean/lean-toolchain",
           ]
           for src in formal_files:
-              add(src, "FORMAL_VERIFICATION/" + Path(src).name if Path(src).parent.name != "LunarProofs" else "FORMAL_VERIFICATION/LunarProofs/" + Path(src).name)
+              add(src, src)
 
           readme_fr = """# LUNAR OS : travaux DM01 et DM05
 
           Je m'appelle Marc Guérin. Je suis développeur indépendant à Lausanne, en Suisse. Depuis deux ans, je développe LUNAR OS, une architecture de calcul scientifique que j'applique à des problèmes où il faut explorer plusieurs pistes mathématiques et comparer les modèles obtenus à des données de référence.
 
           Cette archive rassemble les ressources de recherche que je mets à disposition pour deux défis ouverts du programme Discovered Materials Grand Challenges.
+
+          Les dossiers détaillés sont disponibles ici : [DM01, supraconductivité des cuprates](results/dossiers/superconductors-dm01/README.md) et [DM05, transport thermique aux interfaces](results/dossiers/thermal-dm05/README.md).
 
           ## DM01 : supraconductivité des cuprates
 
@@ -157,6 +161,8 @@ jobs:
           My name is Marc Guérin. I am an independent developer based in Lausanne, Switzerland. For the past two years, I have been developing LUNAR OS, a scientific computing architecture that I apply to problems where several mathematical directions need to be explored and candidate models compared with reference data.
 
           This archive brings together the research materials I am making available for two open challenges from the Discovered Materials Grand Challenges programme.
+
+          The detailed dossiers are available here: [DM01, cuprate superconductivity](results/dossiers/superconductors-dm01/README_EN.md) and [DM05, interfacial thermal transport](results/dossiers/thermal-dm05/README_EN.md).
 
           ## DM01: cuprate superconductivity
 
@@ -309,7 +315,7 @@ jobs:
 
           print(f"Created {archive} ({archive.stat().st_size} bytes)")
           print(f"Files included: {sum(1 for x in out.rglob('*') if x.is_file())}")
-          print("Excluded by design: LUNAR engine source and implementation, architecture diagrams, and detailed material on the three other applications. Included: the two DM01 companion reproduction/audit scripts and the saved execution trace.")
+          print("Excluded by design: LUNAR engine source and implementation, architecture diagrams, and detailed material on the three other applications. Included: both DM01 companion reproduction/audit scripts and the saved execution trace.")
           PY
 
       - name: Upload the review archive
