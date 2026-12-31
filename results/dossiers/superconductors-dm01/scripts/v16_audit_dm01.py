@@ -14,8 +14,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_TSV = ROOT / "audit_data" / "dm01_cup_index.tsv"
-if not DATA_TSV.exists():
-    DATA_TSV = Path("/workspace/lunar_core/lunar_live/par_agents/LK-145/data/dm01_cup_index.tsv")
 OUT_JSON = ROOT / "audit_data" / "v16_audit_results.json"
 
 TP = {0: 170, 1: 300, 2: 300, 3: 400}   # t'/t x 1000 (Pavarini et al. 2001)

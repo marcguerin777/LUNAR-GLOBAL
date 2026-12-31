@@ -1,3 +1,4 @@
+run-name: Verify DM01 and DM05 Lean modules
 name: Lean verification · DM01 and DM05
 
 on:
@@ -6,11 +7,17 @@ on:
     paths:
       - "results/reproducibility/formal-verification/lean/**"
       - ".github/workflows/lean-verification.yml"
+      - "README.md"
+      - "README_EN.md"
+      - "results/**/*.md"
   pull_request:
     branches: [main]
     paths:
       - "results/reproducibility/formal-verification/lean/**"
       - ".github/workflows/lean-verification.yml"
+      - "README.md"
+      - "README_EN.md"
+      - "results/**/*.md"
   workflow_dispatch:
 
 permissions:

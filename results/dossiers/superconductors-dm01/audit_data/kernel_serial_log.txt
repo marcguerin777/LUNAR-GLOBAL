@@ -3,11 +3,11 @@ LUNAR OS v25 BARE-METAL : noyau NebulaQ-S (nqsc -kernel), long mode x86_64 actif
 MULTIBOOT_MAGIC_OK=1
 PMM: carte memoire multiboot (mmap)
 PMM_SELFTEST_1024_FRAMES_OK=1
-CMDLINE=/workspace/lunar_core/lunar_live/par_agents/LK-140/soumission_dm01/lunar_fusion_lk140b.bin dm01_cuprates
+CMDLINE=lunar_fusion_lk140b.bin dm01_cuprates
 SMP_CPUS_ONLINE=4
 KERNEL_READY : lancement de lunar_os main() en tache noyau 0
 LUNAR OS : commande dm01_cuprates (Discovered Materials DM01)
-LUNAR OS : DM01 CUPRATES L17+L18+L21 (mode createur, LK-140)
+LUNAR OS : DM01 CUPRATES L17+L18+L21
 == SELFCHECK DM01_CUPRATES_L17_L21 ==
   T_MEV_430 = OK
   LSCO_TP_170 = OK
