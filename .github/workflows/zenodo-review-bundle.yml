@@ -286,7 +286,7 @@ jobs:
               "keywords": ["LUNAR OS", "scientific computing", "cuprate superconductivity", "thermal boundary conductance", "DM01", "DM05", "reproducibility", "materials science"],
               "related_identifiers": [{"identifier": "https://github.com/marcguerin777/LUNAR-GLOBAL", "relation": "isSupplementTo", "scheme": "url"}]
           }
-          (out / "ZENODO_METADATA_DRAFT.json").write_text(json.dumps(zenodo_meta, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          (out / "ZENODO_METADATA_DRAFT.json").write_text(json.dumps(zenodo_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
           # File inventory and SHA-256 checksums.
           inventory = []
