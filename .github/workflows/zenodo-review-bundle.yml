@@ -22,7 +22,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import csv, hashlib, shutil, zipfile
+          import csv, hashlib, json, shutil, zipfile
 
           repo = Path(".")
           out = Path("LUNAR_OS_DM01_DM05_Research_Materials_v1")
@@ -217,7 +217,7 @@ jobs:
           Les fichiers Lean formalisent des propriétés mathématiques des modèles présentés. Ils ne contiennent pas le moteur LUNAR OS. Les preuves vérifient les énoncés sous leurs hypothèses explicites et ne constituent pas une validation expérimentale.
           """
           def clean_block(value):
-              return "\\n".join(line[10:] if line.startswith("          ") else line for line in value.strip("\\n").splitlines()) + "\\n"
+              return "\n".join(line[10:] if line.startswith("          ") else line for line in value.strip().splitlines()) + "\n"
 
           (out / "README_FR.md").write_text(clean_block(readme_fr), encoding="utf-8")
           (out / "README_EN.md").write_text(clean_block(readme_en), encoding="utf-8")
