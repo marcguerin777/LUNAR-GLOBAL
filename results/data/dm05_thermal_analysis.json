@@ -1,0 +1,721 @@
+{
+  "analysis_type": "DM05 thermal conductance analysis",
+  "date_cet": "2026-12-31",
+  "author": "Marc Guérin, développeur indépendant, Lausanne, 23 ans",
+  "dataset": {
+    "benchmark": "Discovered Materials Grand Challenge 05 (gc05-interface-transport v0.1)",
+    "docker_image": "discoveredmaterials/grandchallenge-05:0.1",
+    "source_url": "https://discoveredmaterials.com/grand-challenges/interfacial-heat-transport/",
+    "licence_note": "Public benchmark dataset distributed via Discovered Materials Docker image with attribution acknowledgement requirement; underlying experimental values from Li et al. Nat. Commun. 13, 4901 (2022) [CC BY 4.0], Chang et al. ACS Appl. Mater. Interfaces 11, 26507 (2019), and Sandell et al. Nanomaterials 10, 670 (2020) [CC BY 4.0].",
+    "target_quantity": "Thermal boundary conductance (interfacial thermal conductance) G(T)",
+    "unit": "MW m^-2 K^-1",
+    "measurement_method": "Time-domain thermoreflectance (TDTR) in all three source studies",
+    "temperature_range_K": "100 to 700 K (Al/Si, Al/GaN); 300 K (Cu/TiC/diamond, Au/PMMA/Si)",
+    "structures_count": 18,
+    "experimental_systems_count": 4,
+    "official_reference_points": {
+      "total_rows": 19,
+      "absolute_G_points": 17,
+      "curve_points_Li2022": 14,
+      "sandell_points_300K": 3,
+      "chang_ratio_points": 1,
+      "chang_baseline_unit_row": 1
+    },
+    "input_files_sha256": {
+      "structures_index_csv": "e265f59298c2ab972dd5868f42e09c04bb40b3b1b6b10db152f325de6f2b1015",
+      "references_measured_csv": "0edd0f4422f50660a162b524a553d7baf7006cf626b7aa961e884f34cf7a15f9",
+      "baselines_csv": "8a9117bcb217fc9255d30d4eb5b672bdccb4845295965d617351500273dd8959"
+    }
+  },
+  "reproduction_recorded": {
+    "selected_model_loso_recorded": 0.176844,
+    "selected_model_loso_recomputed": 0.176844,
+    "alternative_model_loso_recorded": 0.17698,
+    "alternative_model_loso_recomputed": 0.17698,
+    "selected_model_mae17_insample_recorded": 26.668,
+    "selected_model_mae17_insample_recomputed": 26.668,
+    "agf_petmad_mae17_recorded": 132.374,
+    "agf_petmad_mae17_recomputed": 132.374,
+    "dmm_full_mae14_recorded": 38.075,
+    "dmm_full_mae14_recomputed": 38.075,
+    "au_pmma_recorded": 58.345,
+    "au_pmma_recomputed": 58.345,
+    "au_pmma_measured": 59,
+    "exact_match": true
+  },
+  "fairness_and_leakage_audit": {
+    "same_subset_LUNAR_vs_AGF_PETMAD": true,
+    "same_subset_n_points": 17,
+    "same_subset_LUNAR_vs_DMM_FULL": false,
+    "dmm_full_missing_systems": "All 6 Au/PMMA/Si structures (3 Sandell points); DMM_FULL/DMM_DEBYE/AMM_DEBYE cover only 14 Li 2022 curve points",
+    "like_for_like_parameter_count": false,
+    "agf_petmad_nature": "0 parameters fitted to thermal conductance; uses PET-MAD universal DFT-PBEsol MLIP (Mazitov et al., Nat. Commun. 2025) + harmonic (elastic) Atomistic Green's Function, which omits high-T inelastic phonon scattering and struggles on weak vdW polymer interfaces",
+    "lunar_selected_model_nature": "1 global parameter (beta=0.50) fitted to G(T) + literature bulk constants + 2 declared arbitrary universal spring constants (k_ch=100 N/m, k_vdW=10 N/m) + model selection among 32 templates on the 4 public groups",
+    "spring_parameter_note": "The source comments state 2.0 N/m for the van der Waals spring, but the executable calculation applies 10 N/m. This difference should be resolved before further interpretation.",
+    "insample_leakage_in_26_668": true,
+    "selected_model_fold_beta_indices": [
+      10,
+      10,
+      10,
+      11
+    ],
+    "alternative_model_fold_beta_indices": [
+      16,
+      16,
+      11,
+      11
+    ],
+    "relative_error_reduction_vs_AGF_PETMAD_pct": {
+      "selected_model_insample_17pts": -79.85,
+      "selected_model_oof_loso_17pts": -79.48,
+      "nested_loso_17pts": -68.21,
+      "t18_0param_17pts": -75.07,
+      "selected_model_oof_loso_14pts": -85.24
+    },
+    "relative_error_reduction_vs_DMM_FULL_14pts_pct": {
+      "selected_model_oof_loso_14pts": -45.66,
+      "nested_loso_14pts": -22.89,
+      "t18_0param_14pts": -13.69
+    }
+  },
+  "alternative_vs_selected_model_verdict": {
+    "alternative_model_claim_four_checks_pass": false,
+    "reason": "Removing the metal-metal electronic channel (+el) in alternative formulation passes Chang in-sample (1.909 <= 1.920) but fails Sandell (Au/Ti / Au = 1.280 < 1.500), so alternative formulation scores 3/4 in-sample and only 2/4 out-of-fold LOSO (Chang also fails OOF at 1.935 > 1.920, and OOF MAE jumps from 26.358 to 36.735 MW m^-2 K^-1). Selected formulation keeps 3/4 both in-sample and OOF LOSO with stable beta across folds [0.50, 0.50, 0.50, 0.55] and OOF MAE 27.158.",
+    "recommendation": "Keep the selected formulation for this analysis."
+  },
+  "nested_loso_folds": [
+    {
+      "fold": 0,
+      "selected_template": 31,
+      "k_idx": 10,
+      "b_idx": 14,
+      "train_loss": 0.161114,
+      "test_loss": 0.06846
+    },
+    {
+      "fold": 1,
+      "selected_template": 31,
+      "k_idx": 10,
+      "b_idx": 14,
+      "train_loss": 0.161352,
+      "test_loss": 0.067747
+    },
+    {
+      "fold": 2,
+      "selected_template": 31,
+      "k_idx": 10,
+      "b_idx": 11,
+      "train_loss": 0.094148,
+      "test_loss": 0.268704
+    },
+    {
+      "fold": 3,
+      "selected_template": 29,
+      "k_idx": 0,
+      "b_idx": 11,
+      "train_loss": 0.119771,
+      "test_loss": 3.634856
+    }
+  ],
+  "models": {
+    "LUNAR_selected_model_in_sample": {
+      "metrics": {
+        "mae_17_MW_m2K": 26.668288,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 20.690957,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 54.562501,
+        "n_3": 3,
+        "mape_18_all_pct": 12.2558,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 4.4048
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 14.703,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 13.58,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 1.947795,
+        "test4_Sandell_pass": true,
+        "test4_Ti_over_Au": 2.9904,
+        "test4_Ni_over_Au": 4.1572,
+        "test4_ranking_pass": true,
+        "passed_count": 3
+      }
+    },
+    "LUNAR_selected_model_out_of_fold": {
+      "metrics": {
+        "mae_17_MW_m2K": 27.158237,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 20.690957,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 57.338877,
+        "n_3": 3,
+        "mape_18_all_pct": 12.6218,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 4.4048
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 14.703,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 13.58,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 1.947795,
+        "test4_Sandell_pass": true,
+        "test4_Ti_over_Au": 2.9843,
+        "test4_Ni_over_Au": 4.1401,
+        "test4_ranking_pass": true,
+        "passed_count": 3
+      }
+    },
+    "LUNAR_alternative_model_in_sample": {
+      "metrics": {
+        "mae_17_MW_m2K": 26.358036,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 26.71555,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 24.689635,
+        "n_3": 3,
+        "mape_18_all_pct": 9.9474,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 6.3007
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 11.928,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 9.289,
+        "test3_Chang_pass": true,
+        "test3_Chang_ratio": 1.909274,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": 1.2796,
+        "test4_Ni_over_Au": 1.6602,
+        "test4_ranking_pass": true,
+        "passed_count": 3
+      }
+    },
+    "LUNAR_alternative_model_out_of_fold": {
+      "metrics": {
+        "mae_17_MW_m2K": 36.73461,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 38.837982,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 26.918878,
+        "n_3": 3,
+        "mape_18_all_pct": 12.7242,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 9.5456
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 17.627,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 14.779,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 1.934558,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": 1.2676,
+        "test4_Ni_over_Au": 1.6461,
+        "test4_ranking_pass": true,
+        "passed_count": 2
+      }
+    },
+    "LUNAR_nested_LOSO": {
+      "metrics": {
+        "mae_17_MW_m2K": 42.077006,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 29.358396,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 101.430519,
+        "n_3": 3,
+        "mape_18_all_pct": 23.391,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 7.0201
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 13.412,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 10.766,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 1.936237,
+        "test4_Sandell_pass": true,
+        "test4_Ti_over_Au": 1.6898,
+        "test4_Ni_over_Au": 3.2436,
+        "test4_ranking_pass": true,
+        "passed_count": 3
+      }
+    },
+    "LUNAR_model_without_fitted_parameter": {
+      "metrics": {
+        "mae_17_MW_m2K": 33.005121,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 32.862621,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 33.670123,
+        "n_3": 3,
+        "mape_18_all_pct": 13.6292,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 7.9237
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 14.606,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 11.636,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 2.243266,
+        "test4_Sandell_pass": true,
+        "test4_Ti_over_Au": 2.7054,
+        "test4_Ni_over_Au": 3.8866,
+        "test4_ranking_pass": true,
+        "passed_count": 3
+      }
+    },
+    "LUNAR_alternative_model_without_fitted_parameter": {
+      "metrics": {
+        "mae_17_MW_m2K": 79.22579,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 89.524651,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 31.164438,
+        "n_3": 3,
+        "mape_18_all_pct": 22.7543,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 20.1056
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": false,
+        "test1_max_rel_err_pct": 35.361,
+        "test2_AlGaN_pass": false,
+        "test2_max_rel_err_pct": 34.26,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 2.108741,
+        "test4_Sandell_pass": true,
+        "test4_Ti_over_Au": 3.1393,
+        "test4_Ni_over_Au": 4.4923,
+        "test4_ranking_pass": true,
+        "passed_count": 1
+      }
+    },
+    "LUNAR_other_model_without_fitted_parameter": {
+      "metrics": {
+        "mae_17_MW_m2K": 82.442064,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 89.524651,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 49.389992,
+        "n_3": 3,
+        "mape_18_all_pct": 25.2802,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 20.1056
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": false,
+        "test1_max_rel_err_pct": 35.361,
+        "test2_AlGaN_pass": false,
+        "test2_max_rel_err_pct": 34.26,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 2.108741,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": 1.2092,
+        "test4_Ni_over_Au": 1.5797,
+        "test4_ranking_pass": true,
+        "passed_count": 0
+      }
+    },
+    "AGF_PETMAD": {
+      "metrics": {
+        "mae_17_MW_m2K": 132.374451,
+        "n_17": 17,
+        "mae_14_curves_MW_m2K": 140.170811,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": 95.991439,
+        "n_3": 3,
+        "mape_18_all_pct": 53.0157,
+        "n_mape_18": 18,
+        "mape_14_curves_pct": 32.5498
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": false,
+        "test1_max_rel_err_pct": 34.501,
+        "test2_AlGaN_pass": false,
+        "test2_max_rel_err_pct": 54.216,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 4.815202,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": 0.9075,
+        "test4_Ni_over_Au": 1.2676,
+        "test4_ranking_pass": false,
+        "passed_count": 0
+      }
+    },
+    "DMM_FULL": {
+      "metrics": {
+        "mae_17_MW_m2K": 38.075492,
+        "n_17": 14,
+        "mae_14_curves_MW_m2K": 38.075492,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": null,
+        "n_3": 0,
+        "mape_18_all_pct": 12.0108,
+        "n_mape_18": 15,
+        "mape_14_curves_pct": 9.3692
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": true,
+        "test1_max_rel_err_pct": 17.405,
+        "test2_AlGaN_pass": true,
+        "test2_max_rel_err_pct": 11.356,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 2.205101,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": null,
+        "test4_Ni_over_Au": null,
+        "test4_ranking_pass": null,
+        "passed_count": 2
+      }
+    },
+    "DMM_DEBYE": {
+      "metrics": {
+        "mae_17_MW_m2K": 374.674866,
+        "n_17": 14,
+        "mae_14_curves_MW_m2K": 374.674866,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": null,
+        "n_3": 0,
+        "mape_18_all_pct": 86.2873,
+        "n_mape_18": 15,
+        "mape_14_curves_pct": 89.9707
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": false,
+        "test1_max_rel_err_pct": 159.59,
+        "test2_AlGaN_pass": false,
+        "test2_max_rel_err_pct": 70.321,
+        "test3_Chang_pass": false,
+        "test3_Chang_ratio": 0.966138,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": null,
+        "test4_Ni_over_Au": null,
+        "test4_ranking_pass": null,
+        "passed_count": 0
+      }
+    },
+    "AMM_DEBYE": {
+      "metrics": {
+        "mae_17_MW_m2K": 713.483873,
+        "n_17": 14,
+        "mae_14_curves_MW_m2K": 713.483873,
+        "n_14": 14,
+        "mae_3_sandell_MW_m2K": null,
+        "n_3": 0,
+        "mape_18_all_pct": 162.957,
+        "n_mape_18": 15,
+        "mape_14_curves_pct": 172.4995
+      },
+      "gc05_tests": {
+        "test1_AlSi_pass": false,
+        "test1_max_rel_err_pct": 320.153,
+        "test2_AlGaN_pass": false,
+        "test2_max_rel_err_pct": 100.358,
+        "test3_Chang_pass": true,
+        "test3_Chang_ratio": 1.914552,
+        "test4_Sandell_pass": false,
+        "test4_Ti_over_Au": null,
+        "test4_Ni_over_Au": null,
+        "test4_ranking_pass": null,
+        "passed_count": 1
+      }
+    }
+  },
+  "point_by_point": [
+    {
+      "r": 0,
+      "test_id": 1,
+      "T_K": 100,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 222,
+      "selected_model_insample": 219.7319,
+      "selected_model_oof_loso": 219.7319,
+      "alternative_model_insample": 225.7643,
+      "alternative_model_oof_loso": 231.736,
+      "t18_0param": 231.8767,
+      "agf_petmad": 191.4762,
+      "dmm_full": 250.4113
+    },
+    {
+      "r": 1,
+      "test_id": 1,
+      "T_K": 200,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 342,
+      "selected_model_insample": 351.5921,
+      "selected_model_oof_loso": 351.5921,
+      "alternative_model_insample": 366.2362,
+      "alternative_model_oof_loso": 380.4814,
+      "t18_0param": 380.3923,
+      "agf_petmad": 295.4279,
+      "dmm_full": 376.8573
+    },
+    {
+      "r": 2,
+      "test_id": 1,
+      "T_K": 300,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 379,
+      "selected_model_insample": 399.099,
+      "selected_model_oof_loso": 399.099,
+      "alternative_model_insample": 419.3673,
+      "alternative_model_oof_loso": 438.8405,
+      "t18_0param": 422.3643,
+      "agf_petmad": 325.3585,
+      "dmm_full": 412.2642
+    },
+    {
+      "r": 3,
+      "test_id": 1,
+      "T_K": 400,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 400,
+      "selected_model_insample": 423.7836,
+      "selected_model_oof_loso": 423.7836,
+      "alternative_model_insample": 447.7115,
+      "alternative_model_oof_loso": 470.5083,
+      "t18_0param": 438.6261,
+      "agf_petmad": 337.0695,
+      "dmm_full": 426.021
+    },
+    {
+      "r": 4,
+      "test_id": 1,
+      "T_K": 500,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 447,
+      "selected_model_insample": 438.3554,
+      "selected_model_oof_loso": 438.3554,
+      "alternative_model_insample": 464.621,
+      "alternative_model_oof_loso": 489.5071,
+      "t18_0param": 446.4575,
+      "agf_petmad": 342.7343,
+      "dmm_full": 432.6572
+    },
+    {
+      "r": 5,
+      "test_id": 1,
+      "T_K": 600,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 479,
+      "selected_model_insample": 447.3203,
+      "selected_model_oof_loso": 447.3203,
+      "alternative_model_insample": 475.0557,
+      "alternative_model_oof_loso": 501.241,
+      "t18_0param": 450.7957,
+      "agf_petmad": 345.8796,
+      "dmm_full": 436.3369
+    },
+    {
+      "r": 6,
+      "test_id": 1,
+      "T_K": 700,
+      "side": "Al(111)/Si(111)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 531,
+      "selected_model_insample": 452.9292,
+      "selected_model_oof_loso": 452.9292,
+      "alternative_model_insample": 481.5791,
+      "alternative_model_oof_loso": 508.5673,
+      "t18_0param": 453.4406,
+      "agf_petmad": 347.7998,
+      "dmm_full": 438.5817
+    },
+    {
+      "r": 7,
+      "test_id": 2,
+      "T_K": 100,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 239,
+      "selected_model_insample": 242.4498,
+      "selected_model_oof_loso": 242.4498,
+      "alternative_model_insample": 249.1913,
+      "alternative_model_oof_loso": 255.8556,
+      "t18_0param": 259.7593,
+      "agf_petmad": 149.8686,
+      "dmm_full": 263.5429
+    },
+    {
+      "r": 8,
+      "test_id": 2,
+      "T_K": 200,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 376,
+      "selected_model_insample": 375.409,
+      "selected_model_oof_loso": 375.409,
+      "alternative_model_insample": 391.0806,
+      "alternative_model_oof_loso": 406.2856,
+      "t18_0param": 412.9354,
+      "agf_petmad": 219.3923,
+      "dmm_full": 418.6985
+    },
+    {
+      "r": 9,
+      "test_id": 2,
+      "T_K": 300,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 423,
+      "selected_model_insample": 422.7226,
+      "selected_model_oof_loso": 422.7226,
+      "alternative_model_insample": 444.0839,
+      "alternative_model_oof_loso": 464.5424,
+      "t18_0param": 455.0783,
+      "agf_petmad": 238.1096,
+      "dmm_full": 463.4212
+    },
+    {
+      "r": 10,
+      "test_id": 2,
+      "T_K": 400,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 432,
+      "selected_model_insample": 447.1478,
+      "selected_model_oof_loso": 447.1478,
+      "alternative_model_insample": 472.1277,
+      "alternative_model_oof_loso": 495.8471,
+      "t18_0param": 471.2886,
+      "agf_petmad": 245.2934,
+      "dmm_full": 480.9121
+    },
+    {
+      "r": 11,
+      "test_id": 2,
+      "T_K": 500,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 451,
+      "selected_model_insample": 461.3823,
+      "selected_model_oof_loso": 461.3823,
+      "alternative_model_insample": 488.6206,
+      "alternative_model_oof_loso": 514.3418,
+      "t18_0param": 479.0725,
+      "agf_petmad": 248.7412,
+      "dmm_full": 489.3709
+    },
+    {
+      "r": 12,
+      "test_id": 2,
+      "T_K": 600,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 481,
+      "selected_model_insample": 470.0028,
+      "selected_model_oof_loso": 470.0028,
+      "alternative_model_insample": 498.6289,
+      "alternative_model_oof_loso": 525.5669,
+      "t18_0param": 483.3782,
+      "agf_petmad": 250.6481,
+      "dmm_full": 494.0669
+    },
+    {
+      "r": 13,
+      "test_id": 2,
+      "T_K": 700,
+      "side": "Al(111)/GaN(0001)",
+      "unit": "MW m^-2 K^-1",
+      "measured": 550,
+      "selected_model_insample": 475.3099,
+      "selected_model_oof_loso": 475.3099,
+      "alternative_model_insample": 504.781,
+      "alternative_model_oof_loso": 532.4546,
+      "t18_0param": 486.0012,
+      "agf_petmad": 251.8097,
+      "dmm_full": 496.9337
+    },
+    {
+      "r": 14,
+      "test_id": 3,
+      "T_K": 300,
+      "side": "Cu on diamond",
+      "unit": "rapport sans unite",
+      "measured": 1,
+      "selected_model_insample": 1,
+      "selected_model_oof_loso": 1,
+      "alternative_model_insample": 1,
+      "alternative_model_oof_loso": 1,
+      "t18_0param": 1,
+      "agf_petmad": 1,
+      "dmm_full": 1
+    },
+    {
+      "r": 15,
+      "test_id": 3,
+      "T_K": 300,
+      "side": "Cu / 10 nm TiC / diamond",
+      "unit": "rapport sans unite",
+      "measured": 1.48,
+      "selected_model_insample": 1.9478,
+      "selected_model_oof_loso": 1.9478,
+      "alternative_model_insample": 1.9093,
+      "alternative_model_oof_loso": 1.9346,
+      "t18_0param": 2.2433,
+      "agf_petmad": 4.8152,
+      "dmm_full": 2.2051
+    },
+    {
+      "r": 16,
+      "test_id": 4,
+      "T_K": 300,
+      "side": "Au",
+      "unit": "MW m^-2 K^-1",
+      "measured": 59,
+      "selected_model_insample": 58.3452,
+      "selected_model_oof_loso": 59.6988,
+      "alternative_model_insample": 62.3435,
+      "alternative_model_oof_loso": 59.6988,
+      "t18_0param": 52.9339,
+      "agf_petmad": 7.8819,
+      "dmm_full": null
+    },
+    {
+      "r": 17,
+      "test_id": 4,
+      "T_K": 300,
+      "side": "Au/Ti",
+      "unit": "MW m^-2 K^-1",
+      "measured": 115,
+      "selected_model_insample": 174.4783,
+      "selected_model_oof_loso": 178.1591,
+      "alternative_model_insample": 79.7728,
+      "alternative_model_oof_loso": 75.6744,
+      "t18_0param": 143.2099,
+      "agf_petmad": 7.1529,
+      "dmm_full": null
+    },
+    {
+      "r": 18,
+      "test_id": 4,
+      "T_K": 300,
+      "side": "Au/Ni",
+      "unit": "MW m^-2 K^-1",
+      "measured": 139,
+      "selected_model_insample": 242.5544,
+      "selected_model_oof_loso": 247.1587,
+      "alternative_model_insample": 103.5018,
+      "alternative_model_oof_loso": 98.2678,
+      "t18_0param": 205.7343,
+      "agf_petmad": 9.9909,
+      "dmm_full": null
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+[
+  {
+    "structure": "lsco_La2CuO4_COD1528703",
+    "family_label": "LSCO (La2CuO4)",
+    "cod_id": "COD 1528703",
+    "reference": "Longo & Raccah, J. Solid State Chem. 6, 526 (1973)",
+    "space_group": "F m m m",
+    "formula_cif": "Cu La2 O4",
+    "n_CuO2_planes": 1,
+    "cell_A": [
+      5.365,
+      5.409,
+      13.17
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "n_atoms_conventional_cell": 28,
+    "n_bonds_listed": 82,
+    "bond_summary": {
+      "Cu-Cu_inplane": {
+        "count": 2,
+        "min_A": 3.8092,
+        "mean_A": 3.8092,
+        "max_A": 3.8092
+      },
+      "Cu-O_apical": {
+        "count": 8,
+        "min_A": 2.3969,
+        "mean_A": 2.3969,
+        "max_A": 2.3969
+      },
+      "Cu-O_planar": {
+        "count": 16,
+        "min_A": 1.9046,
+        "mean_A": 1.9046,
+        "max_A": 1.9046
+      },
+      "La-O": {
+        "count": 56,
+        "min_A": 2.3706,
+        "mean_A": 2.6302,
+        "max_A": 2.7659
+      }
+    },
+    "dm01_obs_Tc_max_K": 45.2,
+    "dm01_pred_Tc_max_K": 62.05,
+    "files": {
+      "cif": "structures_cif_xyz/lsco_La2CuO4_COD1528703.cif",
+      "cif_sha256": "be0946151b785765b6578910c8ee6bebdf3178d3c9e7cdd6fb79885d53c7a014",
+      "xyz": "structures_cif_xyz/lsco_La2CuO4_COD1528703.xyz",
+      "xyz_sha256": "a1e22b59088158c2c65d03e27a6289e8009da57d05f4511919a6e1c5c0819c7d",
+      "bonds_csv": "structures_cif_xyz/lsco_La2CuO4_COD1528703_bonds.csv",
+      "bonds_csv_sha256": "eab72cce969b97b71f69c05462fc7ec474b9d6f4d8bbaebc21845a9b582b3ebd",
+      "render_3d_png": "figures_3d/lsco_La2CuO4_COD1528703_3d.png",
+      "render_3d_png_sha256": "cb50a6919197b3006e01749be702d54fec4b10b794a54afa86c1652ed6894d7b"
+    }
+  },
+  {
+    "structure": "ybco_YBa2Cu3O7_COD1001452",
+    "family_label": "YBCO (YBa2Cu3O7)",
+    "cod_id": "COD 1001452",
+    "reference": "Capponi et al., Europhys. Lett. 3, 1301 (1987)",
+    "space_group": "P m m m",
+    "formula_cif": "Ba2 Cu3 O7 Y",
+    "n_CuO2_planes": 2,
+    "cell_A": [
+      3.8128,
+      3.8806,
+      11.6303
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "n_atoms_conventional_cell": 13,
+    "n_bonds_listed": 24,
+    "bond_summary": {
+      "Ba-O": {
+        "count": 8,
+        "min_A": 2.7334,
+        "mean_A": 2.8814,
+        "max_A": 2.982
+      },
+      "Cu-Cu_interlayer": {
+        "count": 3,
+        "min_A": 3.3914,
+        "mean_A": 3.8768,
+        "max_A": 4.1195
+      },
+      "Cu-O_apical": {
+        "count": 2,
+        "min_A": 2.2644,
+        "mean_A": 2.2644,
+        "max_A": 2.2644
+      },
+      "Cu-O_planar": {
+        "count": 7,
+        "min_A": 1.855,
+        "mean_A": 1.9167,
+        "max_A": 1.9582
+      },
+      "O-Y": {
+        "count": 4,
+        "min_A": 2.3841,
+        "mean_A": 2.3963,
+        "max_A": 2.4086
+      }
+    },
+    "dm01_obs_Tc_max_K": 93.9,
+    "dm01_pred_Tc_max_K": 93.75,
+    "files": {
+      "cif": "structures_cif_xyz/ybco_YBa2Cu3O7_COD1001452.cif",
+      "cif_sha256": "54cfc1088cfb84a3c1832d3b1d801e076ff6492405a3bfac9c53e510eb4ceabb",
+      "xyz": "structures_cif_xyz/ybco_YBa2Cu3O7_COD1001452.xyz",
+      "xyz_sha256": "74f772d9f1735851ca7e8f571142f49a4d36263507d19571a72e5bfe4d28c6bc",
+      "bonds_csv": "structures_cif_xyz/ybco_YBa2Cu3O7_COD1001452_bonds.csv",
+      "bonds_csv_sha256": "224bc62182c0896539a9a8f044869b7fb0eb2107754217f6435adc053f0f4773",
+      "render_3d_png": "figures_3d/ybco_YBa2Cu3O7_COD1001452_3d.png",
+      "render_3d_png_sha256": "774c46825bb8f9c24fc04968262cdac50b542bce28fbe267fa5c58c2e17f7972"
+    }
+  },
+  {
+    "structure": "bscco_Bi2Sr2CaCu2O8_COD1000285",
+    "family_label": "BSCCO-2212 (Bi2Sr2CaCu2O8)",
+    "cod_id": "COD 1000285",
+    "reference": "Zandbergen et al., Mod. Phys. Lett. B 2, 977 (1988)",
+    "space_group": "A m a a",
+    "formula_cif": "Bi2 Ca Cu2 O8 Sr2",
+    "n_CuO2_planes": 2,
+    "cell_A": [
+      5.4054,
+      5.4016,
+      30.7152
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "n_atoms_conventional_cell": 68,
+    "n_bonds_listed": 184,
+    "bond_summary": {
+      "Bi-O": {
+        "count": 48,
+        "min_A": 1.9477,
+        "mean_A": 2.2819,
+        "max_A": 2.4764
+      },
+      "Ca-O": {
+        "count": 32,
+        "min_A": 2.4321,
+        "mean_A": 2.4321,
+        "max_A": 2.4321
+      },
+      "Cu-Cu_inplane": {
+        "count": 4,
+        "min_A": 3.8209,
+        "mean_A": 3.8209,
+        "max_A": 3.8209
+      },
+      "Cu-Cu_interlayer": {
+        "count": 4,
+        "min_A": 3.2742,
+        "mean_A": 3.2742,
+        "max_A": 3.2742
+      },
+      "Cu-O_apical": {
+        "count": 8,
+        "min_A": 2.5094,
+        "mean_A": 2.5094,
+        "max_A": 2.5094
+      },
+      "Cu-O_planar": {
+        "count": 32,
+        "min_A": 1.915,
+        "mean_A": 1.915,
+        "max_A": 1.915
+      },
+      "O-Sr": {
+        "count": 56,
+        "min_A": 2.6694,
+        "mean_A": 2.7146,
+        "max_A": 2.8122
+      }
+    },
+    "dm01_obs_Tc_max_K": 107.25,
+    "dm01_pred_Tc_max_K": 105.0,
+    "files": {
+      "cif": "structures_cif_xyz/bscco_Bi2Sr2CaCu2O8_COD1000285.cif",
+      "cif_sha256": "820ccb4c299fdd1d5e325da978b7814258592d6e784dbd655c6f86e84f5a5acd",
+      "xyz": "structures_cif_xyz/bscco_Bi2Sr2CaCu2O8_COD1000285.xyz",
+      "xyz_sha256": "71acec1749bcbdf6000f20390eca56fbb8f3c58d81a791ba20d2ba03235eba23",
+      "bonds_csv": "structures_cif_xyz/bscco_Bi2Sr2CaCu2O8_COD1000285_bonds.csv",
+      "bonds_csv_sha256": "43eff5538da06e682e8c7ce7262e82c5f3166262c9e417c8e840d47767c193d1",
+      "render_3d_png": "figures_3d/bscco_Bi2Sr2CaCu2O8_COD1000285_3d.png",
+      "render_3d_png_sha256": "e39be94ece37e2abea91b49ea8f4fa667529d5f7d0b3c4c8ff8fafc14fff91bf"
+    }
+  },
+  {
+    "structure": "hbcco_HgBa2CuO4_COD1008821",
+    "family_label": "HBCCO-1201 (HgBa2CuO4+d)",
+    "cod_id": "COD 1008821",
+    "reference": "Bertinotti et al., Physica C 268, 257 (1996)",
+    "space_group": "P 4/m m m",
+    "formula_cif": "Ba2 Cu Hg O4.01",
+    "n_CuO2_planes": 1,
+    "cell_A": [
+      3.8776,
+      3.8776,
+      9.5005
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "n_atoms_conventional_cell": 9,
+    "n_bonds_listed": 15,
+    "bond_summary": {
+      "Ba-O": {
+        "count": 8,
+        "min_A": 2.7193,
+        "mean_A": 2.7873,
+        "max_A": 2.8673
+      },
+      "Cu-O_apical": {
+        "count": 2,
+        "min_A": 2.7456,
+        "mean_A": 2.7456,
+        "max_A": 2.7456
+      },
+      "Cu-O_planar": {
+        "count": 2,
+        "min_A": 1.9388,
+        "mean_A": 1.9388,
+        "max_A": 1.9388
+      },
+      "Hg-O": {
+        "count": 3,
+        "min_A": 2.0046,
+        "mean_A": 2.2504,
+        "max_A": 2.7419
+      }
+    },
+    "dm01_obs_Tc_max_K": 97.0,
+    "dm01_pred_Tc_max_K": 130.0,
+    "files": {
+      "cif": "structures_cif_xyz/hbcco_HgBa2CuO4_COD1008821.cif",
+      "cif_sha256": "57a159be23a833858d4cd37d188d0252fd56c48114b029cee2ed42599d369848",
+      "xyz": "structures_cif_xyz/hbcco_HgBa2CuO4_COD1008821.xyz",
+      "xyz_sha256": "2f0fcc53747f45b6543b40c9c755d8a506553221c3ad1dc605374ca1616af6e4",
+      "bonds_csv": "structures_cif_xyz/hbcco_HgBa2CuO4_COD1008821_bonds.csv",
+      "bonds_csv_sha256": "920861c57cbd6da9a3dfbadd3bbaf4320d78cb963a02e1df934e1f11a6b541e6",
+      "render_3d_png": "figures_3d/hbcco_HgBa2CuO4_COD1008821_3d.png",
+      "render_3d_png_sha256": "add5e4547aa8ebe1d8c4921ac74f3b693b5ba7679240cd549a12a0b8dcf6fea1"
+    }
+  },
+  {
+    "structure": "hbcco_HgBa2Ca2Cu3O8_COD1008863",
+    "family_label": "HBCCO-1223 (HgBa2Ca2Cu3O8+d)",
+    "cod_id": "COD 1008863",
+    "reference": "Armstrong et al., Phys. Rev. B 52, 15551 (1995)",
+    "space_group": "P 4/m m m",
+    "formula_cif": "Ba2 Ca2 Cu3 Hg O8.16",
+    "n_CuO2_planes": 3,
+    "cell_A": [
+      3.85159,
+      3.85159,
+      15.7644
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "n_atoms_conventional_cell": 17,
+    "n_bonds_listed": 29,
+    "bond_summary": {
+      "Ba-O": {
+        "count": 8,
+        "min_A": 2.6736,
+        "mean_A": 2.7875,
+        "max_A": 2.833
+      },
+      "Ca-O": {
+        "count": 8,
+        "min_A": 2.4261,
+        "mean_A": 2.4828,
+        "max_A": 2.5394
+      },
+      "Cu-Cu_interlayer": {
+        "count": 2,
+        "min_A": 3.175,
+        "mean_A": 3.175,
+        "max_A": 3.175
+      },
+      "Cu-O_apical": {
+        "count": 2,
+        "min_A": 2.7272,
+        "mean_A": 2.7272,
+        "max_A": 2.7272
+      },
+      "Cu-O_planar": {
+        "count": 6,
+        "min_A": 1.9258,
+        "mean_A": 1.9261,
+        "max_A": 1.9263
+      },
+      "Hg-O": {
+        "count": 3,
+        "min_A": 1.98,
+        "mean_A": 2.2278,
+        "max_A": 2.7235
+      }
+    },
+    "dm01_obs_Tc_max_K": 132.9,
+    "dm01_pred_Tc_max_K": 130.0,
+    "files": {
+      "cif": "structures_cif_xyz/hbcco_HgBa2Ca2Cu3O8_COD1008863.cif",
+      "cif_sha256": "f4f39d56d93f08baed50e247ed46e4c847eadbcdf169ae577c76cc27f56ac2b9",
+      "xyz": "structures_cif_xyz/hbcco_HgBa2Ca2Cu3O8_COD1008863.xyz",
+      "xyz_sha256": "7e3e7d9f93ad4b8ed814c63cef1239508d5ba2436b4f6bb694d8f826ca72d98d",
+      "bonds_csv": "structures_cif_xyz/hbcco_HgBa2Ca2Cu3O8_COD1008863_bonds.csv",
+      "bonds_csv_sha256": "e8c2eafc5e4fc71e4961131ebf27e87a4efabdb1170b72cc696a1decbdfe01b7",
+      "render_3d_png": "figures_3d/hbcco_HgBa2Ca2Cu3O8_COD1008863_3d.png",
+      "render_3d_png_sha256": "5181eb2232b1f3da8551a38eb411e908107f1bd6bd4b755cc5bd740487489e6d"
+    }
+  }
+]

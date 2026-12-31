@@ -1,0 +1,749 @@
+[
+  {
+    "structure": "al_gan_a_interface",
+    "formula": "N2048 Ga2048 Al2916",
+    "n_atoms": 7012,
+    "cell_A": [
+      25.473,
+      44.12,
+      101.045
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_gan_a_interface.cif",
+    "xyz_file": "al_gan_a_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Ga-N": {
+        "count_near_interface": 532,
+        "min_A": 1.935,
+        "mean_A": 1.946
+      }
+    }
+  },
+  {
+    "structure": "al_gan_flip_interface",
+    "formula": "Ga2048 N2048 Al2916",
+    "n_atoms": 7012,
+    "cell_A": [
+      25.473,
+      44.12,
+      101.064
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_gan_flip_interface.cif",
+    "xyz_file": "al_gan_flip_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Ga-N": {
+        "count_near_interface": 501,
+        "min_A": 1.928,
+        "mean_A": 1.947
+      }
+    }
+  },
+  {
+    "structure": "al_gan_shift_interface",
+    "formula": "N2048 Ga2048 Al2916",
+    "n_atoms": 7012,
+    "cell_A": [
+      25.473,
+      44.12,
+      101.045
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_gan_shift_interface.cif",
+    "xyz_file": "al_gan_shift_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Ga-N": {
+        "count_near_interface": 527,
+        "min_A": 1.936,
+        "mean_A": 1.945
+      }
+    }
+  },
+  {
+    "structure": "al_si111_sharp_interface",
+    "formula": "Si864 Al1152",
+    "n_atoms": 2016,
+    "cell_A": [
+      23.107,
+      20.011,
+      96.219
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_si111_sharp_interface.cif",
+    "xyz_file": "al_si111_sharp_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Al-Al": {
+        "count_near_interface": 1826,
+        "min_A": 2.755,
+        "mean_A": 2.85
+      },
+      "Al-Si": {
+        "count_near_interface": 35,
+        "min_A": 2.563,
+        "mean_A": 2.769
+      }
+    }
+  },
+  {
+    "structure": "al_si111_shift_interface",
+    "formula": "Si864 Al1152",
+    "n_atoms": 2016,
+    "cell_A": [
+      23.107,
+      20.011,
+      96.219
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_si111_shift_interface.cif",
+    "xyz_file": "al_si111_shift_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Al-Al": {
+        "count_near_interface": 1832,
+        "min_A": 2.779,
+        "mean_A": 2.85
+      },
+      "Al-Si": {
+        "count_near_interface": 42,
+        "min_A": 2.55,
+        "mean_A": 2.86
+      }
+    }
+  },
+  {
+    "structure": "al_si111_twin_interface",
+    "formula": "Si864 Al1152",
+    "n_atoms": 2016,
+    "cell_A": [
+      23.107,
+      20.011,
+      96.219
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "al_si111_twin_interface.cif",
+    "xyz_file": "al_si111_twin_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Al-Al": {
+        "count_near_interface": 1830,
+        "min_A": 2.752,
+        "mean_A": 2.85
+      },
+      "Al-Si": {
+        "count_near_interface": 35,
+        "min_A": 2.56,
+        "mean_A": 2.744
+      }
+    }
+  },
+  {
+    "structure": "au_ni_pmma_si_1_interface",
+    "formula": "Si648 Au960 H322 C165 O66 Ni180",
+    "n_atoms": 2341,
+    "cell_A": [
+      23.107,
+      20.011,
+      97.997
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_ni_pmma_si_1_interface.cif",
+    "xyz_file": "au_ni_pmma_si_1_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 170,
+        "min_A": 1.502,
+        "mean_A": 2.187
+      },
+      "C-H": {
+        "count_near_interface": 551,
+        "min_A": 1.081,
+        "mean_A": 2.22
+      },
+      "C-Ni": {
+        "count_near_interface": 6,
+        "min_A": 2.755,
+        "mean_A": 2.891
+      },
+      "C-O": {
+        "count_near_interface": 132,
+        "min_A": 1.206,
+        "mean_A": 2.215
+      },
+      "H-H": {
+        "count_near_interface": 377,
+        "min_A": 1.722,
+        "mean_A": 2.354
+      },
+      "H-Ni": {
+        "count_near_interface": 76,
+        "min_A": 1.943,
+        "mean_A": 2.746
+      },
+      "H-O": {
+        "count_near_interface": 174,
+        "min_A": 2.017,
+        "mean_A": 2.55
+      },
+      "Ni-Ni": {
+        "count_near_interface": 382,
+        "min_A": 2.297,
+        "mean_A": 2.451
+      },
+      "Ni-O": {
+        "count_near_interface": 11,
+        "min_A": 1.923,
+        "mean_A": 2.477
+      },
+      "O-O": {
+        "count_near_interface": 16,
+        "min_A": 2.205,
+        "mean_A": 2.368
+      }
+    }
+  },
+  {
+    "structure": "au_ni_pmma_si_2_interface",
+    "formula": "Si648 Au960 H322 C165 O66 Ni180",
+    "n_atoms": 2341,
+    "cell_A": [
+      23.107,
+      20.011,
+      97.996
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_ni_pmma_si_2_interface.cif",
+    "xyz_file": "au_ni_pmma_si_2_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 177,
+        "min_A": 1.499,
+        "mean_A": 2.205
+      },
+      "C-H": {
+        "count_near_interface": 613,
+        "min_A": 1.082,
+        "mean_A": 2.247
+      },
+      "C-Ni": {
+        "count_near_interface": 10,
+        "min_A": 2.63,
+        "mean_A": 2.924
+      },
+      "C-O": {
+        "count_near_interface": 135,
+        "min_A": 1.208,
+        "mean_A": 2.234
+      },
+      "H-H": {
+        "count_near_interface": 411,
+        "min_A": 1.725,
+        "mean_A": 2.365
+      },
+      "H-Ni": {
+        "count_near_interface": 77,
+        "min_A": 1.905,
+        "mean_A": 2.767
+      },
+      "H-O": {
+        "count_near_interface": 196,
+        "min_A": 2.015,
+        "mean_A": 2.53
+      },
+      "Ni-Ni": {
+        "count_near_interface": 330,
+        "min_A": 2.272,
+        "mean_A": 2.456
+      },
+      "Ni-O": {
+        "count_near_interface": 16,
+        "min_A": 1.954,
+        "mean_A": 2.59
+      },
+      "O-O": {
+        "count_near_interface": 17,
+        "min_A": 2.216,
+        "mean_A": 2.425
+      }
+    }
+  },
+  {
+    "structure": "au_pmma_si_1_interface",
+    "formula": "Si648 Au960 H322 C165 O66",
+    "n_atoms": 2161,
+    "cell_A": [
+      23.107,
+      20.011,
+      93.742
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_pmma_si_1_interface.cif",
+    "xyz_file": "au_pmma_si_1_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Au-Au": {
+        "count_near_interface": 74,
+        "min_A": 2.864,
+        "mean_A": 2.884
+      },
+      "Au-H": {
+        "count_near_interface": 10,
+        "min_A": 2.656,
+        "mean_A": 2.827
+      },
+      "Au-O": {
+        "count_near_interface": 2,
+        "min_A": 2.9,
+        "mean_A": 2.996
+      },
+      "C-C": {
+        "count_near_interface": 224,
+        "min_A": 1.508,
+        "mean_A": 2.205
+      },
+      "C-H": {
+        "count_near_interface": 779,
+        "min_A": 1.082,
+        "mean_A": 2.24
+      },
+      "C-O": {
+        "count_near_interface": 169,
+        "min_A": 1.203,
+        "mean_A": 2.245
+      },
+      "H-H": {
+        "count_near_interface": 530,
+        "min_A": 1.715,
+        "mean_A": 2.359
+      },
+      "H-O": {
+        "count_near_interface": 274,
+        "min_A": 2.016,
+        "mean_A": 2.546
+      },
+      "O-O": {
+        "count_near_interface": 21,
+        "min_A": 2.238,
+        "mean_A": 2.384
+      }
+    }
+  },
+  {
+    "structure": "au_pmma_si_2_interface",
+    "formula": "Si648 Au960 H322 C165 O66",
+    "n_atoms": 2161,
+    "cell_A": [
+      23.107,
+      20.011,
+      93.746
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_pmma_si_2_interface.cif",
+    "xyz_file": "au_pmma_si_2_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "Au-Au": {
+        "count_near_interface": 85,
+        "min_A": 2.864,
+        "mean_A": 2.884
+      },
+      "Au-H": {
+        "count_near_interface": 14,
+        "min_A": 2.687,
+        "mean_A": 2.903
+      },
+      "C-C": {
+        "count_near_interface": 209,
+        "min_A": 1.512,
+        "mean_A": 2.191
+      },
+      "C-H": {
+        "count_near_interface": 771,
+        "min_A": 1.082,
+        "mean_A": 2.259
+      },
+      "C-O": {
+        "count_near_interface": 173,
+        "min_A": 1.206,
+        "mean_A": 2.207
+      },
+      "H-H": {
+        "count_near_interface": 504,
+        "min_A": 1.728,
+        "mean_A": 2.342
+      },
+      "H-O": {
+        "count_near_interface": 274,
+        "min_A": 2.014,
+        "mean_A": 2.546
+      },
+      "O-O": {
+        "count_near_interface": 25,
+        "min_A": 2.234,
+        "mean_A": 2.445
+      }
+    }
+  },
+  {
+    "structure": "au_ti_pmma_si_1_interface",
+    "formula": "Si648 Au960 H322 C165 O66 Ti128",
+    "n_atoms": 2289,
+    "cell_A": [
+      23.107,
+      20.011,
+      98.632
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_ti_pmma_si_1_interface.cif",
+    "xyz_file": "au_ti_pmma_si_1_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 179,
+        "min_A": 1.488,
+        "mean_A": 2.173
+      },
+      "C-H": {
+        "count_near_interface": 629,
+        "min_A": 1.079,
+        "mean_A": 2.213
+      },
+      "C-O": {
+        "count_near_interface": 128,
+        "min_A": 1.209,
+        "mean_A": 2.249
+      },
+      "C-Ti": {
+        "count_near_interface": 34,
+        "min_A": 1.986,
+        "mean_A": 2.586
+      },
+      "H-H": {
+        "count_near_interface": 439,
+        "min_A": 1.73,
+        "mean_A": 2.357
+      },
+      "H-O": {
+        "count_near_interface": 172,
+        "min_A": 1.979,
+        "mean_A": 2.541
+      },
+      "H-Ti": {
+        "count_near_interface": 69,
+        "min_A": 1.962,
+        "mean_A": 2.598
+      },
+      "O-O": {
+        "count_near_interface": 14,
+        "min_A": 2.228,
+        "mean_A": 2.393
+      },
+      "O-Ti": {
+        "count_near_interface": 35,
+        "min_A": 1.918,
+        "mean_A": 2.084
+      },
+      "Ti-Ti": {
+        "count_near_interface": 241,
+        "min_A": 2.623,
+        "mean_A": 2.866
+      }
+    }
+  },
+  {
+    "structure": "au_ti_pmma_si_2_interface",
+    "formula": "Si648 Au960 H322 C165 O66 Ti128",
+    "n_atoms": 2289,
+    "cell_A": [
+      23.107,
+      20.011,
+      98.636
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "au_ti_pmma_si_2_interface.cif",
+    "xyz_file": "au_ti_pmma_si_2_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 186,
+        "min_A": 1.348,
+        "mean_A": 2.206
+      },
+      "C-H": {
+        "count_near_interface": 625,
+        "min_A": 1.083,
+        "mean_A": 2.26
+      },
+      "C-O": {
+        "count_near_interface": 120,
+        "min_A": 1.207,
+        "mean_A": 2.21
+      },
+      "C-Ti": {
+        "count_near_interface": 51,
+        "min_A": 2.042,
+        "mean_A": 2.585
+      },
+      "H-H": {
+        "count_near_interface": 410,
+        "min_A": 1.7,
+        "mean_A": 2.353
+      },
+      "H-O": {
+        "count_near_interface": 177,
+        "min_A": 2.011,
+        "mean_A": 2.562
+      },
+      "H-Ti": {
+        "count_near_interface": 79,
+        "min_A": 1.855,
+        "mean_A": 2.544
+      },
+      "O-O": {
+        "count_near_interface": 20,
+        "min_A": 2.22,
+        "mean_A": 2.567
+      },
+      "O-Ti": {
+        "count_near_interface": 37,
+        "min_A": 1.872,
+        "mean_A": 2.108
+      },
+      "Ti-Ti": {
+        "count_near_interface": 307,
+        "min_A": 2.642,
+        "mean_A": 2.851
+      }
+    }
+  },
+  {
+    "structure": "cu_dia_a_interface",
+    "formula": "C2016 Cu1008",
+    "n_atoms": 3024,
+    "cell_A": [
+      17.62,
+      17.439,
+      92.633
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "cu_dia_a_interface.cif",
+    "xyz_file": "cu_dia_a_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 3924,
+        "min_A": 1.541,
+        "mean_A": 2.539
+      }
+    }
+  },
+  {
+    "structure": "cu_dia_far_interface",
+    "formula": "C2016 Cu1008",
+    "n_atoms": 3024,
+    "cell_A": [
+      17.62,
+      17.439,
+      93.241
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "cu_dia_far_interface.cif",
+    "xyz_file": "cu_dia_far_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 3962,
+        "min_A": 1.541,
+        "mean_A": 2.54
+      }
+    }
+  },
+  {
+    "structure": "cu_tic_a_interface",
+    "formula": "Ti600 C600 Cu1296",
+    "n_atoms": 2496,
+    "cell_A": [
+      15.299,
+      26.498,
+      84.973
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "cu_tic_a_interface.cif",
+    "xyz_file": "cu_tic_a_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 302,
+        "min_A": 2.817,
+        "mean_A": 3.032
+      },
+      "C-Cu": {
+        "count_near_interface": 184,
+        "min_A": 1.846,
+        "mean_A": 2.26
+      },
+      "C-Ti": {
+        "count_near_interface": 359,
+        "min_A": 2.034,
+        "mean_A": 2.165
+      },
+      "Cu-Cu": {
+        "count_near_interface": 931,
+        "min_A": 2.33,
+        "mean_A": 2.558
+      },
+      "Cu-Ti": {
+        "count_near_interface": 100,
+        "min_A": 2.581,
+        "mean_A": 2.806
+      },
+      "Ti-Ti": {
+        "count_near_interface": 231,
+        "min_A": 3.001,
+        "mean_A": 3.058
+      }
+    }
+  },
+  {
+    "structure": "cu_tic_flip_interface",
+    "formula": "C600 Ti600 Cu1296",
+    "n_atoms": 2496,
+    "cell_A": [
+      15.299,
+      26.498,
+      85.488
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "cu_tic_flip_interface.cif",
+    "xyz_file": "cu_tic_flip_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 245,
+        "min_A": 3.044,
+        "mean_A": 3.067
+      },
+      "C-Ti": {
+        "count_near_interface": 359,
+        "min_A": 2.048,
+        "mean_A": 2.139
+      },
+      "Cu-Cu": {
+        "count_near_interface": 930,
+        "min_A": 2.408,
+        "mean_A": 2.538
+      },
+      "Cu-Ti": {
+        "count_near_interface": 116,
+        "min_A": 2.493,
+        "mean_A": 2.711
+      },
+      "Ti-Ti": {
+        "count_near_interface": 373,
+        "min_A": 2.976,
+        "mean_A": 3.033
+      }
+    }
+  },
+  {
+    "structure": "tic_dia_a_interface",
+    "formula": "C3192 Ti600",
+    "n_atoms": 3792,
+    "cell_A": [
+      15.103,
+      26.159,
+      86.214
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "tic_dia_a_interface.cif",
+    "xyz_file": "tic_dia_a_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 3763,
+        "min_A": 1.536,
+        "mean_A": 2.524
+      }
+    }
+  },
+  {
+    "structure": "tic_dia_flip_interface",
+    "formula": "C3192 Ti600",
+    "n_atoms": 3792,
+    "cell_A": [
+      15.103,
+      26.159,
+      86.159
+    ],
+    "angles_deg": [
+      90.0,
+      90.0,
+      90.0
+    ],
+    "cif_file": "tic_dia_flip_interface.cif",
+    "xyz_file": "tic_dia_flip_interface.xyz",
+    "interface_bonds_lt_3p1A": {
+      "C-C": {
+        "count_near_interface": 3790,
+        "min_A": 1.537,
+        "mean_A": 2.523
+      }
+    }
+  }
+]

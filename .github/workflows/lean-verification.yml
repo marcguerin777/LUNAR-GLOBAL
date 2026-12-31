@@ -1,0 +1,66 @@
+name: Lean verification · DM01 and DM05
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/reproducibility/formal-verification/lean/**"
+      - ".github/workflows/lean-verification.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "results/reproducibility/formal-verification/lean/**"
+      - ".github/workflows/lean-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Build DM01 and DM05 proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Lean project
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: results/reproducibility/formal-verification/lean
+          build: true
+          test: false
+
+      - name: Inspect representative theorem dependencies
+        working-directory: results/reproducibility/formal-verification/lean
+        run: lake env lean VerifyAxioms.lean
+
+      - name: Verify that only the two target modules are published
+        working-directory: results/reproducibility/formal-verification/lean
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          modules = {
+              "DM01_Cuprates.lean": 28,
+              "DM05_Thermal.lean": 35,
+          }
+          root = Path("LunarProofs")
+          present = {p.name for p in root.glob("*.lean")}
+          expected = set(modules)
+          if present != expected:
+              raise SystemExit(f"Unexpected Lean modules: {sorted(present)}")
+
+          total = 0
+          for name, expected_count in modules.items():
+              path = root / name
+              count = len(re.findall(r"^\s*theorem\s+", path.read_text(), re.MULTILINE))
+              print(f"{name}: {count} theorem declarations")
+              if count != expected_count:
+                  raise SystemExit(f"{name}: expected {expected_count}, found {count}")
+              total += count
+
+          print(f"Total DM01 + DM05: {total}")
+          if total != 63:
+              raise SystemExit(f"Expected 63 theorems, found {total}")
+          PY
