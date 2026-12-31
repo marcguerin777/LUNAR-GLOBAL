@@ -208,7 +208,9 @@ jobs:
 
           ## Documents, analyses et résultats originaux
 
-          Les textes, analyses, tableaux d'audit, figures et fichiers de preuve préparés par Marc pour cette étude sont distincts du moteur LUNAR OS. La licence proposée pour ces éléments est CC BY 4.0, sous réserve de la confirmation des métadonnées de dépôt. Cette proposition ne s'applique ni au moteur propriétaire ni aux ressources tierces soumises à leurs propres conditions.
+          Les rapports, analyses, tableaux d'audit, figures originales, scripts compagnons de reproduction et fichiers Lean préparés par Marc pour cette étude sont mis à disposition sous licence CC BY 4.0. Cette licence s'applique uniquement aux éléments qu'il est autorisé à diffuser. Elle ne remplace pas les licences propres aux données et structures de tiers.
+
+          Les fichiers CIF provenant de la Crystallography Open Database restent sous CC0. Les données 3DSC_MP, les analyses originales, les rapports, les scripts compagnons et les figures créées pour l'étude sont sous CC BY 4.0, dans les limites décrites ci-dessus.
 
           ## Vérification Lean 4
 
@@ -237,6 +239,8 @@ jobs:
           ## Research material created for this study
 
           The reports, analyses, audit tables, original figures, companion reproduction scripts and mathematical verification files prepared by Marc for this study are made available under CC BY 4.0. This licence applies only to material he is entitled to license. It does not replace the terms that apply to third-party data and structures.
+
+          CIF files obtained from the Crystallography Open Database remain under CC0. The 3DSC_MP data, original analyses, reports, companion scripts and figures created for this study are made available under CC BY 4.0, within the limits described above.
 
           ## Lean verification
 
