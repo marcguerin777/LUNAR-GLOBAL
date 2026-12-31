@@ -48,6 +48,20 @@ jobs:
           add("results/dossiers/thermal-dm05/reports/DM05_Dossier_Laboratoire_FR.pdf", "DM05/reports/DM05_Laboratory_Dossier_FR.pdf")
           add("results/dossiers/thermal-dm05/structures/dm05_structures_bonds_manifest.json", "DM05/structures/dm05_structures_bonds_manifest.json")
 
+          # Full DM01 reader-facing dossiers and both stages of the study.
+          add("results/dossiers/superconductors-dm01/README.md", "DM01/README_FR.md")
+          add("results/dossiers/superconductors-dm01/README_EN.md", "DM01/README_EN.md")
+          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16.md", "DM01/LABORATORY_PACK_README_FR.md")
+          add("results/dossiers/superconductors-dm01/README_PACK_LABO_V16_EN.md", "DM01/LABORATORY_PACK_README_EN.md")
+          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026.md", "DM01/INITIAL_ANALYSIS_17_DECEMBER_2026_FR.md")
+          add("results/dossiers/superconductors-dm01/SOUMISSION_17_DECEMBRE_2026_EN.md", "DM01/INITIAL_ANALYSIS_17_DECEMBER_2026_EN.md")
+          add("results/dossiers/superconductors-dm01/reports/DM01_Soumission_17_Decembre_2026_FR.pdf", "DM01/reports/DM01_Initial_Submission_17_December_2026_FR.pdf")
+
+          # Reproduction and audit scripts, plus the saved execution trace.
+          add("results/dossiers/superconductors-dm01/scripts/dm01_cuprates_submission.py", "DM01/reproduction/dm01_cuprates_submission.py")
+          add("results/dossiers/superconductors-dm01/scripts/v16_audit_dm01.py", "DM01/reproduction/v16_audit_dm01.py")
+          add("results/dossiers/superconductors-dm01/audit_data/kernel_serial_log.txt", "DM01/execution_trace/kernel_serial_log.txt")
+
           # DM01 current evaluation and laboratory packs.
           add("results/dossiers/superconductors-dm01/audit_data/cuprates_3dsc.tsv", "DM01/data/cuprates_3dsc.tsv")
           add("results/dossiers/superconductors-dm01/audit_data/dm01_cup_index.tsv", "DM01/data/dm01_cup_index.tsv")
@@ -110,7 +124,7 @@ jobs:
 
           Lors de la réévaluation du 31 décembre 2026, la validation leave-one-family-out sur les quatre maxima familiaux donne une MAE de 6,24 K, contre 33,68 K pour la référence simple sur les mêmes quatre valeurs. Ce résultat concerne quatre maxima agrégés. Il ne constitue pas une validation expérimentale sur une cinquième famille ni une validation sur 263 observations indépendantes.
 
-          Le dossier comprend les données utilisées pour l'évaluation, les résultats de l'audit V16, les rapports de laboratoire, des structures cristallines, des figures scientifiques et les fichiers de vérification mathématique. Le test proposé pour la suite consiste à mesurer une cinquième famille indépendante. Le protocole décrit la caractérisation structurale, la mesure de J par INS ou RIXS, la détermination de t'/t par ARPES et la mesure de la température critique.
+          L'archive comprend les données utilisées, l'audit V16, les deux rapports de laboratoire, le rapport initial du 17 décembre, les scripts compagnons de reproduction et d'audit, la trace d'exécution conservée, des structures cristallines, des figures scientifiques et les fichiers de vérification mathématique. Le rapport initial est conservé comme première étape historique ; ses résultats filtrés sont distingués de la réévaluation V16 du 31 décembre. Les scripts compagnons permettent de reprendre les calculs et l'audit à partir des données archivées. Le test proposé pour la suite consiste à mesurer une cinquième famille indépendante. Le protocole décrit la caractérisation structurale, la mesure de J par INS ou RIXS, la détermination de t'/t par ARPES et la mesure de la température critique.
 
           ## DM05 : transport thermique aux interfaces solides
 
@@ -150,7 +164,7 @@ jobs:
 
           In the re-evaluation dated 31 December 2026, leave-one-family-out validation across the four family maxima gave an MAE of 6.24 K, compared with 33.68 K for the simple baseline on the same four values. This result concerns four aggregated maxima. It is not an experimental validation on a fifth family, nor a validation across 263 independent observations.
 
-          The dossier contains the data used for the evaluation, the V16 audit results, laboratory reports, crystal structures, scientific figures and mathematical verification files. The proposed next test is a measurement on an independent fifth family. The protocol describes structural characterisation, measurement of J by INS or RIXS, determination of t'/t by ARPES and measurement of critical temperature.
+          The archive includes the data used, the V16 audit, both laboratory reports, the initial 17 December report, companion reproduction and audit scripts, the saved execution trace, crystal structures, scientific figures and mathematical verification files. The initial report is retained as an earlier stage of the work; its filtered results are distinguished from the V16 re-evaluation dated 31 December. The companion scripts allow the calculations and audit to be rerun from the archived data. The proposed next test is a measurement on an independent fifth family. The protocol describes structural characterisation, measurement of J by INS or RIXS, determination of t'/t by ARPES and measurement of critical temperature.
 
           ## DM05: thermal transport across solid interfaces
 
@@ -238,7 +252,7 @@ jobs:
 
           print(f"Created {archive} ({archive.stat().st_size} bytes)")
           print(f"Files included: {sum(1 for x in out.rglob('*') if x.is_file())}")
-          print("Excluded by design: LUNAR engine source, analysis scripts, kernel serial log, architecture diagrams, initial 17 December submission, detailed material on the three other applications.")
+          print("Excluded by design: LUNAR engine source and implementation, architecture diagrams, and detailed material on the three other applications. Included: the two DM01 companion reproduction/audit scripts and the saved execution trace.")
           PY
 
       - name: Upload the review archive
